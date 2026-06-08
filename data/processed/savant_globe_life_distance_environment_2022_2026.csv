@@ -1,0 +1,6 @@
+year,venue_id,venue_name,main_team_id,name_display_club,elevation_feet,n,avg_roof,avg_daytime,avg_temperature,extra_distance,temperature_extra_distance,elevation_extra_distance,roof_extra_distance,environment_extra_distance,n_year_venue_roof_for_cool_hot_code,avg_temp_cool,extra_distance_cool,avg_temp_warm,extra_distance_warm,avg_temp_hot,extra_distance_hot
+2022,5325,Globe Life Field,140,Rangers,545,163,80,38,75.2,7.7,0.5,0.2,3.1,3.9,32,74.5,3.3,84,8.2,87.2,8
+2023,5325,Globe Life Field,140,Rangers,545,195,83,40,74,5.2,0,0.2,3.2,1.8,34,70.3,0.9,74,1.2,79.7,-0.7
+2024,5325,Globe Life Field,140,Rangers,545,153,93,33,74.5,-0.1,0.2,0.2,3.6,-4.1,11,,,,,,
+2025,5325,Globe Life Field,140,Rangers,545,167,91,28,74.7,-0.9,0.3,0.2,3.5,-4.9,15,79.6,-1.9,81.6,-7.9,85,2.7
+2026,5325,Globe Life Field,140,Rangers,545,62,81,26,74.1,9,0,0.2,3.2,5.6,12,,,,,,

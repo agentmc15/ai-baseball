@@ -1,0 +1,5 @@
+data/raw/*.csv -diff
+data/raw/*.json -diff
+data/raw/*.html -diff
+data/processed/*.csv -diff
+reports/*.png -diff

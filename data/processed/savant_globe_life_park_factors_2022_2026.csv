@@ -1,0 +1,6 @@
+grouping_venue_conditions,key_is_year_rolling,key_num_years_rolling,key_year,key_bat_side,venue_id,venue_name,main_team_id,name_display_club,n_pa,index_runs,index_hardhit,index_woba,index_wobatto,index_wobacon,index_xwobacon,index_xbacon,index_obp,index_so,index_bb,index_bacon,index_hits,index_1b,index_2b,index_3b,index_hr,year_range
+All,0,1,2022,All,5325,Globe Life Field,140,Rangers,17245,104,100,102,102,103,101,101,102,102,107,101,100,98,98,99,113,2022
+All,0,1,2023,All,5325,Globe Life Field,140,Rangers,19412,112,105,106,106,107,102,99,104,97,104,104,105,101,103,71,133,2023
+All,0,1,2024,All,5325,Globe Life Field,140,Rangers,17307,90,103,95,100,95,99,99,94,103,98,94,95,95,86,105,105,2024
+All,0,1,2025,All,5325,Globe Life Field,140,Rangers,17232,83,100,91,96,90,99,98,93,102,98,92,92,94,98,53,80,2025
+All,0,1,2026,All,5325,Globe Life Field,140,Rangers,5932,81,98,90,97,90,94,95,90,99,81,90,91,91,87,107,91,2026

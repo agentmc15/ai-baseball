@@ -1,0 +1,502 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+  "link": "/api/v1/teams/140/roster",
+  "roster": [
+    {
+      "jerseyNumber": "24",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Brandon Nimmo",
+        "id": 607043,
+        "link": "/api/v1/people/607043"
+      },
+      "position": {
+        "abbreviation": "RF",
+        "code": "9",
+        "name": "Outfielder",
+        "type": "Outfielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "44",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Cal Quantrill",
+        "id": 615698,
+        "link": "/api/v1/people/615698"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "5",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Corey Seager",
+        "id": 608369,
+        "link": "/api/v1/people/608369"
+      },
+      "position": {
+        "abbreviation": "SS",
+        "code": "6",
+        "name": "Shortstop",
+        "type": "Infielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "35",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Elias D\u00edaz",
+        "id": 553869,
+        "link": "/api/v1/people/553869"
+      },
+      "position": {
+        "abbreviation": "C",
+        "code": "2",
+        "name": "Catcher",
+        "type": "Catcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "32",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Evan Carter",
+        "id": 694497,
+        "link": "/api/v1/people/694497"
+      },
+      "position": {
+        "abbreviation": "CF",
+        "code": "8",
+        "name": "Outfielder",
+        "type": "Outfielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "20",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Ezequiel Duran",
+        "id": 677649,
+        "link": "/api/v1/people/677649"
+      },
+      "position": {
+        "abbreviation": "2B",
+        "code": "4",
+        "name": "Second Base",
+        "type": "Infielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "22",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Jack Leiter",
+        "id": 683004,
+        "link": "/api/v1/people/683004"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "67",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Jacob Latz",
+        "id": 656641,
+        "link": "/api/v1/people/656641"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "48",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Jacob deGrom",
+        "id": 594798,
+        "link": "/api/v1/people/594798"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "21",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Jake Burger",
+        "id": 669394,
+        "link": "/api/v1/people/669394"
+      },
+      "position": {
+        "abbreviation": "1B",
+        "code": "3",
+        "name": "First Base",
+        "type": "Infielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "16",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Jakob Junis",
+        "id": 596001,
+        "link": "/api/v1/people/596001"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "68",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Jalen Beeks",
+        "id": 656222,
+        "link": "/api/v1/people/656222"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "3",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Joc Pederson",
+        "id": 592626,
+        "link": "/api/v1/people/592626"
+      },
+      "position": {
+        "abbreviation": "DH",
+        "code": "10",
+        "name": "Designated Hitter",
+        "type": "Hitter"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "6",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Josh Jung",
+        "id": 673962,
+        "link": "/api/v1/people/673962"
+      },
+      "position": {
+        "abbreviation": "3B",
+        "code": "5",
+        "name": "Third Base",
+        "type": "Infielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "14",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Justin Foscue",
+        "id": 679822,
+        "link": "/api/v1/people/679822"
+      },
+      "position": {
+        "abbreviation": "2B",
+        "code": "4",
+        "name": "Second Base",
+        "type": "Infielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "80",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Kumar Rocker",
+        "id": 677958,
+        "link": "/api/v1/people/677958"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "11",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Kyle Higashioka",
+        "id": 543309,
+        "link": "/api/v1/people/543309"
+      },
+      "position": {
+        "abbreviation": "C",
+        "code": "2",
+        "name": "Catcher",
+        "type": "Catcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "57",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Luis Curvelo",
+        "id": 681168,
+        "link": "/api/v1/people/681168"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "1",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "MacKenzie Gore",
+        "id": 669022,
+        "link": "/api/v1/people/669022"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "23",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Michael Helman",
+        "id": 680737,
+        "link": "/api/v1/people/680737"
+      },
+      "position": {
+        "abbreviation": "CF",
+        "code": "8",
+        "name": "Outfielder",
+        "type": "Outfielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "17",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Nathan Eovaldi",
+        "id": 543135,
+        "link": "/api/v1/people/543135"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "33",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Nicky Lopez",
+        "id": 670032,
+        "link": "/api/v1/people/670032"
+      },
+      "position": {
+        "abbreviation": "2B",
+        "code": "4",
+        "name": "Second Base",
+        "type": "Infielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "75",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Peyton Gray",
+        "id": 682608,
+        "link": "/api/v1/people/682608"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "54",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Robby Ahlstrom",
+        "id": 695239,
+        "link": "/api/v1/people/695239"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "13",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Tyler Alexander",
+        "id": 641302,
+        "link": "/api/v1/people/641302"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "36",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Wyatt Langford",
+        "id": 694671,
+        "link": "/api/v1/people/694671"
+      },
+      "position": {
+        "abbreviation": "LF",
+        "code": "7",
+        "name": "Outfielder",
+        "type": "Outfielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    }
+  ],
+  "rosterType": "active",
+  "teamId": 140
+}

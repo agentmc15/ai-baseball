@@ -1,0 +1,17 @@
+{
+  "created_at_local_note": "Run on local machine; 2026 Statcast through game_date_lt=2026-06-08.",
+  "seasons": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "sources": {
+    "baseball_savant_park_factors": "https://baseballsavant.mlb.com/leaderboard/statcast-park-factors",
+    "baseball_savant_statcast_search": "https://baseballsavant.mlb.com/statcast_search/csv",
+    "fangraphs_leaders": "https://www.fangraphs.com/api/leaders/major-league/data",
+    "fangraphs_park_factors": "https://www.fangraphs.com/api/tools/guts/data",
+    "mlb_statsapi_rosters": "https://statsapi.mlb.com/api/v1/teams/140/roster"
+  }
+}
