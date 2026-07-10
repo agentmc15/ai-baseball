@@ -8,9 +8,10 @@ import math
 import re
 import time
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Iterable
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -22,7 +23,7 @@ RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 
 SEASONS = [2022, 2023, 2024, 2025, 2026]
-CURRENT_END_DATE = "2026-06-08"
+CURRENT_END_DATE = (date.today() + timedelta(days=1)).isoformat()
 RANGERS_FG_TEAM_ID = 13
 RANGERS_MLB_TEAM_ID = 140
 
@@ -99,8 +100,18 @@ def get_text(url: str, params: dict[str, object] | None = None, timeout: int = 1
         url_with_params(url, params),
         headers={"User-Agent": "Mozilla/5.0 (compatible; RangersAnalysis/1.0)"},
     )
-    with urlopen(request, timeout=timeout) as response:
-        return response.read().decode("utf-8")
+    for attempt in range(5):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return response.read().decode("utf-8")
+        except (HTTPError, URLError) as exc:
+            retryable = not isinstance(exc, HTTPError) or exc.code == 429 or exc.code >= 500
+            if attempt == 4 or not retryable:
+                raise
+            delay = 2 ** (attempt + 1)
+            print(f"Retrying {request.full_url} in {delay}s after {exc}")
+            time.sleep(delay)
+    raise RuntimeError("HTTP retry loop exited unexpectedly")
 
 
 def get_json(url: str, params: dict[str, object] | None = None) -> object:
@@ -504,7 +515,9 @@ def main() -> None:
     make_summary_files(fg_team, fg_players, fg_pf, savant_pf, savant_distance, statcast)
 
     manifest = {
-        "created_at_local_note": "Run on local machine; 2026 Statcast through game_date_lt=2026-06-08.",
+        "created_at_local_note": (
+            f"Run on local machine; 2026 Statcast through game_date_lt={CURRENT_END_DATE}."
+        ),
         "seasons": SEASONS,
         "sources": {
             "fangraphs_leaders": FG_LEADERS_URL,

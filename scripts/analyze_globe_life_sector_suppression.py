@@ -267,6 +267,13 @@ def write_report(
             return ""
         return f"{x:.{places}f}"
 
+    def direction_text(value: float) -> str:
+        if value < 0:
+            return f"down {abs(value):.0f} ft"
+        if value > 0:
+            return f"up {value:.0f} ft"
+        return "unchanged"
+
     lines = [
         "# Globe Life Field Sector Suppression",
         "",
@@ -304,9 +311,21 @@ def write_report(
 
     lines += [
         "",
-        "The eye-catcher: balls around 100 mph / 22 degrees to CF, RCF, and RF are the ones most clearly shorter in the recent sample. In the tight observed window, CF is down about 16 ft, RCF about 13 ft, and RF about 26 ft. LF is only slightly down, and LCF is not down in that exact local window.",
+        "The eye-catcher: balls around 100 mph / 22 degrees to CF, RCF, and RF are the ones most clearly shorter in the recent sample. "
+        + "In the tight observed window, "
+        + ", ".join(
+            f"{sector} is {direction_text(float(observed[observed['sector'].eq(sector)].iloc[0]['distance_change_ft']))}"
+            for sector in SECTOR_ORDER
+        )
+        + ".",
         "",
-        "The smoothed model is more conservative, putting the 100/22 change around -7 to -9 ft for LF/LCF/CF/RCF and roughly flat in RF. That RF disagreement is a sample-size warning: the observed RF window has only 13 recent balls, but the actual comparable balls were notably short.",
+        "The smoothed model is more conservative: "
+        + ", ".join(
+            f"{sector} {direction_text(float(model[model['sector'].eq(sector)].iloc[0]['distance_change_ft']))}"
+            for sector in SECTOR_ORDER
+        )
+        + ". The observed windows remain noisy because each recent sector sample contains only "
+        + f"{int(observed['recent_n'].min())}-{int(observed['recent_n'].max())} balls; use the model as conservative context.",
         "",
         "## Transition-Year Check",
         "",

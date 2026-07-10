@@ -1,128 +1,82 @@
 # Texas Rangers Hitting, 2022-Present
 
-Data pulled on May 25, 2026 CDT. The 2026 rows are partial-season data; Baseball Savant raw pitch data was pulled with `game_date_lt=2026-05-26`.
+Data refreshed through Baseball Savant games dated July 8, 2026. Run on local machine; 2026 Statcast through game_date_lt=2026-07-10.
 
 ## Bottom Line
 
-The home-hitting problem is not a 2022-present constant. It is mostly a 2025-2026 problem.
+Texas still has a meaningful 2026 home/road offensive split, but the home offense has improved from the very early-season snapshot. FanGraphs has the Rangers at 95 home wRC+ (22nd in MLB) versus 106 on the road (7th). Home OPS is 0.685, compared with 0.731 away.
 
-From 2022-2024, Texas was either neutral or better at Globe Life Field than on the road by FanGraphs wRC+. In 2023, the home offense was elite: 133.5 home wRC+, 1st in MLB, with 143 home HR. The collapse starts in 2025 and continues into early 2026: 86.8 home wRC+ in 2025, 28th in MLB, and 80.0 home wRC+ through the 2026 pull, 27th in MLB.
+The venue signal has also moderated. Baseball Savant's 2026 Globe Life factors are 88 for runs and 99 for home runs. That still indicates run suppression, but the HR factor is now near neutral rather than the severe early-season reading.
 
-The biggest baseball reason is power conversion at home. The home ISO path goes .222 in 2023, .154 in 2024, .137 in 2025, and .112 in early 2026. Home HR fell from 143 in 2023 to 90 in 2024, 78 in 2025, and 13 so far in 2026.
-
-The environment question is real. Baseball Savant and FanGraphs both show Globe Life Field flipping from a hitter/HR-friendly run environment in 2023 to a run-suppressing park in 2024-2026. Savant has Globe Life at 112 runs / 133 HR in 2023, then 90 / 105 in 2024, 83 / 80 in 2025, and 74 / 70 in early 2026. FanGraphs 1-year basic park factor similarly moves from 108.5 in 2023 to 92.7 in 2024 and 91.0 in 2025.
+Visitors are experiencing some of the same results pressure: at Globe Life in 2026, Texas has a 0.308 wOBA and visitors have a 0.307 wOBA. But visitors own the stronger expected contact profile (0.316 approximate xwOBA versus 0.301 for Texas), so the Rangers still have a lineup/contact-quality component beyond the park itself.
 
 ## FanGraphs Team Splits
 
-| Season | Split | wRC+ | MLB Rank | OPS | SLG | ISO | HR |
-|---:|:---|---:|---:|---:|---:|---:|---:|
-| 2022 | Home | 101 | 17 | .709 | .403 | .162 | 101 |
-| 2022 | Away | 94 | 20 | .684 | .388 | .152 | 97 |
-| 2023 | Home | 134 | 1 | .844 | .495 | .222 | 143 |
-| 2023 | Away | 103 | 9 | .737 | .411 | .159 | 90 |
-| 2024 | Home | 102 | 14 | .703 | .393 | .154 | 90 |
-| 2024 | Away | 91 | 22 | .669 | .368 | .131 | 86 |
-| 2025 | Home | 87 | 28 | .660 | .363 | .137 | 78 |
-| 2025 | Away | 97 | 17 | .706 | .399 | .156 | 97 |
-| 2026 | Home | 80 | 27 | .621 | .329 | .112 | 13 |
-| 2026 | Away | 109 | 5 | .735 | .405 | .159 | 37 |
+| Season | Split | wRC+ | MLB Rank | AVG | OBP | SLG | OPS | ISO | HR |
+|---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2022 | Away | 94 | 20th | 0.236 | 0.296 | 0.388 | 0.684 | 0.152 | 97 |
+| 2022 | Home | 101 | 17th | 0.241 | 0.306 | 0.403 | 0.709 | 0.162 | 101 |
+| 2023 | Away | 103 | 9th | 0.252 | 0.326 | 0.411 | 0.737 | 0.159 | 90 |
+| 2023 | Home | 134 | 1st | 0.274 | 0.349 | 0.495 | 0.844 | 0.222 | 143 |
+| 2024 | Away | 91 | 22nd | 0.237 | 0.301 | 0.368 | 0.669 | 0.131 | 86 |
+| 2024 | Home | 102 | 14th | 0.239 | 0.310 | 0.393 | 0.703 | 0.154 | 90 |
+| 2025 | Away | 97 | 17th | 0.242 | 0.307 | 0.399 | 0.706 | 0.156 | 97 |
+| 2025 | Home | 87 | 28th | 0.225 | 0.297 | 0.363 | 0.660 | 0.137 | 78 |
+| 2026 | Away | 106 | 7th | 0.251 | 0.330 | 0.402 | 0.731 | 0.151 | 56 |
+| 2026 | Home | 95 | 22nd | 0.233 | 0.304 | 0.381 | 0.685 | 0.148 | 44 |
 
-## Statcast Contact Read
+## Statcast Contact
 
-The 2025 home offense had better underlying contact than the results suggest. At home, Texas had a .301 Statcast wOBA but an approximate .313 xwOBA, with 41.5% hard-hit and 9.3% barrels per batted ball. That profile is not great, but it does not look like a bottom-three offense on contact alone.
-
-Early 2026 is different. Home contact quality has actually dropped: approximate xwOBA .297, barrel rate 6.9%, and xSLG on contact .484. The road side is much stronger: .332 approximate xwOBA, 9.0% barrel rate, and .570 xSLG on contact.
+In 2026, the Rangers' road contact is stronger than their home contact: 0.324 versus 0.301 approximate xwOBA, with a 42.0% road hard-hit rate versus 37.5% at home.
 
 | Season | Split | wOBA | approx xwOBA | Avg EV | HardHit% | Barrel/BBE | xwOBAcon | xSLGcon |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|
-| 2023 | Home | .372 | .345 | 90.0 | 42.9% | 10.2% | .403 | .619 |
-| 2024 | Home | .315 | .314 | 88.6 | 40.0% | 7.9% | .364 | .534 |
-| 2025 | Home | .301 | .313 | 88.9 | 41.5% | 9.3% | .368 | .549 |
-| 2026 | Home | .287 | .297 | 89.4 | 41.1% | 6.9% | .339 | .484 |
+| 2023 | Away | 0.331 | 0.327 | 89.1 | 40.4% | 8.0% | 0.384 | 0.572 |
+| 2023 | Home | 0.372 | 0.345 | 90.0 | 42.9% | 10.2% | 0.403 | 0.619 |
+| 2024 | Away | 0.306 | 0.307 | 88.1 | 38.1% | 7.0% | 0.351 | 0.503 |
+| 2024 | Home | 0.315 | 0.314 | 88.6 | 40.0% | 7.9% | 0.364 | 0.534 |
+| 2025 | Away | 0.319 | 0.307 | 88.6 | 39.3% | 8.0% | 0.353 | 0.519 |
+| 2025 | Home | 0.301 | 0.313 | 88.9 | 41.5% | 9.3% | 0.368 | 0.549 |
+| 2026 | Away | 0.327 | 0.324 | 88.6 | 42.0% | 8.0% | 0.374 | 0.543 |
+| 2026 | Home | 0.308 | 0.301 | 88.0 | 37.5% | 7.2% | 0.342 | 0.492 |
 
-## Hitter-Level Notes
+## Globe Life Park Factors
 
-In 2025 at home, the lineup had too many volume spots below average:
-
-| Player | Home PA | Home wRC+ | Home SLG | Statcast approx xwOBA - wOBA |
-|:---|---:|---:|---:|---:|
-| Josh Jung | 270 | 75 | .337 | +.007 |
-| Adolis Garcia | 267 | 86 | .406 | +.017 |
-| Marcus Semien | 261 | 78 | .314 | +.040 |
-| Jonah Heim | 200 | 57 | .282 | +.004 |
-| Jake Burger | 184 | 82 | .386 | +.036 |
-| Joc Pederson | 149 | 62 | .313 | +.042 |
-
-Corey Seager, Josh Smith, and Wyatt Langford carried the useful home production in 2025. The broader issue was that the middle/lower half did not turn hard contact into enough bases.
-
-## Globe Life Field Environment
-
-Baseball Savant park factors show a clear shift:
-
-| Season | Runs | wOBA | HR | xwOBAcon | Notes |
-|---:|---:|---:|---:|---:|:---|
-| 2022 | 104 | 102 | 113 | 101 | Slightly hitter-friendly |
-| 2023 | 112 | 106 | 133 | 102 | Very hitter/HR-friendly |
-| 2024 | 90 | 95 | 105 | 99 | Runs suppressed, HR roughly neutral-to-positive |
-| 2025 | 83 | 91 | 80 | 99 | Strong run and HR suppression |
-| 2026 | 74 | 86 | 70 | 93 | Early sample, very pitcher-friendly |
-
-Savant's distance/environment table also changed. Extra distance at Globe Life was +7.7 feet in 2022 and +5.2 in 2023, then -0.1 in 2024 and -0.9 in 2025. The residual "environment extra distance" moved from +3.9 and +1.8 in 2022-2023 to -4.1 and -4.9 in 2024-2025. That suggests something about the venue conditions was less favorable for ball carry in 2024-2025, though 2026's early distance data has bounced positive while run/HR park factors remain low.
-
-Official Rangers game notes also show roof status matters. Through Sept. 8, 2025, only 57 of 426 regular-season games at Globe Life Field had started with the roof open. Rangers and opponents combined for a higher offensive environment when open: 10.04 runs/game and 2.74 HR/game with the roof open versus 8.60 runs/game and 2.37 HR/game closed.
+| Season | Runs | wOBA | HR | xwOBAcon | Extra Distance | Environment Extra Distance |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2022 | 104 | 102 | 113 | 101 | 7.7 ft | 3.9 ft |
+| 2023 | 112 | 106 | 133 | 102 | 5.2 ft | 1.8 ft |
+| 2024 | 90 | 95 | 105 | 99 | -0.1 ft | -4.1 ft |
+| 2025 | 83 | 91 | 80 | 99 | -0.9 ft | -4.9 ft |
+| 2026 | 88 | 94 | 99 | 96 | 7.5 ft | 3.9 ft |
 
 ## Rangers vs Visitors at Globe Life
 
-I also pulled all Baseball Savant pitch-level rows at Globe Life Field, then split batters by inning half: Rangers in the bottom half, visitors in the top half. This is the direct same-park comparison.
-
 | Season | Group | wOBA | approx xwOBA | HR | HR/PA | Avg EV | HardHit% | Barrel/BBE | xwOBAcon | xSLGcon |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2022 | Rangers | .317 | .307 | 101 | 3.4% | 88.4 | 38.0% | 8.2% | .364 | .538 |
-| 2022 | Visitors | .331 | .326 | 97 | 3.1% | 88.6 | 39.4% | 8.4% | .376 | .553 |
-| 2023 | Rangers | .372 | .345 | 143 | 4.6% | 90.0 | 42.9% | 10.2% | .403 | .619 |
-| 2023 | Visitors | .326 | .311 | 113 | 3.7% | 88.8 | 40.0% | 8.7% | .365 | .550 |
-| 2024 | Rangers | .315 | .314 | 90 | 3.1% | 88.6 | 40.0% | 7.9% | .364 | .534 |
-| 2024 | Visitors | .294 | .307 | 94 | 3.1% | 88.6 | 39.6% | 8.0% | .369 | .541 |
-| 2025 | Rangers | .301 | .313 | 78 | 2.7% | 88.9 | 41.5% | 9.3% | .368 | .549 |
-| 2025 | Visitors | .282 | .306 | 72 | 2.4% | 88.5 | 40.4% | 8.7% | .363 | .543 |
-| 2026 | Rangers | .287 | .297 | 13 | 1.8% | 89.4 | 41.1% | 6.9% | .339 | .484 |
-| 2026 | Visitors | .273 | .307 | 19 | 2.5% | 89.4 | 42.3% | 8.0% | .365 | .532 |
-
-Visitors do appear to have the same park-results issue in 2024-2026. Their actual wOBA at Globe Life fell from .326 in 2023 to .294 in 2024, .282 in 2025, and .273 in early 2026. Their expected contact did not collapse nearly as much, especially in 2025-2026, which is another clue that the park has been suppressing outcomes.
-
-But the Rangers have an additional 2026 home-specific issue. Visitors have a better early-2026 expected profile at Globe Life than Texas: .307 approx xwOBA vs .297, 8.0% barrels per BBE vs 6.9%, .365 xwOBAcon vs .339, and .532 xSLGcon vs .484. So: yes, visitors are also being suppressed by the venue, but the Rangers' early-2026 home contact/power profile is weaker than the visitors' profile in the same park.
+| 2022 | Rangers | 0.317 | 0.307 | 101 | 3.4% | 88.4 | 38.0% | 8.2% | 0.364 | 0.538 |
+| 2022 | Visitors | 0.331 | 0.326 | 97 | 3.1% | 88.6 | 39.4% | 8.4% | 0.376 | 0.553 |
+| 2023 | Rangers | 0.372 | 0.345 | 143 | 4.6% | 90.0 | 42.9% | 10.2% | 0.403 | 0.619 |
+| 2023 | Visitors | 0.326 | 0.311 | 113 | 3.7% | 88.8 | 40.0% | 8.7% | 0.365 | 0.550 |
+| 2024 | Rangers | 0.315 | 0.314 | 90 | 3.1% | 88.6 | 40.0% | 7.9% | 0.364 | 0.534 |
+| 2024 | Visitors | 0.294 | 0.307 | 94 | 3.1% | 88.6 | 39.6% | 8.0% | 0.369 | 0.541 |
+| 2025 | Rangers | 0.301 | 0.313 | 78 | 2.7% | 88.9 | 41.5% | 9.3% | 0.368 | 0.549 |
+| 2025 | Visitors | 0.282 | 0.306 | 72 | 2.4% | 88.5 | 40.4% | 8.7% | 0.363 | 0.543 |
+| 2026 | Rangers | 0.308 | 0.301 | 44 | 3.0% | 88.0 | 37.5% | 7.2% | 0.342 | 0.492 |
+| 2026 | Visitors | 0.307 | 0.316 | 52 | 3.3% | 88.7 | 40.7% | 8.0% | 0.374 | 0.546 |
 
 ## Interpretation
 
-The Rangers' home underperformance is probably a combined effect:
+1. The 2026 home offense remains below the road offense, especially in expected contact and hard-hit rate.
+2. Globe Life still suppresses total runs, but its 2026 home-run factor has moved close to neutral as the sample has grown.
+3. Visitors have nearly the same actual 2026 wOBA at Globe Life as Texas, confirming a shared park effect.
+4. Visitors' stronger expected contact metrics show that the Rangers' home problem is not purely environmental.
+5. The sector analysis remains the better tool for the carry question because it controls for EV, launch angle, and spray direction.
 
-1. Lineup regression from the 2023 peak. The 2023 team was not merely "good at home"; it was the best home offense in baseball by wRC+.
-2. Home power collapse. The fall in ISO and HR is the most visible difference, especially 2025-2026.
-3. Park shift. Globe Life's measured environment became materially less friendly after 2023 by both FanGraphs and Savant.
-4. Visitor suppression. Visiting teams at Globe Life also saw poor actual results in 2024-2026, especially in 2025-2026, so this is not purely a Rangers-only phenomenon.
-5. 2025 contact/results gap. The 2025 home contact was mediocre-to-decent, but results lagged expected quality, which points to park conversion, batted-ball distribution, defense/luck, and sequencing.
-6. 2026 contact gap. Early 2026 is not just bad luck at home; the Rangers' power contact itself is worse than both their road profile and the visitors' Globe Life profile.
+## Main Files
 
-## Files
-
-Raw extracts:
-- `data/raw/fangraphs_team_batting_2022_2026_all_splits.csv`
-- `data/raw/fangraphs_rangers_player_batting_2022_2026_all_splits.csv`
-- `data/raw/savant_statcast_rangers_batting_2022_2026.csv`
-- `data/raw/savant_park_factors_year_2022_2026.csv`
-- `data/raw/savant_park_factors_distance_2022_2026.csv`
-
-Processed summaries:
 - `data/processed/rangers_hitting_combined_summary_2022_2026.csv`
-- `data/processed/fangraphs_rangers_team_batting_2022_2026.csv`
-- `data/processed/savant_rangers_statcast_home_road_2022_2026.csv`
 - `data/processed/savant_globe_life_rangers_vs_visitors_2022_2026.csv`
 - `data/processed/savant_globe_life_park_factors_2022_2026.csv`
-- `data/processed/savant_globe_life_distance_environment_2022_2026.csv`
-
-Sources:
-- FanGraphs Major League Leaderboards: https://www.fangraphs.com/leaders/major-league
-- FanGraphs Guts Park Factors: https://www.fangraphs.com/tools/guts?type=pf
-- Baseball Savant Statcast Search: https://baseballsavant.mlb.com/statcast_search
-- Baseball Savant Statcast Park Factors: https://baseballsavant.mlb.com/leaderboard/statcast-park-factors
-- Rangers game notes, Sept. 8, 2025: https://img.mlbstatic.com/mlb-images/image/upload/mlb/axgtruayle51bowz7ggh.pdf
+- `reports/globe_life_sector_suppression.md`
+- `reports/globe_life_ev_la_countermeasures.md`

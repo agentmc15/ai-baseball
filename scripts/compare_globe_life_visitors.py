@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
 import io
 import time
+from datetime import date, timedelta
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -15,7 +18,7 @@ RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 
 SEASONS = [2022, 2023, 2024, 2025, 2026]
-CURRENT_END_DATE = "2026-06-08"
+CURRENT_END_DATE = (date.today() + timedelta(days=1)).isoformat()
 GLOBE_LIFE_FIELD_ID = "5325"
 SAVANT_STATCAST_URL = "https://baseballsavant.mlb.com/statcast_search/csv"
 
@@ -31,8 +34,18 @@ def get_text(url: str, params: dict[str, object], timeout: int = 300) -> str:
         f"{url}?{urlencode(params)}",
         headers={"User-Agent": "Mozilla/5.0 (compatible; RangersAnalysis/1.0)"},
     )
-    with urlopen(request, timeout=timeout) as response:
-        return response.read().decode("utf-8")
+    for attempt in range(5):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return response.read().decode("utf-8")
+        except (HTTPError, URLError) as exc:
+            retryable = not isinstance(exc, HTTPError) or exc.code == 429 or exc.code >= 500
+            if attempt == 4 or not retryable:
+                raise
+            delay = 2 ** (attempt + 1)
+            print(f"Retrying {request.full_url} in {delay}s after {exc}")
+            time.sleep(delay)
+    raise RuntimeError("HTTP retry loop exited unexpectedly")
 
 
 def fetch_globe_life_statcast(refresh: bool = False) -> pd.DataFrame:
@@ -148,9 +161,13 @@ def summarize_globe_life(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--force", action="store_true", help="Refresh stadium Statcast source files.")
+    args = parser.parse_args()
+
     RAW.mkdir(parents=True, exist_ok=True)
     PROCESSED.mkdir(parents=True, exist_ok=True)
-    statcast = fetch_globe_life_statcast()
+    statcast = fetch_globe_life_statcast(refresh=args.force)
     summary = summarize_globe_life(statcast)
     summary.to_csv(
         PROCESSED / "savant_globe_life_rangers_vs_visitors_2022_2026.csv",

@@ -1,24 +1,24 @@
 # Rangers Rankings Since 2024
 
-Window: 2024 regular season through completed 2026 regular-season games available before June 8, 2026. Batting ranks use FanGraphs team batting splits aggregated from raw counts. W-L% uses completed MLB StatsAPI regular-season games.
+Window: 2024 regular season through completed 2026 regular-season games available before July 10, 2026. Batting ranks use FanGraphs team batting splits aggregated from raw counts. W-L% uses completed MLB StatsAPI regular-season games.
 
 | Split | Games | Runs | BA | OBP | SLG | W-L% |
 |---|---:|---:|---:|---:|---:|---:|
-| Road | 2015 | 854 (15th) | 0.240 (18th) | 0.308 (17th) | 0.386 (20th) | 0.427 (19th) |
-| Overall | 5632 | 1619 (23rd) | 0.236 (26th) | 0.305 (26th) | 0.380 (29th) | 0.485 (16th) |
+| Road | 213 | 922 (14th) | 0.242 (17th) | 0.310 (16th) | 0.388 (23rd) | 0.437 (20th) |
+| Overall | 418 | 1743 (23rd) | 0.238 (25th) | 0.307 (26th) | 0.383 (28th) | 0.495 (16th) |
 
 Plain ranks only:
 
 ## Road
-- Runs: 15th
-- BA: 18th
-- OBP: 17th
-- SLG: 20th
-- W-L%: 19th
+- Runs: 14th
+- BA: 17th
+- OBP: 16th
+- SLG: 23rd
+- W-L%: 20th
 
 ## Overall
 - Runs: 23rd
-- BA: 26th
+- BA: 25th
 - OBP: 26th
-- SLG: 29th
+- SLG: 28th
 - W-L%: 16th

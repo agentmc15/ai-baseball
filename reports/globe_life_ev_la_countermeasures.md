@@ -14,23 +14,23 @@ Straight center field is the danger zone. Even at 100-109 mph, recent CF batted 
 
 | LA Band | Recent BBE | Avg Distance | HR Rate | Batted-Ball wOBA |
 |:---|---:|---:|---:|---:|
-| 8-13 | 177 | 207.4 ft | 0.0% | 0.794 |
-| 14-19 | 184 | 315.0 ft | 1.1% | 0.605 |
-| 20-25 | 178 | 374.4 ft | 27.0% | 0.906 |
-| 26-31 | 116 | 398.0 ft | 52.6% | 1.098 |
-| 32-37 | 72 | 385.6 ft | 37.5% | 0.767 |
-| 38-40 | 19 | 371.2 ft | 47.4% | 0.947 |
+| 8-13 | 203 | 209.1 ft | 0.0% | 0.808 |
+| 14-19 | 202 | 313.9 ft | 1.0% | 0.606 |
+| 20-25 | 194 | 374.6 ft | 28.4% | 0.935 |
+| 26-31 | 127 | 398.9 ft | 55.9% | 1.160 |
+| 32-37 | 84 | 387.3 ft | 41.7% | 0.848 |
+| 38-40 | 20 | 371.2 ft | 45.0% | 0.900 |
 
 Compared with 2022-2023, the 100-109 mph band is down hard in the traditional carry bands. The line-drive bands, especially 8-19 degrees, still work for hits but do not create HR damage.
 
 | LA Band | Distance Change | HR Rate 2022-23 | HR Rate 2025-26 | wOBA Change |
 |:---|---:|---:|---:|---:|
-| 8-13 | -8.8 ft | 0.3% | 0.0% | -0.047 |
-| 14-19 | -5.4 ft | 1.3% | 1.1% | -0.092 |
-| 20-25 | -11.0 ft | 43.5% | 27.0% | -0.332 |
-| 26-31 | -7.3 ft | 74.5% | 52.6% | -0.467 |
-| 32-37 | -13.1 ft | 65.5% | 37.5% | -0.554 |
-| 38-40 | -5.5 ft | 31.0% | 47.4% | 0.327 |
+| 8-13 | -7.1 ft | 0.3% | 0.0% | -0.033 |
+| 14-19 | -6.5 ft | 1.3% | 1.0% | -0.091 |
+| 20-25 | -10.7 ft | 43.5% | 28.4% | -0.303 |
+| 26-31 | -6.3 ft | 74.5% | 55.9% | -0.404 |
+| 32-37 | -11.4 ft | 65.5% | 41.7% | -0.473 |
+| 38-40 | -5.6 ft | 31.0% | 45.0% | 0.279 |
 
 Read plainly: low line drives are not getting knocked down the most. The biggest damage loss is in balls that need carry: 20-25 degrees, 26-31 degrees, and especially 32-37 degrees. To chase power, getting slightly more under the ball can help if it means moving from 20-25 into 26-31 degrees, but getting too high into 32-37 has been a poor tradeoff unless the ball is pulled hard enough or hit 110+.
 
@@ -40,11 +40,11 @@ Best HR launch-angle band, requiring at least five recent batted balls in the se
 
 | Sector | EV 95-99 | EV 100-104 | EV 105-109 | EV 110+ |
 |:---|:---|:---|:---|:---|
-| LF | 32-37 (29% HR) | 32-37 (88% HR) | 26-31 (100% HR) | 20-25 (83% HR) |
-| LCF | 26-31 (6% HR) | 26-31 (53% HR) | 26-31 (88% HR) |  |
-| CF | No HRs | 26-31 (4% HR) | 26-31 (43% HR) | 20-25 (83% HR) |
-| RCF | 26-31 (10% HR) | 26-31 (40% HR) | 26-31 (80% HR) | 26-31 (100% HR) |
-| RF | 32-37 (44% HR) | 26-31 (100% HR) | 26-31 (100% HR) |  |
+| LF | 26-31 (31% HR) | 32-37 (89% HR) | 26-31 (100% HR) | 20-25 (86% HR) |
+| LCF | 32-37 (10% HR) | 26-31 (53% HR) | 26-31 (89% HR) |  |
+| CF | No HRs | 26-31 (10% HR) | 26-31 (43% HR) | 20-25 (83% HR) |
+| RCF | 26-31 (10% HR) | 26-31 (45% HR) | 26-31 (80% HR) | 26-31 (100% HR) |
+| RF | 32-37 (55% HR) | 26-31 (100% HR) | 26-31 (100% HR) |  |
 
 ## Current Rangers Most Exposed
 
@@ -52,31 +52,31 @@ This ranks current 40-man hitters by estimated controlled carry loss on their 20
 
 | Hitter | Status | BBE | Matched BBE | Total Loss | Loss/Matched BBE | Severe Rate | Dead-Zone Rate |
 |:---|:---|---:|---:|---:|---:|---:|---:|
-| Josh Jung | Active | 103 | 48 | 530.0 ft | 11.0 ft | 52% | 15% |
-| Wyatt Langford | Active | 72 | 17 | 323.1 ft | 19.0 ft | 71% | 10% |
-| Josh Smith | Injured 10-Day | 63 | 28 | 308.0 ft | 11.0 ft | 46% | 19% |
-| Joc Pederson | Active | 62 | 25 | 294.6 ft | 11.8 ft | 56% | 13% |
-| Jake Burger | Active | 70 | 30 | 261.2 ft | 8.7 ft | 40% | 16% |
-| Kyle Higashioka | Active | 58 | 22 | 212.7 ft | 9.7 ft | 41% | 9% |
-| Corey Seager | Active | 85 | 24 | 159.3 ft | 6.6 ft | 42% | 11% |
-| Alejandro Osuna | Reassigned to Minors | 32 | 12 | 92.4 ft | 7.7 ft | 33% | 12% |
-| Evan Carter | Active | 27 | 14 | 91.6 ft | 6.5 ft | 29% | 7% |
-| Ezequiel Duran | Active | 40 | 15 | 88.3 ft | 5.9 ft | 40% | 5% |
-| Brandon Nimmo | Active | 36 | 15 | 74.4 ft | 5.0 ft | 27% | 14% |
-| Cody Freeman | Reassigned to Minors | 16 | 8 | 64.2 ft | 8.0 ft | 38% | 0% |
+| Josh Jung | Active | 117 | 56 | 511.4 ft | 9.1 ft | 41% | 15% |
+| Wyatt Langford | Active | 80 | 19 | 350.2 ft | 18.4 ft | 68% | 9% |
+| Josh Smith | Reassigned to Minors | 70 | 31 | 323.6 ft | 10.4 ft | 45% | 19% |
+| Joc Pederson | Active | 70 | 32 | 307.0 ft | 9.6 ft | 50% | 13% |
+| Jake Burger | Active | 80 | 32 | 304.9 ft | 9.5 ft | 41% | 14% |
+| Kyle Higashioka | Active | 62 | 23 | 190.6 ft | 8.3 ft | 35% | 8% |
+| Corey Seager | Injured 10-Day | 85 | 24 | 155.5 ft | 6.5 ft | 38% | 11% |
+| Brandon Nimmo | Active | 50 | 21 | 144.0 ft | 6.9 ft | 33% | 16% |
+| Alejandro Osuna | Active | 42 | 15 | 122.2 ft | 8.1 ft | 40% | 12% |
+| Ezequiel Duran | Active | 54 | 18 | 92.6 ft | 5.1 ft | 33% | 6% |
+| Evan Carter | Active | 30 | 15 | 84.0 ft | 5.6 ft | 27% | 10% |
+| Cody Freeman | Injured 10-Day | 17 | 8 | 64.2 ft | 8.0 ft | 38% | 0% |
 
 Highest loss per matched batted ball, minimum 10 matched BBE:
 
 | Hitter | Status | Matched BBE | Loss/Matched BBE | Severe Rate |
 |:---|:---|---:|---:|---:|
-| Wyatt Langford | Active | 17 | 19.0 ft | 71% |
-| Joc Pederson | Active | 25 | 11.8 ft | 56% |
-| Josh Jung | Active | 48 | 11.0 ft | 52% |
-| Josh Smith | Injured 10-Day | 28 | 11.0 ft | 46% |
-| Kyle Higashioka | Active | 22 | 9.7 ft | 41% |
-| Jake Burger | Active | 30 | 8.7 ft | 40% |
-| Alejandro Osuna | Reassigned to Minors | 12 | 7.7 ft | 33% |
-| Corey Seager | Active | 24 | 6.6 ft | 42% |
+| Wyatt Langford | Active | 19 | 18.4 ft | 68% |
+| Josh Smith | Reassigned to Minors | 31 | 10.4 ft | 45% |
+| Joc Pederson | Active | 32 | 9.6 ft | 50% |
+| Jake Burger | Active | 32 | 9.5 ft | 41% |
+| Josh Jung | Active | 56 | 9.1 ft | 41% |
+| Kyle Higashioka | Active | 23 | 8.3 ft | 35% |
+| Alejandro Osuna | Active | 15 | 8.1 ft | 40% |
+| Brandon Nimmo | Active | 21 | 6.9 ft | 33% |
 
 ## Read on Individual Hitters
 

@@ -3,6 +3,44 @@
   "link": "/api/v1/teams/140/roster",
   "roster": [
     {
+      "jerseyNumber": "19",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Alejandro Osuna",
+        "id": 696030,
+        "link": "/api/v1/people/696030"
+      },
+      "position": {
+        "abbreviation": "LF",
+        "code": "7",
+        "name": "Outfielder",
+        "type": "Outfielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "70",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Ben Peoples",
+        "id": 687239,
+        "link": "/api/v1/people/687239"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
       "jerseyNumber": "24",
       "parentTeamId": 140,
       "person": {
@@ -41,18 +79,56 @@
       }
     },
     {
-      "jerseyNumber": "5",
+      "jerseyNumber": "27",
       "parentTeamId": 140,
       "person": {
-        "fullName": "Corey Seager",
-        "id": 608369,
-        "link": "/api/v1/people/608369"
+        "fullName": "Cam Cauley",
+        "id": 695508,
+        "link": "/api/v1/people/695508"
       },
       "position": {
         "abbreviation": "SS",
         "code": "6",
         "name": "Shortstop",
         "type": "Infielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "31",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Chris Martin",
+        "id": 455119,
+        "link": "/api/v1/people/455119"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
+      "jerseyNumber": "60",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Cole Winn",
+        "id": 668390,
+        "link": "/api/v1/people/668390"
+      },
+      "position": {
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
       },
       "status": {
         "code": "A",
@@ -106,9 +182,9 @@
         "link": "/api/v1/people/677649"
       },
       "position": {
-        "abbreviation": "2B",
-        "code": "4",
-        "name": "Second Base",
+        "abbreviation": "SS",
+        "code": "6",
+        "name": "Shortstop",
         "type": "Infielder"
       },
       "status": {
@@ -117,12 +193,12 @@
       }
     },
     {
-      "jerseyNumber": "22",
+      "jerseyNumber": "65",
       "parentTeamId": 140,
       "person": {
-        "fullName": "Jack Leiter",
-        "id": 683004,
-        "link": "/api/v1/people/683004"
+        "fullName": "Gavin Collyer",
+        "id": 686560,
+        "link": "/api/v1/people/686560"
       },
       "position": {
         "abbreviation": "P",
@@ -186,44 +262,6 @@
         "code": "3",
         "name": "First Base",
         "type": "Infielder"
-      },
-      "status": {
-        "code": "A",
-        "description": "Active"
-      }
-    },
-    {
-      "jerseyNumber": "16",
-      "parentTeamId": 140,
-      "person": {
-        "fullName": "Jakob Junis",
-        "id": 596001,
-        "link": "/api/v1/people/596001"
-      },
-      "position": {
-        "abbreviation": "P",
-        "code": "1",
-        "name": "Pitcher",
-        "type": "Pitcher"
-      },
-      "status": {
-        "code": "A",
-        "description": "Active"
-      }
-    },
-    {
-      "jerseyNumber": "68",
-      "parentTeamId": 140,
-      "person": {
-        "fullName": "Jalen Beeks",
-        "id": 656222,
-        "link": "/api/v1/people/656222"
-      },
-      "position": {
-        "abbreviation": "P",
-        "code": "1",
-        "name": "Pitcher",
-        "type": "Pitcher"
       },
       "status": {
         "code": "A",
@@ -326,25 +364,6 @@
       }
     },
     {
-      "jerseyNumber": "57",
-      "parentTeamId": 140,
-      "person": {
-        "fullName": "Luis Curvelo",
-        "id": 681168,
-        "link": "/api/v1/people/681168"
-      },
-      "position": {
-        "abbreviation": "P",
-        "code": "1",
-        "name": "Pitcher",
-        "type": "Pitcher"
-      },
-      "status": {
-        "code": "A",
-        "description": "Active"
-      }
-    },
-    {
       "jerseyNumber": "1",
       "parentTeamId": 140,
       "person": {
@@ -357,25 +376,6 @@
         "code": "1",
         "name": "Pitcher",
         "type": "Pitcher"
-      },
-      "status": {
-        "code": "A",
-        "description": "Active"
-      }
-    },
-    {
-      "jerseyNumber": "23",
-      "parentTeamId": 140,
-      "person": {
-        "fullName": "Michael Helman",
-        "id": 680737,
-        "link": "/api/v1/people/680737"
-      },
-      "position": {
-        "abbreviation": "CF",
-        "code": "8",
-        "name": "Outfielder",
-        "type": "Outfielder"
       },
       "status": {
         "code": "A",

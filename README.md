@@ -20,12 +20,20 @@ Local analysis project for studying Texas Rangers hitting performance from 2022 
 
 ## Refresh Notes
 
-The latest local refresh used 2026 Statcast queries through `game_date_lt=2026-06-08`; the newest returned Baseball Savant game dates were `2026-06-06`.
+The 2026 query endpoint is calculated dynamically at runtime. The exact exclusive Statcast cutoff used by the latest refresh is recorded in `data/processed/manifest.json`.
 
-Run the main refresh with:
+Run the complete refresh in this order:
 
 ```bash
 python3 scripts/fetch_and_analyze_rangers.py
+python3 scripts/compare_globe_life_visitors.py --force
+python3 scripts/analyze_globe_life_sector_suppression.py
+python3 scripts/analyze_globe_life_ev_la_and_hitter_impact.py
+python3 scripts/estimate_2023_rangers_hr_2026_globe_life.py
+python3 scripts/screen_globe_life_value_hitters.py --force
+python3 scripts/rangers_since_2024_rankings.py --force
+python3 scripts/generate_rangers_overview_report.py
+python3 scripts/create_globe_life_dead_zone_visual.py
 ```
 
-Some scripts expect common data-science packages such as `pandas`, `numpy`, and `matplotlib`.
+The scripts expect common data-science packages including `pandas`, `numpy`, and `matplotlib`. External fetch helpers retry transient HTTP 429 and 5xx responses automatically.

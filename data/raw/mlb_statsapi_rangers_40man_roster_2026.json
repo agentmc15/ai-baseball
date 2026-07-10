@@ -17,27 +17,27 @@
         "type": "Outfielder"
       },
       "status": {
-        "code": "RM",
-        "description": "Reassigned to Minors"
+        "code": "A",
+        "description": "Active"
       }
     },
     {
-      "jerseyNumber": "",
+      "jerseyNumber": "70",
       "parentTeamId": 140,
       "person": {
-        "fullName": "Blaine Crim",
-        "id": 688760,
-        "link": "/api/v1/people/688760"
+        "fullName": "Ben Peoples",
+        "id": 687239,
+        "link": "/api/v1/people/687239"
       },
       "position": {
-        "abbreviation": "1B",
-        "code": "3",
-        "name": "First Base",
-        "type": "Infielder"
+        "abbreviation": "P",
+        "code": "1",
+        "name": "Pitcher",
+        "type": "Pitcher"
       },
       "status": {
-        "code": "RM",
-        "description": "Reassigned to Minors"
+        "code": "A",
+        "description": "Active"
       }
     },
     {
@@ -79,6 +79,25 @@
       }
     },
     {
+      "jerseyNumber": "27",
+      "parentTeamId": 140,
+      "person": {
+        "fullName": "Cam Cauley",
+        "id": 695508,
+        "link": "/api/v1/people/695508"
+      },
+      "position": {
+        "abbreviation": "SS",
+        "code": "6",
+        "name": "Shortstop",
+        "type": "Infielder"
+      },
+      "status": {
+        "code": "A",
+        "description": "Active"
+      }
+    },
+    {
       "jerseyNumber": "45",
       "note": "Right intercostal strain.",
       "parentTeamId": 140,
@@ -100,7 +119,6 @@
     },
     {
       "jerseyNumber": "31",
-      "note": "Right shoulder impingement",
       "parentTeamId": 140,
       "person": {
         "fullName": "Chris Martin",
@@ -114,13 +132,13 @@
         "type": "Pitcher"
       },
       "status": {
-        "code": "D15",
-        "description": "Injured 15-Day"
+        "code": "A",
+        "description": "Active"
       }
     },
     {
       "jerseyNumber": "61",
-      "note": "Left elbow surgery rehab",
+      "note": "Left elbow surgery rehab.",
       "parentTeamId": 140,
       "person": {
         "fullName": "Cody Bradford",
@@ -140,6 +158,7 @@
     },
     {
       "jerseyNumber": "39",
+      "note": "Herniated disc",
       "parentTeamId": 140,
       "person": {
         "fullName": "Cody Freeman",
@@ -153,13 +172,12 @@
         "type": "Infielder"
       },
       "status": {
-        "code": "RM",
-        "description": "Reassigned to Minors"
+        "code": "D10",
+        "description": "Injured 10-Day"
       }
     },
     {
       "jerseyNumber": "60",
-      "note": "Right arm fatigue.",
       "parentTeamId": 140,
       "person": {
         "fullName": "Cole Winn",
@@ -173,12 +191,13 @@
         "type": "Pitcher"
       },
       "status": {
-        "code": "D15",
-        "description": "Injured 15-Day"
+        "code": "A",
+        "description": "Active"
       }
     },
     {
       "jerseyNumber": "5",
+      "note": "Lower back inflammation.",
       "parentTeamId": 140,
       "person": {
         "fullName": "Corey Seager",
@@ -192,8 +211,8 @@
         "type": "Infielder"
       },
       "status": {
-        "code": "A",
-        "description": "Active"
+        "code": "D10",
+        "description": "Injured 10-Day"
       }
     },
     {
@@ -301,9 +320,9 @@
         "link": "/api/v1/people/677649"
       },
       "position": {
-        "abbreviation": "2B",
-        "code": "4",
-        "name": "Second Base",
+        "abbreviation": "SS",
+        "code": "6",
+        "name": "Shortstop",
         "type": "Infielder"
       },
       "status": {
@@ -326,12 +345,13 @@
         "type": "Pitcher"
       },
       "status": {
-        "code": "RM",
-        "description": "Reassigned to Minors"
+        "code": "A",
+        "description": "Active"
       }
     },
     {
       "jerseyNumber": "22",
+      "note": "Right ankle posterior impingement.",
       "parentTeamId": 140,
       "person": {
         "fullName": "Jack Leiter",
@@ -345,8 +365,8 @@
         "type": "Pitcher"
       },
       "status": {
-        "code": "A",
-        "description": "Active"
+        "code": "D15",
+        "description": "Injured 15-Day"
       }
     },
     {
@@ -408,6 +428,7 @@
     },
     {
       "jerseyNumber": "16",
+      "note": "Left hip impingement.",
       "parentTeamId": 140,
       "person": {
         "fullName": "Jakob Junis",
@@ -421,12 +442,13 @@
         "type": "Pitcher"
       },
       "status": {
-        "code": "A",
-        "description": "Active"
+        "code": "D15",
+        "description": "Injured 15-Day"
       }
     },
     {
       "jerseyNumber": "68",
+      "note": "Low back spasms.",
       "parentTeamId": 140,
       "person": {
         "fullName": "Jalen Beeks",
@@ -440,8 +462,8 @@
         "type": "Pitcher"
       },
       "status": {
-        "code": "A",
-        "description": "Active"
+        "code": "D10",
+        "description": "Injured 10-Day"
       }
     },
     {
@@ -523,7 +545,6 @@
     },
     {
       "jerseyNumber": "8",
-      "note": "Right glute strain.",
       "parentTeamId": 140,
       "person": {
         "fullName": "Josh Smith",
@@ -537,8 +558,8 @@
         "type": "Infielder"
       },
       "status": {
-        "code": "D10",
-        "description": "Injured 10-Day"
+        "code": "RM",
+        "description": "Reassigned to Minors"
       }
     },
     {
@@ -632,8 +653,8 @@
         "type": "Pitcher"
       },
       "status": {
-        "code": "A",
-        "description": "Active"
+        "code": "RM",
+        "description": "Reassigned to Minors"
       }
     },
     {
@@ -657,6 +678,7 @@
     },
     {
       "jerseyNumber": "23",
+      "note": "Right finger fracture",
       "parentTeamId": 140,
       "person": {
         "fullName": "Michael Helman",
@@ -670,27 +692,8 @@
         "type": "Outfielder"
       },
       "status": {
-        "code": "A",
-        "description": "Active"
-      }
-    },
-    {
-      "jerseyNumber": "63",
-      "parentTeamId": 140,
-      "person": {
-        "fullName": "Michel Ota\u00f1ez",
-        "id": 671305,
-        "link": "/api/v1/people/671305"
-      },
-      "position": {
-        "abbreviation": "P",
-        "code": "1",
-        "name": "Pitcher",
-        "type": "Pitcher"
-      },
-      "status": {
-        "code": "RM",
-        "description": "Reassigned to Minors"
+        "code": "D60",
+        "description": "Injured 60-Day"
       }
     },
     {
@@ -808,7 +811,7 @@
       }
     },
     {
-      "jerseyNumber": "84",
+      "jerseyNumber": "47",
       "parentTeamId": 140,
       "person": {
         "fullName": "Winston Santos",

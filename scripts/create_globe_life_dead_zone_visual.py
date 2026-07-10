@@ -202,10 +202,17 @@ def main() -> None:
         )
 
     # Local 100/22 dead-zone callouts.
+    observed_change = ev100_obs["distance_change_ft"].to_dict()
+    observed_n = ev100_obs["recent_n"].to_dict()
+    total_lost_hr = int(hr_by_sector["lost"].sum())
     callouts = {
-        "CF": (0, 364, "100 EV / 22 LA\nCF: -16 ft"),
-        "RCF": (20, 360, "RCF: -13 ft\n9 of 13 lost HR"),
-        "RF": (37, 316, "RF: -26 ft\nshort sample, loud signal"),
+        "CF": (0, 364, f"100 EV / 22 LA\nCF: {observed_change['CF']:+.0f} ft"),
+        "RCF": (
+            20,
+            360,
+            f"RCF: {observed_change['RCF']:+.0f} ft\n{int(hr_by_sector.loc['RCF', 'lost'])} of {total_lost_hr} lost HR",
+        ),
+        "RF": (37, 316, f"RF: {observed_change['RF']:+.0f} ft\nrecent sample: {int(observed_n['RF'])}"),
     }
     for sector, (angle, distance, text) in callouts.items():
         x0, y0 = xy(distance, angle)

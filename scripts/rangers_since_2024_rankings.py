@@ -4,7 +4,9 @@ from __future__ import annotations
 import argparse
 import json
 import time
+from datetime import date, timedelta
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -18,6 +20,7 @@ REPORTS = ROOT / "reports"
 
 SEASONS = [2024, 2025, 2026]
 SPLITS = {"overall": 0, "road": 16}
+CURRENT_END_DATE = (date.today() + timedelta(days=1)).isoformat()
 FG_LEADERS_URL = "https://www.fangraphs.com/api/leaders/major-league/data"
 MLB_SCHEDULE_URL = "https://statsapi.mlb.com/api/v1/schedule"
 
@@ -53,8 +56,18 @@ def get_json(url: str, params: dict[str, object], timeout: int = 180) -> object:
         f"{url}?{urlencode(params)}",
         headers={"User-Agent": "Mozilla/5.0 (compatible; RangersAnalysis/1.0)"},
     )
-    with urlopen(request, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+    for attempt in range(5):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except (HTTPError, URLError) as exc:
+            retryable = not isinstance(exc, HTTPError) or exc.code == 429 or exc.code >= 500
+            if attempt == 4 or not retryable:
+                raise
+            delay = 2 ** (attempt + 1)
+            print(f"Retrying {request.full_url} in {delay}s after {exc}")
+            time.sleep(delay)
+    raise RuntimeError("HTTP retry loop exited unexpectedly")
 
 
 def load_or_fetch_fangraphs(force: bool = False) -> pd.DataFrame:
@@ -112,20 +125,33 @@ def aggregate_batting(fg: pd.DataFrame) -> pd.DataFrame:
 
 def load_or_fetch_schedule(force: bool = False) -> pd.DataFrame:
     path = RAW / "mlb_schedule_regular_season_2024_2026_to_date.json"
-    if path.exists() and not force:
+    use_cache = path.exists() and not force
+    if use_cache:
         payload = json.loads(path.read_text())
-    else:
-        payload = get_json(
-            MLB_SCHEDULE_URL,
-            {
-                "sportId": 1,
-                "startDate": "2024-03-01",
-                "endDate": "2026-06-08",
-                "gameType": "R",
-                "hydrate": "team",
-            },
-            timeout=240,
-        )
+        metadata = payload.get("_query_metadata", {})
+        use_cache = metadata.get("seasons") == SEASONS and metadata.get("end_date") == CURRENT_END_DATE
+
+    if not use_cache:
+        date_blocks = []
+        for season in SEASONS:
+            season_end = CURRENT_END_DATE if season == 2026 else f"{season}-11-30"
+            season_payload = get_json(
+                MLB_SCHEDULE_URL,
+                {
+                    "sportId": 1,
+                    "startDate": f"{season}-03-01",
+                    "endDate": season_end,
+                    "gameType": "R",
+                    "hydrate": "team",
+                },
+                timeout=240,
+            )
+            date_blocks.extend(season_payload.get("dates", []))
+            time.sleep(0.25)
+        payload = {
+            "_query_metadata": {"seasons": SEASONS, "end_date": CURRENT_END_DATE},
+            "dates": sorted(date_blocks, key=lambda block: block.get("date", "")),
+        }
         path.write_text(json.dumps(payload, indent=2, sort_keys=True))
 
     rows = []
@@ -238,6 +264,7 @@ def build_rankings(force: bool = False) -> pd.DataFrame:
         right_on=["rank_split", "team_abbr"],
         how="left",
     )
+    merged["games"] = merged["wins"] + merged["losses"]
     ranked = add_ranks(merged)
     ranked.to_csv(PROCESSED / "rangers_since_2024_road_overall_rankings_all_teams.csv", index=False)
     rangers = ranked[ranked["TeamNameAbb"].eq("TEX")].copy()
@@ -247,10 +274,12 @@ def build_rankings(force: bool = False) -> pd.DataFrame:
 
 def write_report(ranked: pd.DataFrame) -> None:
     tex = ranked[ranked["TeamNameAbb"].eq("TEX")].set_index("rank_split")
+    cutoff = date.fromisoformat(CURRENT_END_DATE)
+    cutoff_label = f"{cutoff.strftime('%B')} {cutoff.day}, {cutoff.year}"
     lines = [
         "# Rangers Rankings Since 2024",
         "",
-        "Window: 2024 regular season through completed 2026 regular-season games available before June 8, 2026. Batting ranks use FanGraphs team batting splits aggregated from raw counts. W-L% uses completed MLB StatsAPI regular-season games.",
+        f"Window: 2024 regular season through completed 2026 regular-season games available before {cutoff_label}. Batting ranks use FanGraphs team batting splits aggregated from raw counts. W-L% uses completed MLB StatsAPI regular-season games.",
         "",
         "| Split | Games | Runs | BA | OBP | SLG | W-L% |",
         "|---|---:|---:|---:|---:|---:|---:|",

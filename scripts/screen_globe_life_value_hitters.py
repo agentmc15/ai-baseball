@@ -10,6 +10,7 @@ import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Iterable
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -23,7 +24,7 @@ PROCESSED = ROOT / "data" / "processed"
 REPORTS = ROOT / "reports"
 
 SEASONS = [2025, 2026]
-CURRENT_END_DATE = "2026-06-08"
+CURRENT_END_DATE = (date.today() + timedelta(days=1)).isoformat()
 
 SAVANT_STATCAST_URL = "https://baseballsavant.mlb.com/statcast_search/csv"
 FG_LEADERS_URL = "https://www.fangraphs.com/api/leaders/major-league/data"
@@ -187,8 +188,18 @@ def get_text(
         url_with_params(url, params),
         headers=headers or {"User-Agent": "Mozilla/5.0 (compatible; RangersAnalysis/1.0)"},
     )
-    with urlopen(request, timeout=timeout) as response:
-        return response.read().decode("utf-8")
+    for attempt in range(5):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return response.read().decode("utf-8")
+        except (HTTPError, URLError) as exc:
+            retryable = not isinstance(exc, HTTPError) or exc.code == 429 or exc.code >= 500
+            if attempt == 4 or not retryable:
+                raise
+            delay = 2 ** (attempt + 1)
+            print(f"Retrying {request.full_url} in {delay}s after {exc}")
+            time.sleep(delay)
+    raise RuntimeError("HTTP retry loop exited unexpectedly")
 
 
 def download_file(url: str, params: dict[str, object], path: Path, force: bool = False) -> None:
@@ -803,6 +814,7 @@ def write_report(candidates: pd.DataFrame) -> None:
             "",
             "## Output Files",
             "",
+            "- `data/processed/globe_life_value_hitter_screen_top20.csv`",
             "- `data/processed/globe_life_value_hitter_screen_top50.csv`",
             "- `data/processed/globe_life_value_hitter_screen_all.csv`",
             "- `data/raw/savant_statcast_all_batters_bbe_2025_2026.csv`",
@@ -839,15 +851,19 @@ def main() -> None:
         ascending=[False, False],
         na_position="last",
     )
+    top20 = candidates.head(20).copy()
     top50 = candidates.head(50).copy()
+    top20["fit_note"] = top20.apply(profile_note, axis=1)
     top50["fit_note"] = top50.apply(profile_note, axis=1)
 
     all_screen.to_csv(PROCESSED / "globe_life_value_hitter_screen_all.csv", index=False)
+    top20.to_csv(PROCESSED / "globe_life_value_hitter_screen_top20.csv", index=False)
     top50.to_csv(PROCESSED / "globe_life_value_hitter_screen_top50.csv", index=False)
     candidates.to_csv(PROCESSED / "globe_life_value_hitter_screen_candidates.csv", index=False)
     write_report(candidates)
 
     print(f"Candidate pool: {len(candidates)} hitters")
+    print(f"Wrote {PROCESSED / 'globe_life_value_hitter_screen_top20.csv'}")
     print(f"Wrote {PROCESSED / 'globe_life_value_hitter_screen_top50.csv'}")
     print(f"Wrote {REPORTS / 'globe_life_value_hitter_targets.md'}")
 

@@ -10,11 +10,11 @@ The broad matched-bin view says the most consistent carry loss has been center/l
 
 | Sector | Matched Bins | Recent BBE In Matched Bins | Avg Controlled Change vs 2022-23 | Median Bin Change | Share of Bins Shorter |
 |:---|---:|---:|---:|---:|---:|
-| LF | 36 | 133 | -3.8 ft | -1.6 ft | 56% |
-| LCF | 44 | 150 | -6.0 ft | -7.4 ft | 77% |
-| CF | 52 | 221 | -7.2 ft | -7.0 ft | 75% |
-| RCF | 41 | 166 | -4.5 ft | -7.1 ft | 71% |
-| RF | 31 | 95 | -5.8 ft | -5.0 ft | 61% |
+| LF | 37 | 149 | -3.4 ft | -1.1 ft | 57% |
+| LCF | 47 | 170 | -4.6 ft | -5.6 ft | 77% |
+| CF | 54 | 246 | -6.2 ft | -6.2 ft | 70% |
+| RCF | 42 | 178 | -3.8 ft | -5.4 ft | 69% |
+| RF | 35 | 113 | -5.6 ft | -4.2 ft | 54% |
 
 ## 100 mph / 22 degree Shape
 
@@ -22,15 +22,15 @@ This is the closest version of your example. The observed window is actual batte
 
 | Sector | Observed 2022-23 | Observed 2025-26 | Observed Change | Obs. Recent N | Model 2022-23 | Model 2025-26 | Model Change |
 |:---|---:|---:|---:|---:|---:|---:|---:|
-| LF | 343.9 | 341.5 | -2.4 ft | 19 | 336.1 | 328.9 | -7.2 ft |
-| LCF | 354.4 | 362.7 | 8.3 ft | 17 | 359.1 | 351.6 | -7.5 ft |
-| CF | 378.8 | 362.8 | -16.0 ft | 30 | 367.6 | 359.8 | -7.8 ft |
-| RCF | 364.8 | 354.0 | -10.8 ft | 24 | 356.3 | 349.0 | -7.3 ft |
-| RF | 345.7 | 320.0 | -25.7 ft | 13 | 332.1 | 329.0 | -3.1 ft |
+| LF | 343.9 | 341.3 | -2.6 ft | 20 | 336.1 | 329.5 | -6.6 ft |
+| LCF | 354.4 | 363.9 | 9.6 ft | 18 | 359.1 | 352.5 | -6.6 ft |
+| CF | 378.8 | 363.8 | -15.0 ft | 33 | 367.6 | 360.8 | -6.8 ft |
+| RCF | 364.8 | 353.8 | -11.0 ft | 25 | 356.3 | 349.6 | -6.7 ft |
+| RF | 345.7 | 322.9 | -22.7 ft | 15 | 332.1 | 329.6 | -2.5 ft |
 
-The eye-catcher: balls around 100 mph / 22 degrees to CF, RCF, and RF are the ones most clearly shorter in the recent sample. In the tight observed window, CF is down about 16 ft, RCF about 13 ft, and RF about 26 ft. LF is only slightly down, and LCF is not down in that exact local window.
+The eye-catcher: balls around 100 mph / 22 degrees to CF, RCF, and RF are the ones most clearly shorter in the recent sample. In the tight observed window, LF is down 3 ft, LCF is up 10 ft, CF is down 15 ft, RCF is down 11 ft, RF is down 23 ft.
 
-The smoothed model is more conservative, putting the 100/22 change around -7 to -9 ft for LF/LCF/CF/RCF and roughly flat in RF. That RF disagreement is a sample-size warning: the observed RF window has only 13 recent balls, but the actual comparable balls were notably short.
+The smoothed model is more conservative: LF down 7 ft, LCF down 7 ft, CF down 7 ft, RCF down 7 ft, RF down 3 ft. The observed windows remain noisy because each recent sector sample contains only 15-33 balls; use the model as conservative context.
 
 ## Transition-Year Check
 
@@ -38,11 +38,11 @@ If 2024 is included in the baseline, the controlled changes shrink because 2024 
 
 | Sector | Avg Controlled Change vs 2022-24 | Median Bin Change |
 |:---|---:|---:|
-| LF | -3.6 ft | -0.9 ft |
-| LCF | -5.2 ft | -6.9 ft |
-| CF | -5.4 ft | -4.7 ft |
-| RCF | -4.1 ft | -5.2 ft |
-| RF | -1.5 ft | 1.9 ft |
+| LF | -2.7 ft | -0.9 ft |
+| LCF | -4.4 ft | -6.5 ft |
+| CF | -4.4 ft | -4.5 ft |
+| RCF | -3.3 ft | -4.9 ft |
+| RF | -1.7 ft | 3.2 ft |
 
 ## Output Files
 
