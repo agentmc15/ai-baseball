@@ -1,0 +1,41 @@
+{
+  "fixture_kind": "synthetic_adversarial",
+  "schema_version": "1.0.0",
+  "notice": "Fictional identifiers and events created for offline contract tests; not source observations.",
+  "organizations": [
+    {"organization_id": "org-mesa", "name": "Mesa Scorpions"},
+    {"organization_id": "org-harbor", "name": "Harbor Seals"}
+  ],
+  "teams": [
+    {"team_id": "mesa-mlb", "name": "Mesa Scorpions", "level": "MLB"},
+    {"team_id": "harbor-mlb", "name": "Harbor Seals", "level": "MLB"},
+    {"team_id": "river-cats", "name": "River Cats", "level": "AAA"},
+    {"team_id": "pine-foxes", "name": "Pine Foxes", "level": "High-A"}
+  ],
+  "affiliate_periods": [
+    {"team_id": "river-cats", "organization_id": "org-mesa", "valid_from": "2019-01-01", "valid_through": "2020-12-31"},
+    {"team_id": "river-cats", "organization_id": "org-harbor", "valid_from": "2021-01-01", "valid_through": null},
+    {"team_id": "pine-foxes", "organization_id": "org-harbor", "valid_from": "2019-01-01", "valid_through": "2020-12-31"},
+    {"team_id": "pine-foxes", "organization_id": "org-mesa", "valid_from": "2021-01-01", "valid_through": null}
+  ],
+  "classification_periods": [
+    {"team_id": "pine-foxes", "classification": "Class A-Advanced", "valid_from": "2019-01-01", "valid_through": "2020-12-31", "era": "pre_2021_structure"},
+    {"team_id": "pine-foxes", "classification": "High-A", "valid_from": "2021-01-01", "valid_through": null, "era": "post_2021_reclassification"}
+  ],
+  "people": [
+    {"person_id": "person-jl-hitter", "display_name": "Jordan Lee", "bats": "S", "throws": "R", "roles": ["hitter"], "mlb_debut": "2024-04-02"},
+    {"person_id": "person-jl-pitcher", "display_name": "Jordan Lee", "bats": "R", "throws": "L", "roles": ["pitcher"], "mlb_debut": "2024-06-10"},
+    {"person_id": "person-two-way", "display_name": "Casey Torres", "bats": "S", "throws": "R", "roles": ["hitter", "pitcher"], "mlb_debut": "2025-05-01"},
+    {"person_id": "person-nondebut", "display_name": "Morgan Chen", "bats": "L", "throws": "L", "roles": ["hitter"], "mlb_debut": null},
+    {"person_id": "person-trade-rehab", "display_name": "Avery Singh", "bats": "R", "throws": "R", "roles": ["pitcher"], "mlb_debut": "2023-08-12"},
+    {"person_id": "person-incomplete", "display_name": "Riley Novak", "bats": "R", "throws": "R", "roles": ["hitter"], "mlb_debut": null},
+    {"person_id": "person-reentry", "display_name": "Sam Okafor", "bats": "L", "throws": "R", "roles": ["hitter"], "mlb_debut": "2022-09-03"}
+  ],
+  "roster_events": [
+    {"event_id": "roster-trade-1", "person_id": "person-trade-rehab", "event_type": "trade", "effective_at": "2025-06-15T16:00:00Z", "from_organization_id": "org-mesa", "to_organization_id": "org-harbor"},
+    {"event_id": "roster-rehab-1", "person_id": "person-trade-rehab", "event_type": "rehab_assignment", "effective_at": "2025-07-01T18:00:00Z", "organization_id": "org-harbor", "from_team_id": "harbor-mlb", "to_team_id": "river-cats"},
+    {"event_id": "roster-rehab-2", "person_id": "person-trade-rehab", "event_type": "rehab_return", "effective_at": "2025-07-08T18:00:00Z", "organization_id": "org-harbor", "from_team_id": "river-cats", "to_team_id": "harbor-mlb"},
+    {"event_id": "roster-release-1", "person_id": "person-reentry", "event_type": "release", "effective_at": "2024-11-01T15:00:00Z", "from_organization_id": "org-mesa"},
+    {"event_id": "roster-reentry-1", "person_id": "person-reentry", "event_type": "sign", "effective_at": "2025-02-10T15:00:00Z", "to_organization_id": "org-harbor"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version":"1.1.0","task":"T10","provenance":"source_shaped_contract_fixture_plus_real_t07_integration",
+  "source_policy":"config/sources.yaml#retrosheet,#chadwick_register,#sabr_lahman,#fangraphs",
+  "verification":{"t10_command":".venv/bin/python -m pytest tests/ingest/test_historical_imports.py tests/ingest/test_optional_sources.py tests/ingest/test_cross_source_reconciliation.py -q","t10_outcome":"16 passed in 1.18s","schema_command":".venv/bin/python -m pytest tests/contracts/test_licensed_optional_import_schema.py -q","schema_outcome":"1 passed","real_t07_integration":"Verified accepted snapshot manifest and hashes; game/team_game Parquet plus archived schedule produced game 776251, 93 PA, 2 HR, and explicit single-game evidence.","offline":true},
+  "source_research":[{"url":"https://www.retrosheet.org/eventfile.htm","checked_at":"2026-09-04","facts_applied":["quoted CSV comments","htbf meaning","NP marker","runner-only events","#/? uncertainty"]}],
+  "owned_files":[
+    {"path":"src/baseball_core/licensed_imports.py","sha256":"54c10bb2d81d8824c68888bf15801bd78c1f4de0addc66bd921c189298b27da0"},
+    {"path":"src/mlb_engine/retrosheet.py","sha256":"739f369b8d3e6d8cac338d947ccd1e43014009e95dd128a6657429dd4d2f2777"},
+    {"path":"src/baseball_app/cli.py","sha256":"eecd3282f44153b66a24671b86729161bd16a9e4e0acb3b6642f0d333ddab23a"},
+    {"path":"schemas/licensed_optional_import_manifest_v1.json","sha256":"67cbab6883e4bfb95f9a79a43f49034eaf358f67efec297e9f6932418bdf3daa"},
+    {"path":"docs/historical_imports.md","sha256":"10780202adf687c9c7d470bab6a5e1ebe0ec4691edc46b3475b173b8109bb4bf"},
+    {"path":"tests/contracts/test_licensed_optional_import_schema.py","sha256":"8d9a9603c6c7107637dba963a71d382606c4b7e7d296a71ff46f823ff960696c"},
+    {"path":"tests/ingest/test_historical_imports.py","sha256":"2fc57a834c89c686d796dde1b38365311f7041d1c2a0964cdf8e701156a9395f"},
+    {"path":"tests/ingest/test_optional_sources.py","sha256":"0822e0670ae12996b15583cfdf6f60622d7a37b6724534cd84fd0dd887a1127e"},
+    {"path":"tests/ingest/test_cross_source_reconciliation.py","sha256":"7cf16ea110e270183dfe0138b300b4c8ea45e43f1036db017b2504642d6b43f1"}
+  ],
+  "interfaces":["baseball ingest history file","baseball ingest history retrosheet --canonical-snapshot --team-crosswalk","canonical_summary_from_t07","parse_retrosheet_archive","reconcile_independent_counts"],
+  "limits":["No real Retrosheet bulk backfill was required or performed.","Runs, RBI, outs and unknown event families remain unsupported or quarantined.","Reconciliation requires raw schedule single/doubleheader evidence and a versioned season-specific team crosswalk.","FanGraphs admission does not establish historical issue-time vintages."]
+}

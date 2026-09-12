@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.1.0",
+  "evidence_id": "foundation:phase01:2026-09-05",
+  "gate": "foundation",
+  "provenance": "synthetic",
+  "dataset_ids": [
+    "baseball-fixture:1.0.1",
+    "source-admission:2026-09-05"
+  ],
+  "model_ids": [],
+  "execution": [
+    {
+      "command": ".venv/bin/python -m pytest tests/test_scaffold.py tests/test_layering.py tests/test_legacy_inventory.py -q",
+      "exit_code": 0,
+      "evidence_artifact_id": "phase01-audit",
+      "result_json_pointer": "/executions/0"
+    },
+    {
+      "command": ".venv/bin/python -m baseball_app legacy check --manifest docs/legacy_inventory.json",
+      "exit_code": 0,
+      "evidence_artifact_id": "phase01-audit",
+      "result_json_pointer": "/executions/1"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/contracts/test_source_registry.py -q",
+      "exit_code": 0,
+      "evidence_artifact_id": "phase01-audit",
+      "result_json_pointer": "/executions/2"
+    },
+    {
+      "command": ".venv/bin/python -m baseball_app sources validate --registry config/sources.yaml --require-probe-evidence",
+      "exit_code": 0,
+      "evidence_artifact_id": "phase01-audit",
+      "result_json_pointer": "/executions/3"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/contracts/test_fixture_integrity.py -q",
+      "exit_code": 0,
+      "evidence_artifact_id": "phase01-audit",
+      "result_json_pointer": "/executions/4"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/core/test_contracts.py tests/core/test_temporal.py tests/core/test_transport.py tests/core/test_storage.py tests/core/test_publication.py -q",
+      "exit_code": 0,
+      "evidence_artifact_id": "phase01-audit",
+      "result_json_pointer": "/executions/5"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "legacy-inventory",
+      "path": "docs/legacy_inventory.json",
+      "sha256": "5c3c54c7a9176a863a54515077bf8d66f7007be65996570c6309b47c60070e9f",
+      "scope": "repository",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "data",
+      "dataset_ids": ["source-admission:2026-09-05"],
+      "members": {"json_pointer": "/files", "path_field": "path", "sha256_field": "sha256", "scope": "repository"}
+    },
+    {
+      "artifact_id": "source-registry",
+      "path": "config/sources.yaml",
+      "sha256": "b29fa2c7d7bf337e2ac59d13942b1867e2e5b7650bacfd0fff45a004bdf580a4",
+      "scope": "repository",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "data",
+      "dataset_ids": ["source-admission:2026-09-05"]
+    },
+    {
+      "artifact_id": "fixture-manifest",
+      "path": "tests/fixtures/baseball/manifest.json",
+      "sha256": "af3d56ce5a6183509a4947897238d65f79aa5872c5705bbd1db4ee101b1c3222",
+      "scope": "repository",
+      "media_type": "application/json",
+      "provenance": "synthetic",
+      "lineage_role": "data",
+      "dataset_ids": ["baseball-fixture:1.0.1"],
+      "members": {"json_pointer": "/files", "path_field": "path", "sha256_field": "sha256", "scope": "repository", "path_prefix": "tests/fixtures/baseball"}
+    },
+    {
+      "artifact_id": "t04-evidence",
+      "path": "docs/evidence/t04_core_contracts.json",
+      "sha256": "6c1e5f59163b3df502dd6ca382483fde52969fbe9d72dd2ff2f953aa58163395",
+      "scope": "repository",
+      "media_type": "application/json",
+      "provenance": "synthetic",
+      "lineage_role": "data",
+      "dataset_ids": ["baseball-fixture:1.0.1"],
+      "members": {"json_pointer": "/artifacts", "path_field": "path", "sha256_field": "sha256", "scope": "repository"}
+    },
+    {
+      "artifact_id": "phase01-audit",
+      "path": "reports/audits/phase01.json",
+      "sha256": "56d2baa07d0cc3fabf70770a778940704c2c7945a91484fcd4a5304c5814ab11",
+      "scope": "repository",
+      "media_type": "application/json",
+      "provenance": "synthetic",
+      "lineage_role": "data",
+      "dataset_ids": ["baseball-fixture:1.0.1", "source-admission:2026-09-05"],
+      "provenance_json_pointer": "/provenance"
+    },
+    {
+      "artifact_id": "phase01-audit-report",
+      "path": "reports/audits/phase01.md",
+      "sha256": "23d7b756fae2edf4d0735b72a3c07cd7410f5e46092e135345ca5f8b4a0b2f91",
+      "scope": "repository",
+      "media_type": "text/markdown",
+      "provenance": "synthetic",
+      "lineage_role": "neutral",
+      "dataset_ids": ["baseball-fixture:1.0.1", "source-admission:2026-09-05"]
+    },
+    {
+      "artifact_id": "evidence-schema",
+      "path": "schemas/evidence_manifest.json",
+      "sha256": "6b336affe65bce25b86bd3d1821bb3118a21bcf620f731c129f473c80b037a27",
+      "scope": "repository",
+      "media_type": "application/json",
+      "provenance": "synthetic",
+      "lineage_role": "neutral",
+      "dataset_ids": ["baseball-fixture:1.0.1", "source-admission:2026-09-05"]
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "legacy-path-count",
+      "kind": "count",
+      "artifact_id": "legacy-inventory",
+      "json_pointer": "/required_paths",
+      "comparison": "eq",
+      "expected": 122,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "source-decision-count",
+      "kind": "count",
+      "artifact_id": "source-registry",
+      "json_pointer": "/sources",
+      "comparison": "eq",
+      "expected": 13,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "fixture-artifact-count",
+      "kind": "count",
+      "artifact_id": "fixture-manifest",
+      "json_pointer": "/files",
+      "comparison": "eq",
+      "expected": 5,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "fixture-canonical-games",
+      "kind": "count",
+      "artifact_id": "fixture-manifest",
+      "json_pointer": "/expected/games/canonical_games",
+      "comparison": "eq",
+      "expected": 4,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "audited-controls",
+      "kind": "count",
+      "artifact_id": "phase01-audit",
+      "json_pointer": "/summary/audited_controls",
+      "comparison": "ge",
+      "expected": 7,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "prerequisite-test-count",
+      "kind": "count",
+      "artifact_id": "phase01-audit",
+      "json_pointer": "/summary/prerequisite_test_count",
+      "comparison": "eq",
+      "expected": 94,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "open-hard-findings",
+      "kind": "metric",
+      "artifact_id": "phase01-audit",
+      "json_pointer": "/summary/hard_findings_open",
+      "comparison": "eq",
+      "expected": 0
+    }
+  ],
+  "declared_verdict": "pass"
+}

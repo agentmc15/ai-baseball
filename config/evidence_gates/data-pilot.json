@@ -1,0 +1,501 @@
+{
+  "schema_version": "1.1.0",
+  "evidence_id": "data-pilot:phase02-revalidated:T18:2026-09-05:v5",
+  "gate": "data-pilot",
+  "provenance": "real",
+  "dataset_ids": [
+    "identity-2026-a9c6071dc64e4fd8",
+    "mlb-2025-2025-7f6669fb4b372a57",
+    "milb-2025-2025-1eef96adedc510d4",
+    "mlb-2019-2019-ac714ec9d0dffb4a",
+    "tracking-mlb-2025-33e247839a688371",
+    "mlb-2025-2025-22c762da7a1d6e5e",
+    "milb-2025-2025-107f50b1bb3e893b"
+  ],
+  "model_ids": [],
+  "execution": [
+    {
+      "command": "bounded-real-acquisition",
+      "exit_code": 0,
+      "evidence_artifact_id": "phase02-audit",
+      "result_json_pointer": "/executions/0"
+    },
+    {
+      "command": "offline-phase02-audit",
+      "exit_code": 0,
+      "evidence_artifact_id": "phase02-audit",
+      "result_json_pointer": "/executions/1"
+    },
+    {
+      "command": "fresh-offline-data-pilot-revalidation",
+      "exit_code": 0,
+      "evidence_artifact_id": "current-code-revalidation",
+      "result_json_pointer": "/execution"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "phase02-audit",
+      "path": "reports/audits/phase02.json",
+      "sha256": "25a3d255a82f46ba5634fa02d85ddfb7fba99bf68193531b4eb2fc76333a6aff",
+      "scope": "repository",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "data",
+      "dataset_ids": [
+        "identity-2026-a9c6071dc64e4fd8",
+        "mlb-2025-2025-7f6669fb4b372a57",
+        "milb-2025-2025-1eef96adedc510d4",
+        "mlb-2019-2019-ac714ec9d0dffb4a",
+        "tracking-mlb-2025-33e247839a688371",
+        "mlb-2025-2025-22c762da7a1d6e5e",
+        "milb-2025-2025-107f50b1bb3e893b"
+      ],
+      "provenance_json_pointer": "/provenance",
+      "members": {
+        "json_pointer": "/artifact_inventory",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "platform"
+      }
+    },
+    {
+      "artifact_id": "identity-manifest",
+      "path": "identity/snapshots/identity-2026-a9c6071dc64e4fd8/manifest.json",
+      "sha256": "69b9bf2f589ba61187bcd1277de6127428e6afedf9f83e88bfbee8eba0151e31",
+      "scope": "platform",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "data",
+      "dataset_ids": [
+        "identity-2026-a9c6071dc64e4fd8"
+      ],
+      "provenance_json_pointer": "/provenance",
+      "members": {
+        "json_pointer": "/artifacts",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "platform"
+      }
+    },
+    {
+      "artifact_id": "mlb-manifest",
+      "path": "mlb/snapshots/mlb-2025-2025-7f6669fb4b372a57/manifest.json",
+      "sha256": "2cea162937bb68530a68c23dc0330fd02218bcd8776152ea9edbff417dc438e3",
+      "scope": "platform",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "data",
+      "dataset_ids": [
+        "mlb-2025-2025-7f6669fb4b372a57"
+      ],
+      "provenance_json_pointer": "/provenance",
+      "members": {
+        "json_pointer": "/artifacts",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "platform"
+      }
+    },
+    {
+      "artifact_id": "milb-manifest",
+      "path": "milb/snapshots/milb-2025-2025-1eef96adedc510d4/manifest.json",
+      "sha256": "48b908c07fa0e4189607e28156563fb79412184022d9218f8278bc40134b4d4c",
+      "scope": "platform",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "data",
+      "dataset_ids": [
+        "milb-2025-2025-1eef96adedc510d4"
+      ],
+      "provenance_json_pointer": "/provenance",
+      "members": {
+        "json_pointer": "/artifacts",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "platform"
+      }
+    },
+    {
+      "artifact_id": "historical-manifest",
+      "path": "mlb/snapshots/mlb-2019-2019-ac714ec9d0dffb4a/manifest.json",
+      "sha256": "7c3017c48659e0f8425bc3a8e2a5d99092796221ab0d13153e3b7cd59922561e",
+      "scope": "platform",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "data",
+      "dataset_ids": [
+        "mlb-2019-2019-ac714ec9d0dffb4a"
+      ],
+      "provenance_json_pointer": "/provenance",
+      "members": {
+        "json_pointer": "/artifacts",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "platform"
+      }
+    },
+    {
+      "artifact_id": "tracking-manifest",
+      "path": "tracking/snapshots/tracking-mlb-2025-33e247839a688371/manifest.json",
+      "sha256": "3b49f5ae4ac7c086fc049851966cfcb18839da3411d70cd1b4bfc2f097c2be0f",
+      "scope": "platform",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "data",
+      "dataset_ids": [
+        "tracking-mlb-2025-33e247839a688371"
+      ],
+      "provenance_json_pointer": "/provenance",
+      "members": {
+        "json_pointer": "/artifacts",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "platform"
+      }
+    },
+    {
+      "artifact_id": "mlb-cutoff-probe",
+      "path": "mlb/snapshots/mlb-2025-2025-22c762da7a1d6e5e/manifest.json",
+      "sha256": "d24d8b3b949b354832809c5ab03b499256792003a1f0769678c61e742c571ea0",
+      "scope": "platform",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "data",
+      "dataset_ids": [
+        "mlb-2025-2025-22c762da7a1d6e5e"
+      ],
+      "provenance_json_pointer": "/provenance",
+      "members": {
+        "json_pointer": "/artifacts",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "platform"
+      }
+    },
+    {
+      "artifact_id": "milb-cutoff-probe",
+      "path": "milb/snapshots/milb-2025-2025-107f50b1bb3e893b/manifest.json",
+      "sha256": "832375a44e9a6c83a71705abe5773515e6ef9e975643ec742f912473a88bebf2",
+      "scope": "platform",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "data",
+      "dataset_ids": [
+        "milb-2025-2025-107f50b1bb3e893b"
+      ],
+      "provenance_json_pointer": "/provenance",
+      "members": {
+        "json_pointer": "/artifacts",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "platform"
+      }
+    },
+    {
+      "artifact_id": "source-registry",
+      "path": "config/sources.yaml",
+      "sha256": "b29fa2c7d7bf337e2ac59d13942b1867e2e5b7650bacfd0fff45a004bdf580a4",
+      "scope": "repository",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "neutral",
+      "dataset_ids": [
+        "identity-2026-a9c6071dc64e4fd8"
+      ]
+    },
+    {
+      "artifact_id": "phase02-audit-report",
+      "path": "reports/audits/phase02.md",
+      "sha256": "e784e7c77cb2020ef849662ee867c8e0940b6095c1d925081062d861c49c6279",
+      "scope": "repository",
+      "media_type": "text/markdown",
+      "provenance": "real",
+      "lineage_role": "neutral",
+      "dataset_ids": [
+        "mlb-2025-2025-7f6669fb4b372a57"
+      ]
+    },
+    {
+      "artifact_id": "current-code-revalidation",
+      "path": "reports/audits/data-pilot-current-code-revalidation.v5.json",
+      "scope": "repository",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "neutral",
+      "dataset_ids": [
+        "identity-2026-a9c6071dc64e4fd8",
+        "mlb-2025-2025-7f6669fb4b372a57",
+        "milb-2025-2025-1eef96adedc510d4",
+        "mlb-2019-2019-ac714ec9d0dffb4a",
+        "tracking-mlb-2025-33e247839a688371",
+        "mlb-2025-2025-22c762da7a1d6e5e",
+        "milb-2025-2025-107f50b1bb3e893b"
+      ],
+      "members": {
+        "json_pointer": "/repository_members",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "repository"
+      },
+      "sha256": "d7e0fd92f6b440cb6b85a1a7c8144da0f3b447014ca30c99383c5b37cee17f38"
+    },
+    {
+      "artifact_id": "current-repair-replay",
+      "path": "reports/audits/data-pilot-current-code-revalidation.v5.json",
+      "scope": "repository",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "neutral",
+      "dataset_ids": [
+        "identity-2026-a9c6071dc64e4fd8",
+        "mlb-2025-2025-7f6669fb4b372a57",
+        "milb-2025-2025-1eef96adedc510d4",
+        "mlb-2019-2019-ac714ec9d0dffb4a",
+        "tracking-mlb-2025-33e247839a688371",
+        "mlb-2025-2025-22c762da7a1d6e5e",
+        "milb-2025-2025-107f50b1bb3e893b"
+      ],
+      "members": {
+        "json_pointer": "/platform_members",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "platform"
+      },
+      "sha256": "d7e0fd92f6b440cb6b85a1a7c8144da0f3b447014ca30c99383c5b37cee17f38"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "expected-organizations",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/summary/expected_organization_count",
+      "comparison": "eq",
+      "expected": 30,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "mlb-organizations",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/summary/accounted_mlb_organization_count",
+      "comparison": "eq",
+      "expected": 30,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "milb-organizations",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/summary/accounted_milb_organization_count",
+      "comparison": "eq",
+      "expected": 30,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "missing-mlb-organizations",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/summary/missing_mlb_organization_count",
+      "comparison": "eq",
+      "expected": 0,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "expected-milb-denominators",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/summary/expected_milb_coverage_rows",
+      "comparison": "eq",
+      "expected": 180,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "observed-milb-denominators",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/summary/observed_milb_coverage_rows",
+      "comparison": "eq",
+      "expected": 180,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "canonical-duplicates",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/summary/canonical_duplicate_rows",
+      "comparison": "eq",
+      "expected": 0,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "cutoff-status",
+      "kind": "metric",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/cutoff_audit/status",
+      "comparison": "eq",
+      "expected": "pass"
+    },
+    {
+      "requirement_id": "mlb-cutoff-violations",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/cutoff_audit/mlb_cutoff_violation_count",
+      "comparison": "eq",
+      "expected": 0,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "milb-cutoff-violations",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/cutoff_audit/milb_cutoff_violation_count",
+      "comparison": "eq",
+      "expected": 0,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "mlb-incomplete-universals",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/reconciliation/mlb_incomplete_records",
+      "comparison": "eq",
+      "expected": 0,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "milb-incomplete-universals",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/reconciliation/milb_incomplete_records",
+      "comparison": "eq",
+      "expected": 0,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "pilot-tracking-games",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/summary/pilot_tracking_games",
+      "comparison": "eq",
+      "expected": 2,
+      "count_role": "evaluated_rows"
+    },
+    {
+      "requirement_id": "forecast-identity-population",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/summary/forecast_eligible_identity_count",
+      "comparison": "gt",
+      "expected": 0,
+      "count_role": "evaluated_rows"
+    },
+    {
+      "requirement_id": "hard-findings",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/summary/hard_findings_open",
+      "comparison": "eq",
+      "expected": 0,
+      "count_role": "observed"
+    },
+    {
+      "requirement_id": "verified-raw-lineage",
+      "kind": "count",
+      "artifact_id": "phase02-audit",
+      "json_pointer": "/summary/verified_raw_lineage_count",
+      "comparison": "gt",
+      "expected": 0,
+      "count_role": "evaluated_rows"
+    },
+    {
+      "requirement_id": "current-code-frozen-facts",
+      "kind": "metric",
+      "artifact_id": "current-code-revalidation",
+      "json_pointer": "/fresh_offline_audit/unchanged_from_frozen",
+      "comparison": "eq",
+      "expected": true
+    },
+    {
+      "requirement_id": "current-mlb-repair-replay-games",
+      "kind": "count",
+      "artifact_id": "current-code-revalidation",
+      "json_pointer": "/source_repair_validation/mlb_replay_games",
+      "comparison": "eq",
+      "expected": 67,
+      "count_role": "evaluated_rows"
+    },
+    {
+      "requirement_id": "current-mlb-charge-provenance",
+      "kind": "count",
+      "artifact_id": "current-code-revalidation",
+      "json_pointer": "/source_repair_validation/mlb_charged_pitcher_rows",
+      "comparison": "eq",
+      "expected": 1,
+      "count_role": "evaluated_rows"
+    },
+    {
+      "requirement_id": "current-mlb-august-replay-games",
+      "kind": "count",
+      "artifact_id": "current-code-revalidation",
+      "json_pointer": "/source_repair_validation/mlb_august_replay_games",
+      "comparison": "eq",
+      "expected": 421,
+      "count_role": "evaluated_rows"
+    },
+    {
+      "requirement_id": "current-mlb-august-replay-pa",
+      "kind": "count",
+      "artifact_id": "current-code-revalidation",
+      "json_pointer": "/source_repair_validation/mlb_august_replay_plate_appearances",
+      "comparison": "eq",
+      "expected": 31811,
+      "count_role": "evaluated_rows"
+    },
+    {
+      "requirement_id": "current-mlb-september-replay-games",
+      "kind": "count",
+      "artifact_id": "current-code-revalidation",
+      "json_pointer": "/source_repair_validation/mlb_september_replay_games",
+      "comparison": "eq",
+      "expected": 378,
+      "count_role": "evaluated_rows"
+    },
+    {
+      "requirement_id": "current-mlb-september-replay-pa",
+      "kind": "count",
+      "artifact_id": "current-code-revalidation",
+      "json_pointer": "/source_repair_validation/mlb_september_replay_plate_appearances",
+      "comparison": "eq",
+      "expected": 28291,
+      "count_role": "evaluated_rows"
+    },
+    {
+      "requirement_id": "current-training-audit-cli-successor",
+      "kind": "metric",
+      "artifact_id": "current-code-revalidation",
+      "json_pointer": "/source_repair_validation/training_audit_cli_successor_validated",
+      "comparison": "eq",
+      "expected": true
+    },
+    {
+      "requirement_id": "current-milb-lifecycle-successor",
+      "kind": "metric",
+      "artifact_id": "current-code-revalidation",
+      "json_pointer": "/source_repair_validation/milb_lifecycle_successor_validated",
+      "comparison": "eq",
+      "expected": true
+    },
+    {
+      "requirement_id": "current-milb-lifecycle-source-rows",
+      "kind": "count",
+      "artifact_id": "current-code-revalidation",
+      "json_pointer": "/source_repair_validation/milb_lifecycle_source_schedule_rows",
+      "comparison": "eq",
+      "expected": 422,
+      "count_role": "evaluated_rows"
+    }
+  ],
+  "declared_verdict": "pass"
+}

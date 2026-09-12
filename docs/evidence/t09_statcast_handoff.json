@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0.0",
+  "task": "T09",
+  "provenance": "real",
+  "source_vintage": "retrospective_archived_retrieval",
+  "source_policy": "config/sources.yaml#baseball_savant_mlb and #baseball_savant_milb",
+  "candidate": {
+    "snapshot_id": "tracking-mlb-2025-83a710e49a47aae9",
+    "manifest_path": "var/mlb-platform/tracking/snapshots/tracking-mlb-2025-83a710e49a47aae9/manifest.json",
+    "manifest_sha256": "a21ea2d4cbb7f665d9100e168ccc64e3e263f9faab04636e14ddb84ec2ab7e5c",
+    "source_game_id": "776251",
+    "official_date": "2025-09-19",
+    "club_scopes": [
+      "MIA",
+      "TEX"
+    ],
+    "counts": {
+      "adaptive_requests": 2,
+      "distinct_games": 1,
+      "distinct_pitches": 356,
+      "distinct_plate_appearances": 93,
+      "canonical_pa_crosswalks": 93,
+      "tracking_observations": 10680,
+      "field_coverage_rows": 30,
+      "quarantine": 0,
+      "reconciliation_reports": 1
+    },
+    "coverage_totals": {
+      "eligible": 7801,
+      "observed": 7709,
+      "measured": 0,
+      "provider_estimated": 141,
+      "reported_unspecified": 7568,
+      "missing": 92,
+      "structurally_unavailable": 0,
+      "not_applicable": 2879
+    },
+    "reconciliation": {
+      "status": "matched",
+      "canonical_snapshot_id": "mlb-2025-2025-3f31b840ca417bda",
+      "canonical_plate_appearances": 93,
+      "numbering_offset": -1,
+      "method": "complete_game_numbering_and_identity",
+      "note": "One mid-PA pitching change was accepted only after the canonical pitcher matched one of the source pitchers; batter identity and the full one-to-one PA sequence also matched."
+    },
+    "source_schema_versions": [
+      "savant-csv-header:f3520b0b2107db34"
+    ],
+    "normalization_schema_version": "savant-fields-1.0.0",
+    "measurement_era": "statcast-through-2025",
+    "poison_columns_seen_raw_only": [
+      "batter_days_until_next_game",
+      "delta_home_win_exp",
+      "delta_run_exp",
+      "pitcher_days_until_next_game",
+      "post_away_score",
+      "post_bat_score",
+      "post_fld_score",
+      "post_home_score"
+    ],
+    "request_semantics": {
+      "player_type": "pitcher",
+      "MIA": "166 pitches/41 PAs, bottom innings, TEX batters",
+      "TEX": "190 pitches/52 PAs, top innings, MIA batters",
+      "combined": "356 pitches/93 PAs; explicit canonical expected scope game 776251"
+    },
+    "input_lineage": [
+      {
+        "content": {
+          "776251": {
+            "pitch_count": 356,
+            "plate_appearance_count": 93
+          }
+        },
+        "path": "/Users/michaelcave/Developer/reposV2/rangers-ai/var/mlb-platform/tracking/canonical/t09_game_776251_expected_totals.json",
+        "role": "expected_totals",
+        "row_count": 1,
+        "sha256": "719b5a957ffe4f7a36f1303d0ef60d5957d5045b7e6780556218ae8ae94f5709"
+      },
+      {
+        "path": "/Users/michaelcave/Developer/reposV2/rangers-ai/var/mlb-platform/mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/game.parquet",
+        "role": "canonical_games",
+        "row_count": 1,
+        "sha256": "e85f731adb106521cea16a1e7b15feba794eea2b470a30644febfccd6df8fe86"
+      },
+      {
+        "path": "/Users/michaelcave/Developer/reposV2/rangers-ai/var/mlb-platform/mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/plate_appearance.parquet",
+        "role": "canonical_plate_appearances",
+        "row_count": 93,
+        "sha256": "33c1761cd050c0875cd984e92cc8d498bc3fb7bcc40e0e2ff35dd40b513cc8e5"
+      }
+    ]
+  },
+  "normalized_artifacts": [
+    {
+      "kind": "declared_coverage",
+      "path": "tracking/snapshots/tracking-mlb-2025-83a710e49a47aae9/declared_coverage.json",
+      "row_count": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "kind": "declared_tracking_observation",
+      "path": "tracking/snapshots/tracking-mlb-2025-83a710e49a47aae9/declared_tracking_observation.json",
+      "row_count": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "kind": "plate_appearance_crosswalk",
+      "path": "tracking/snapshots/tracking-mlb-2025-83a710e49a47aae9/plate_appearance_crosswalk.json",
+      "row_count": 93,
+      "sha256": "36973baad310cfb5f0840222850b4e69f705d2ea64b36584aa36f3bcc58378aa"
+    },
+    {
+      "kind": "prohibited_forward_looking_features",
+      "path": "tracking/snapshots/tracking-mlb-2025-83a710e49a47aae9/prohibited_forward_looking_features.json",
+      "row_count": 8,
+      "sha256": "70139101e652e97b155dcbec9e5920f1d9cae776faaf88fe84edc3fa544e95f0"
+    },
+    {
+      "kind": "quarantine",
+      "path": "tracking/snapshots/tracking-mlb-2025-83a710e49a47aae9/quarantine.json",
+      "row_count": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "kind": "reconciliation",
+      "path": "tracking/snapshots/tracking-mlb-2025-83a710e49a47aae9/reconciliation.json",
+      "row_count": 1,
+      "sha256": "d73c6b00526a1c8bdbc1380db2b1daa4c4c311a1ebc46b55585889fbc967fd15"
+    },
+    {
+      "kind": "coverage",
+      "path": "tracking/snapshots/tracking-mlb-2025-83a710e49a47aae9/source=baseball_savant_mlb/season=2025/level=MLB/game_date=2025-09-19/coverage.parquet",
+      "row_count": 30,
+      "sha256": "20acf18e830c662ceef62ce7e6fab921ce99e2e5b3a71708bda1371b595616c0"
+    },
+    {
+      "kind": "pitch",
+      "path": "tracking/snapshots/tracking-mlb-2025-83a710e49a47aae9/source=baseball_savant_mlb/season=2025/level=MLB/game_date=2025-09-19/pitch.parquet",
+      "row_count": 356,
+      "sha256": "3ec7a48e209750a491e887fffc7e11b4d045e37447e02f2f79904862640bcc71"
+    },
+    {
+      "kind": "tracking_observation",
+      "path": "tracking/snapshots/tracking-mlb-2025-83a710e49a47aae9/source=baseball_savant_mlb/season=2025/level=MLB/game_date=2025-09-19/tracking_observation.parquet",
+      "row_count": 10680,
+      "sha256": "6429aaf179ac73b73a91d8ae32a5d2bd5a47eb97c03ef09aa0f0a28b62a8eaf7"
+    }
+  ],
+  "source_lineages": [
+    {
+      "club_scope": "MIA",
+      "metadata_path": "raw/baseball_savant_mlb/2026/09/05/02/023e1b5bafb04b8b2e477495fe3f698d5300b2d84ea2d6037c05fc37ecea35fe.466e6ab8e795c92b8cf5.json",
+      "metadata_sha256": "5294bd70a3486385ce71b1bbdd42b2614d01c1abda3fbed17178eeae9b0fc822",
+      "payload_sha256": "023e1b5bafb04b8b2e477495fe3f698d5300b2d84ea2d6037c05fc37ecea35fe",
+      "byte_count": 115644,
+      "retrieved_at": "2026-09-05T04:08:09.246672Z"
+    },
+    {
+      "club_scope": "TEX",
+      "metadata_path": "raw/baseball_savant_mlb/2026/09/05/61/611e644b941cb1b1c6a6e2c54d8baea9def99175cbdae0ea78b0bfe214384279.3fa51566f2164538e819.json",
+      "metadata_sha256": "bfdb9d9f5cf0563f6d7606265ce6a42507ce9e5a442637696e6fabbd45c2878b",
+      "payload_sha256": "611e644b941cb1b1c6a6e2c54d8baea9def99175cbdae0ea78b0bfe214384279",
+      "byte_count": 132275,
+      "retrieved_at": "2026-09-05T04:08:15.139370Z"
+    }
+  ],
+  "owned_files": [
+    {
+      "path": "src/baseball_core/tracking.py",
+      "sha256": "0602d432f1570b8c10169d53f73853faa74977439735ea1cb7342870ec602dd8"
+    },
+    {
+      "path": "src/mlb_engine/statcast.py",
+      "sha256": "7f41ea34ca0754a42f8eaac8c5646a070a62d215b4bf93e56a16019ab373c0d8"
+    },
+    {
+      "path": "src/milb_engine/statcast.py",
+      "sha256": "bcb44dbcaf8d2d9fbef1faea88dbde15555357e117e1bc09d58f1ac809a38c20"
+    },
+    {
+      "path": "src/baseball_app/cli.py",
+      "sha256": "fc3056e981e6ccbf8dd193693da63ea9ee5de2cab25359f2788863a5b577ac94"
+    },
+    {
+      "path": "config/prohibited_forward_looking_features.json",
+      "sha256": "94dad1d4c9ed419c2dd384bc1efa600f67ded994eec3d652e39b3791e1bea3b4"
+    },
+    {
+      "path": "schemas/statcast_milb_import_manifest.json",
+      "sha256": "6e1bafdd4dad40abfc01180f33ce93e697e46cf7a5cea739a15916e58fc021ae"
+    },
+    {
+      "path": "docs/statcast_ingest.md",
+      "sha256": "b3ac8cea5c906b8fb17e1ece2a5424c8ca7bd834fdefe24d4a3eb2a2f32ea881"
+    },
+    {
+      "path": "tests/ingest/test_statcast.py",
+      "sha256": "5cfc2497f050dfb5b7450cc966910f5bd65e07160c84d458bda056842e58489e"
+    },
+    {
+      "path": "tests/ingest/test_tracking_coverage.py",
+      "sha256": "e0da2ce4217a4c33749d9d29c961568a3cbfb58f207a629b4638414d48a10f5c"
+    },
+    {
+      "path": "tests/contracts/test_measurement_eras.py",
+      "sha256": "c668506e3534b205c465b45c2bf4e05ed84f9188bd04066531f7c50b7cb9eaea"
+    },
+    {
+      "path": "tests/ingest/test_statcast_workflow.py",
+      "sha256": "0ec380251a1dddbc408d93b01c4976634c958927e221665730ca963bf42e8a15"
+    },
+    {
+      "path": "var/mlb-platform/tracking/canonical/t09_game_776251_expected_totals.json",
+      "sha256": "719b5a957ffe4f7a36f1303d0ef60d5957d5045b7e6780556218ae8ae94f5709"
+    }
+  ],
+  "validation": {
+    "live_command": ".venv/bin/python -m baseball_app ingest statcast mlb --seasons 2025 --start-date 2025-09-19 --end-date 2025-09-19 --team-codes TEX,MIA --canonical-games var/mlb-platform/mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/game.parquet --canonical-plate-appearances var/mlb-platform/mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/plate_appearance.parquet --root var/mlb-platform --refresh",
+    "offline_replay_command": ".venv/bin/python -m baseball_app ingest statcast mlb --seasons 2025 --start-date 2025-09-19 --end-date 2025-09-19 --team-codes TEX,MIA --canonical-games var/mlb-platform/mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/game.parquet --canonical-plate-appearances var/mlb-platform/mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/plate_appearance.parquet --expected-game-ids 776251 --expected-totals var/mlb-platform/tracking/canonical/t09_game_776251_expected_totals.json --root var/mlb-platform --offline",
+    "offline_replay": "two consecutive runs returned tracking-mlb-2025-83a710e49a47aae9 with identical manifests and artifact hashes",
+    "task_tests": "24 passed in 1.40s (exact T09 plus substantive workflow tests)",
+    "full_offline_suite": "203 passed in 4.03s",
+    "artifact_hash_check": "all seven normalized artifacts, two raw partition indices, two raw metadata sidecars, and the snapshot manifest recomputed successfully",
+    "parquet_read_check": "all manifested Parquet paths read with pyarrow.parquet.read_table and matched row counts",
+    "candidate_post_provenance_guard": "manifest SHA-256 unchanged: a21ea2d4cbb7f665d9100e168ccc64e3e263f9faab04636e14ddb84ec2ab7e5c"
+  },
+  "handoff_limits": [
+    "This is one bounded overlapping-club MLB game, not continuous MLB history, any real MiLB import, or all-venue coverage.",
+    "The MiLB lane is contract-tested only, including 2021 Low-A Southeast/FSL naming and rejection of unrelated Single-A leagues. No actual permitted MiLB export with canonical actual-game venue evidence is available, so this task makes no real MiLB tracking-validation claim.",
+    "Savant rows expose no historical issue time, so retrieval proves retrospective availability only and cannot support an as-issued pregame claim.",
+    "No direct measured/estimated flags were present for exit velocity or launch angle; those non-null values remain reported_unspecified rather than being called measured.",
+    "T11 owns first-snapshot coverage audit; T18 owns feature materialization; T28/T29 own tracking uplift evaluation; T46 owns broader backfill."
+  ]
+}

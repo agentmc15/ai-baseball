@@ -1,0 +1,493 @@
+{
+  "$defs": {
+    "CalibrationRule": {
+      "additionalProperties": false,
+      "properties": {
+        "absolute_tolerance": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Absolute Tolerance",
+          "type": "number"
+        },
+        "confidence_level": {
+          "const": 0.95,
+          "default": 0.95,
+          "title": "Confidence Level",
+          "type": "number"
+        },
+        "minimum_bin_size": {
+          "minimum": 1,
+          "title": "Minimum Bin Size",
+          "type": "integer"
+        },
+        "nominal_intervals": {
+          "default": [
+            50,
+            80,
+            95
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Nominal Intervals",
+          "type": "array"
+        },
+        "probability_bins": {
+          "const": 10,
+          "default": 10,
+          "title": "Probability Bins",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "absolute_tolerance",
+        "minimum_bin_size"
+      ],
+      "title": "CalibrationRule",
+      "type": "object"
+    },
+    "DataPrerequisite": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset": {
+          "minLength": 1,
+          "title": "Dataset",
+          "type": "string"
+        },
+        "owner_task": {
+          "enum": [
+            "T18",
+            "T28",
+            "T29",
+            "T34",
+            "T46"
+          ],
+          "title": "Owner Task",
+          "type": "string"
+        },
+        "readiness_manifest_required": {
+          "default": true,
+          "title": "Readiness Manifest Required",
+          "type": "boolean"
+        },
+        "requested_end_season": {
+          "maximum": 2200,
+          "minimum": 1800,
+          "title": "Requested End Season",
+          "type": "integer"
+        },
+        "requested_start_season": {
+          "maximum": 2200,
+          "minimum": 1800,
+          "title": "Requested Start Season",
+          "type": "integer"
+        },
+        "required_grain": {
+          "minLength": 1,
+          "title": "Required Grain",
+          "type": "string"
+        },
+        "universal_organizations": {
+          "default": true,
+          "title": "Universal Organizations",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "dataset",
+        "requested_start_season",
+        "requested_end_season",
+        "required_grain",
+        "owner_task"
+      ],
+      "title": "DataPrerequisite",
+      "type": "object"
+    },
+    "EvaluationSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "bootstrap_replicates": {
+          "minimum": 100,
+          "title": "Bootstrap Replicates",
+          "type": "integer"
+        },
+        "calibration": {
+          "$ref": "#/$defs/CalibrationRule"
+        },
+        "cluster_unit": {
+          "enum": [
+            "player",
+            "game",
+            "season",
+            "organization"
+          ],
+          "title": "Cluster Unit",
+          "type": "string"
+        },
+        "folds": {
+          "items": {
+            "$ref": "#/$defs/TemporalFold"
+          },
+          "title": "Folds",
+          "type": "array"
+        },
+        "horizon": {
+          "minLength": 1,
+          "title": "Horizon",
+          "type": "string"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricRule"
+          },
+          "title": "Metrics",
+          "type": "array"
+        },
+        "minimum_independent_clusters": {
+          "default": 30,
+          "minimum": 2,
+          "title": "Minimum Independent Clusters",
+          "type": "integer"
+        },
+        "minimum_support": {
+          "minimum": 1,
+          "title": "Minimum Support",
+          "type": "integer"
+        },
+        "prerequisites": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/DataPrerequisite"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        },
+        "readiness_state": {
+          "enum": [
+            "ready",
+            "pending_prerequisite"
+          ],
+          "title": "Readiness State",
+          "type": "string"
+        },
+        "regime": {
+          "$ref": "#/$defs/PopulationRegime"
+        },
+        "spec_id": {
+          "minLength": 1,
+          "title": "Spec Id",
+          "type": "string"
+        },
+        "subgroup_fields": {
+          "default": [
+            "age",
+            "level",
+            "era",
+            "handedness",
+            "role",
+            "workload",
+            "tracking_available"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Subgroup Fields",
+          "type": "array"
+        },
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "target": {
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "target_family": {
+          "$ref": "#/$defs/TargetFamily"
+        },
+        "target_windows": {
+          "items": {
+            "$ref": "#/$defs/TargetWindow"
+          },
+          "title": "Target Windows",
+          "type": "array"
+        },
+        "unsupported_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unsupported Reason"
+        },
+        "vintage": {
+          "$ref": "#/$defs/VintageClass"
+        }
+      },
+      "required": [
+        "spec_id",
+        "target_family",
+        "target",
+        "horizon",
+        "vintage",
+        "regime",
+        "supported",
+        "readiness_state",
+        "minimum_support",
+        "cluster_unit",
+        "bootstrap_replicates",
+        "metrics",
+        "calibration",
+        "folds",
+        "target_windows"
+      ],
+      "title": "EvaluationSpec",
+      "type": "object"
+    },
+    "MetricRule": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence_level": {
+          "exclusiveMaximum": 1.0,
+          "exclusiveMinimum": 0.5,
+          "title": "Confidence Level",
+          "type": "number"
+        },
+        "direction": {
+          "default": "lower",
+          "enum": [
+            "lower",
+            "higher"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "practical_margin": {
+          "minimum": 0.0,
+          "title": "Practical Margin",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "practical_margin",
+        "confidence_level"
+      ],
+      "title": "MetricRule",
+      "type": "object"
+    },
+    "PopulationRegime": {
+      "enum": [
+        "returning_player",
+        "player_disjoint",
+        "organization_holdout"
+      ],
+      "title": "PopulationRegime",
+      "type": "string"
+    },
+    "TargetFamily": {
+      "enum": [
+        "count",
+        "rate",
+        "arrival",
+        "survival",
+        "game",
+        "career"
+      ],
+      "title": "TargetFamily",
+      "type": "string"
+    },
+    "TargetWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "cutoff_semantics": {
+          "default": "fixed UTC issuance cutoff",
+          "title": "Cutoff Semantics",
+          "type": "string"
+        },
+        "horizon": {
+          "minLength": 1,
+          "title": "Horizon",
+          "type": "string"
+        },
+        "issue_cutoff": {
+          "format": "date-time",
+          "title": "Issue Cutoff",
+          "type": "string"
+        },
+        "mature_at": {
+          "format": "date-time",
+          "title": "Mature At",
+          "type": "string"
+        },
+        "model_fit_cutoff": {
+          "format": "date-time",
+          "title": "Model Fit Cutoff",
+          "type": "string"
+        },
+        "score_horizon": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score Horizon"
+        },
+        "score_time_unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "days",
+                "months",
+                "seasons"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score Time Unit"
+        },
+        "target_end": {
+          "format": "date-time",
+          "title": "Target End",
+          "type": "string"
+        },
+        "target_start": {
+          "format": "date-time",
+          "title": "Target Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "horizon",
+        "model_fit_cutoff",
+        "issue_cutoff",
+        "target_start",
+        "target_end",
+        "mature_at"
+      ],
+      "title": "TargetWindow",
+      "type": "object"
+    },
+    "TemporalFold": {
+      "additionalProperties": false,
+      "properties": {
+        "final_holdout": {
+          "default": false,
+          "title": "Final Holdout",
+          "type": "boolean"
+        },
+        "fit_cutoff": {
+          "format": "date-time",
+          "title": "Fit Cutoff",
+          "type": "string"
+        },
+        "fold_id": {
+          "minLength": 1,
+          "title": "Fold Id",
+          "type": "string"
+        },
+        "train_end": {
+          "format": "date-time",
+          "title": "Train End",
+          "type": "string"
+        },
+        "train_start": {
+          "format": "date-time",
+          "title": "Train Start",
+          "type": "string"
+        },
+        "tuning_permitted": {
+          "default": true,
+          "title": "Tuning Permitted",
+          "type": "boolean"
+        },
+        "validation_end": {
+          "format": "date-time",
+          "title": "Validation End",
+          "type": "string"
+        },
+        "validation_start": {
+          "format": "date-time",
+          "title": "Validation Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fold_id",
+        "train_start",
+        "train_end",
+        "validation_start",
+        "validation_end",
+        "fit_cutoff"
+      ],
+      "title": "TemporalFold",
+      "type": "object"
+    },
+    "VintageClass": {
+      "enum": [
+        "strict_as_issued",
+        "retrospective"
+      ],
+      "title": "VintageClass",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "frozen_at": {
+      "format": "date-time",
+      "title": "Frozen At",
+      "type": "string"
+    },
+    "preregistration_id": {
+      "title": "Preregistration Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Evidence",
+      "type": "array"
+    },
+    "specs": {
+      "items": {
+        "$ref": "#/$defs/EvaluationSpec"
+      },
+      "title": "Specs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "preregistration_id",
+    "frozen_at",
+    "source_evidence",
+    "specs"
+  ],
+  "title": "Preregistration",
+  "type": "object"
+}

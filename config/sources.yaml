@@ -1,0 +1,490 @@
+{
+  "schema_version": "1.0.0",
+  "checked_at": "2026-09-05",
+  "planned_source_families": [
+    "mlb_statsapi",
+    "baseball_savant_mlb",
+    "baseball_savant_milb",
+    "retrosheet",
+    "chadwick_register",
+    "fangraphs",
+    "sabr_lahman",
+    "mlb_pipeline",
+    "baseball_america",
+    "baseball_prospectus",
+    "sports_reference",
+    "open_meteo",
+    "licensed_vendor"
+  ],
+  "required_routes": ["mlb_universal", "milb_universal"],
+  "probe_evidence_file": "tests/fixtures/sources/probe_evidence.json",
+  "project_access_authorization": {
+    "confirmed_at": "2026-09-04",
+    "scope": "The user confirmed this project may continue using its previously used sources and Baseball Savant for local analysis.",
+    "limits": "Project-specific authorization only; it does not grant a provider license, raw redistribution, purchases, credential use, or access-control bypass."
+  },
+  "sources": [
+    {
+      "id": "mlb_statsapi",
+      "name": "MLB StatsAPI / official MLB and MiLB",
+      "unique_information": "First-party modern identities, organizations, schedules, rosters, transactions, box scores, and play events for MLB and affiliated MiLB.",
+      "decision": {
+        "status": "admitted_baseline",
+        "enabled": true,
+        "reason": "The bounded probe established one feasible no-credential route for both required universal datasets; there is no public SLA, so every response is archived and gaps remain explicit."
+      },
+      "provides_required_routes": ["mlb_universal", "milb_universal"],
+      "required_route_evidence": {
+        "mlb_universal": {"endpoint_ids": ["sports_teams_schedule", "game_feed_boxscore", "rosters_transactions_people"], "probe_ids": ["statsapi_sports", "statsapi_schedule_matrix", "statsapi_game_routes", "statsapi_identity_routes"]},
+        "milb_universal": {"endpoint_ids": ["sports_teams_schedule", "game_feed_boxscore", "rosters_transactions_people"], "probe_ids": ["statsapi_sports", "statsapi_schedule_matrix", "statsapi_game_routes", "statsapi_identity_routes"]}
+      },
+      "access": {"mode": "https_get", "credentials": "none", "runtime_network": true},
+      "endpoints": [
+        {
+          "id": "sports_teams_schedule",
+          "method": "GET",
+          "url_template": "https://statsapi.mlb.com/api/v1/{sports|teams|schedule}",
+          "allowed_hosts": ["statsapi.mlb.com"],
+          "granularity": "sport registry, team-season, or schedule date range",
+          "policy": {
+            "throttle": {"requests_per_second": 2, "burst": 2},
+            "retry": {"max_attempts": 4, "max_elapsed_seconds": 45, "backoff_seconds": [1, 2, 4], "honor_retry_after": true},
+            "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []},
+            "max_response_bytes": 10485760,
+            "stop_on_status": [400, 401, 403, 404, 413, 429]
+          }
+        },
+        {
+          "id": "game_feed_boxscore",
+          "method": "GET",
+          "url_template": "https://statsapi.mlb.com/api/{v1.1/game/{gamePk}/feed/live|v1/game/{gamePk}/boxscore}",
+          "allowed_hosts": ["statsapi.mlb.com"],
+          "granularity": "game, plate appearance, pitch/event, and player-game counts",
+          "policy": {
+            "throttle": {"requests_per_second": 1, "burst": 1},
+            "retry": {"max_attempts": 4, "max_elapsed_seconds": 60, "backoff_seconds": [1, 3, 8], "honor_retry_after": true},
+            "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []},
+            "max_response_bytes": 26214400,
+            "stop_on_status": [400, 401, 403, 404, 413, 429]
+          }
+        },
+        {
+          "id": "rosters_transactions_people",
+          "method": "GET",
+          "url_template": "https://statsapi.mlb.com/api/v1/{teams/{teamId}/roster|transactions|people/{personId}}",
+          "allowed_hosts": ["statsapi.mlb.com"],
+          "granularity": "person, team roster snapshot/full-season roster, or dated transaction",
+          "policy": {
+            "throttle": {"requests_per_second": 1, "burst": 1},
+            "retry": {"max_attempts": 4, "max_elapsed_seconds": 45, "backoff_seconds": [1, 2, 4], "honor_retry_after": true},
+            "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []},
+            "max_response_bytes": 10485760,
+            "stop_on_status": [400, 401, 403, 404, 413, 429]
+          }
+        }
+      ],
+      "revision_semantics": "Mutable official records may be corrected. Archive response bytes and retrieval time; treat feed metaData.timeStamp as a provider revision token, never as proof of public availability time.",
+      "publication_time": {
+        "reliability": "provider_revision_only",
+        "issue_time_proof": false,
+        "rule": "HTTP Date proves response time only. Historical final records are retrospective unless a separately archived retrieval predates the decision cutoff."
+      },
+      "rights": {
+        "permissible_usage": "Project-specific user-confirmed local analysis through the previously used official MLB path; the site terms are constraints, not proof of a general automated-access license.",
+        "redistribution": "Do not redistribute raw MLB payloads; publish derived local analysis only where permitted.",
+        "attribution": "MLB / MLB Advanced Media"
+      },
+      "coverage": [
+        {
+          "dataset": "mlb_universal",
+          "granularity": "schedule, game feed, box score, roster and transaction",
+          "earliest_tested_season": 2010,
+          "latest_tested_season": 2025,
+          "levels": ["MLB"],
+          "probe_ids": ["statsapi_schedule_matrix"],
+          "confidence": "tested_sample",
+          "limitations": "One-day samples at both bounds, not a continuous completeness proof; historical publication times are unavailable."
+        },
+        {
+          "dataset": "milb_universal",
+          "granularity": "schedule, game feed, box score and discoverable team/roster records",
+          "earliest_tested_season": 2010,
+          "latest_tested_season": 2025,
+          "levels": ["AAA", "AA", "High-A", "Single-A", "Rookie/complex/DSL"],
+          "probe_ids": ["statsapi_schedule_matrix"],
+          "confidence": "tested_sample",
+          "limitations": "SportId 16 combines rookie classifications; enumerate leagues/teams to distinguish complex and DSL. MiLB had no 2020 championship season."
+        }
+      ],
+      "evidence": [
+        {"url": "https://statsapi.mlb.com/api/v1/sports", "checked_at": "2026-09-05", "finding": "Returned MLB, AAA, AA, High-A, Single-A and Rookie sport identifiers."},
+        {"url": "https://www.mlb.com/official-information/terms-of-use", "checked_at": "2026-09-05", "finding": "MLB materials remain proprietary; registry restricts use to this personal local application and forbids raw redistribution."}
+      ],
+      "probe_required": true,
+      "probe_ids": ["statsapi_sports", "statsapi_schedule_matrix", "statsapi_game_routes", "statsapi_identity_routes"],
+      "fallback": "No second public source supplies complete modern MLB and all-level affiliated MiLB universals. Failure blocks the affected release and reports level/season gaps; Retrosheet can reconcile MLB history only."
+    },
+    {
+      "id": "baseball_savant_mlb",
+      "name": "Baseball Savant MLB",
+      "unique_information": "Public pitch-level tracking, contact, arsenal, running, fielding and park-context measurements beyond universal box-score data.",
+      "decision": {
+        "status": "optional_allowed_import",
+        "enabled": true,
+        "reason": "The documented CSV download and bounded one-day probes are usable for a coverage-gated enhancement, but tracking is never required for universal forecasts."
+      },
+      "provides_required_routes": [],
+      "required_route_evidence": {},
+      "access": {"mode": "https_get", "credentials": "none", "runtime_network": true},
+      "endpoints": [
+        {
+          "id": "statcast_csv",
+          "method": "GET",
+          "url_template": "https://baseballsavant.mlb.com/statcast_search/csv?type=details&game_date_gt={date}&game_date_lt={date}&...",
+          "allowed_hosts": ["baseballsavant.mlb.com"],
+          "granularity": "one pitch/event row",
+          "policy": {
+            "throttle": {"requests_per_second": 0.2, "burst": 1},
+            "retry": {"max_attempts": 3, "max_elapsed_seconds": 60, "backoff_seconds": [5, 15], "honor_retry_after": true},
+            "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []},
+            "max_response_bytes": 52428800,
+            "stop_on_status": [400, 401, 403, 404, 413, 429]
+          }
+        },
+        {
+          "id": "statcast_park_factors",
+          "method": "GET",
+          "url_template": "https://baseballsavant.mlb.com/leaderboard/statcast-park-factors?type=year&year={season}&...",
+          "allowed_hosts": ["baseballsavant.mlb.com"],
+          "granularity": "provider-defined MLB park-season factors",
+          "policy": {"throttle": {"requests_per_second": 0.2, "burst": 1}, "retry": {"max_attempts": 3, "max_elapsed_seconds": 60, "backoff_seconds": [5, 15], "honor_retry_after": true}, "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []}, "max_response_bytes": 10485760, "stop_on_status": [400, 401, 403, 404, 413, 429]}
+        }
+      ],
+      "revision_semantics": "CSV results are mutable and can gain corrected classifications or fields. Archive each response, ordered query, schema header, retrieval time and hash; version 2026 plate_x/plate_z and sz_top/sz_bot semantics separately and never overwrite an earlier response.",
+      "publication_time": {
+        "reliability": "retrieval_time_only",
+        "issue_time_proof": false,
+        "rule": "CSV rows expose game dates but no row-level public issue timestamp; only an archived retrieval can prove availability by a cutoff."
+      },
+      "rights": {
+        "permissible_usage": "Project-specific user-confirmed local analysis through the previously used public CSV search and park-factor paths.",
+        "redistribution": "Do not redistribute raw downloads; retain MLB attribution on derived displays and recheck rights before external use.",
+        "attribution": "Baseball Savant / MLB Statcast"
+      },
+      "coverage": [
+        {
+          "dataset": "mlb_statcast",
+          "granularity": "pitch/event",
+          "earliest_tested_season": 2015,
+          "latest_tested_season": 2026,
+          "levels": ["MLB"],
+          "probe_ids": ["savant_mlb_2015", "savant_mlb_2025", "savant_mlb_2026"],
+          "confidence": "tested_sample",
+          "limitations": "One regular-season day tested in 2015, 2025 and 2026; field coverage and tracked-versus-estimated semantics must be measured per season."
+        }
+      ],
+      "evidence": [
+        {"url": "https://baseballsavant.mlb.com/csv-docs", "checked_at": "2026-09-05", "finding": "Official CSV dictionary documents fields and tracking-era changes."},
+        {"url": "https://baseballsavant.mlb.com/statcast_search", "checked_at": "2026-09-05", "finding": "Official search UI provides detailed CSV export functionality."}
+      ],
+      "probe_required": true,
+      "probe_ids": ["savant_mlb_2015", "savant_mlb_2025", "savant_mlb_2026"],
+      "fallback": "Disable the tracking lane and retain MLB StatsAPI count/event features; never zero-fill missing tracking observations."
+    },
+    {
+      "id": "baseball_savant_milb",
+      "name": "Baseball Savant MiLB",
+      "unique_information": "Pitch and contact tracking for explicitly covered minor-league parks and levels, including a limited public ABS challenge context.",
+      "decision": {
+        "status": "optional_allowed_import",
+        "enabled": true,
+        "reason": "The official search page documents limited coverage. Admission is page/export based and coverage-gated; no all-minors or stable raw CSV route is asserted."
+      },
+      "provides_required_routes": [],
+      "required_route_evidence": {},
+      "access": {"mode": "manual_file_only", "credentials": "none", "runtime_network": false},
+      "endpoints": [
+        {
+          "id": "manual_search_export",
+          "method": "FILE_IMPORT",
+          "url_template": "file://user-export-from-https://baseballsavant.mlb.com/statcast-search-minors",
+          "allowed_hosts": ["local"],
+          "granularity": "documented search result or user-downloaded detail export",
+          "policy": {
+            "throttle": {"requests_per_second": 1, "burst": 1},
+            "retry": {"max_attempts": 1, "max_elapsed_seconds": 1, "backoff_seconds": [0], "honor_retry_after": true},
+            "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []},
+            "max_response_bytes": 52428800,
+            "stop_on_status": [400, 401, 403, 404, 413, 429]
+          }
+        }
+      ],
+      "revision_semantics": "Treat every permitted export as a dated immutable snapshot with its filter query and schema; venue-season coverage is recomputed rather than inferred from player totals.",
+      "publication_time": {
+        "reliability": "retrieval_time_only",
+        "issue_time_proof": false,
+        "rule": "The search page and exports do not prove when historical rows first became public."
+      },
+      "rights": {
+        "permissible_usage": "Project-specific user-confirmed local analysis of a Baseball Savant minor-league search export.",
+        "redistribution": "Raw export redistribution is not admitted.",
+        "attribution": "Baseball Savant / MLB Statcast"
+      },
+      "coverage": [
+        {
+          "dataset": "milb_statcast",
+          "granularity": "covered pitch/event or aggregate search result",
+          "earliest_tested_season": 2021,
+          "latest_tested_season": 2026,
+          "levels": ["AAA", "Single-A Florida State League"],
+          "confidence": "documented_claim",
+          "limitations": "Official scope: FSL from 2021; PCL and Charlotte home games in 2022; all AAA from 2023. AA, High-A, other Single-A, complex and DSL are not covered universally."
+        }
+      ],
+      "evidence": [
+        {"url": "https://baseballsavant.mlb.com/statcast-search-minors", "checked_at": "2026-09-05", "finding": "Page explicitly lists the limited venue/level/season coverage and exposes ABS challenge filters."}
+      ],
+      "probe_required": true,
+      "probe_ids": ["savant_milb_landing"],
+      "fallback": "Use StatsAPI universals for every player and label tracking as structurally unavailable outside proven venue-season coverage."
+    },
+    {
+      "id": "retrosheet",
+      "name": "Retrosheet",
+      "unique_information": "Versioned independent MLB play-by-play, substitutions, lineups, schedules and reconciliation data with explicit correction semantics.",
+      "decision": {
+        "status": "admitted_baseline",
+        "enabled": true,
+        "reason": "Official versioned bulk files and a permissive attribution notice provide an independent MLB historical route."
+      },
+      "provides_required_routes": [],
+      "required_route_evidence": {},
+      "access": {"mode": "versioned_bulk", "credentials": "none", "runtime_network": true},
+      "endpoints": [
+        {
+          "id": "annual_events",
+          "method": "GET",
+          "url_template": "https://www.retrosheet.org/events/{season}eve.zip",
+          "allowed_hosts": ["www.retrosheet.org"],
+          "granularity": "season archive containing game, event, roster and team files",
+          "policy": {
+            "throttle": {"requests_per_second": 0.1, "burst": 1},
+            "retry": {"max_attempts": 3, "max_elapsed_seconds": 90, "backoff_seconds": [10, 30], "honor_retry_after": true},
+            "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []},
+            "max_response_bytes": 52428800,
+            "stop_on_status": [400, 401, 403, 404, 413, 429]
+          }
+        },
+        {
+          "id": "notice",
+          "method": "GET",
+          "url_template": "https://www.retrosheet.org/notice.txt",
+          "allowed_hosts": ["www.retrosheet.org"],
+          "granularity": "source use and attribution notice",
+          "policy": {"throttle": {"requests_per_second": 0.1, "burst": 1}, "retry": {"max_attempts": 3, "max_elapsed_seconds": 45, "backoff_seconds": [2, 8], "honor_retry_after": true}, "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []}, "max_response_bytes": 1048576, "stop_on_status": [400, 401, 403, 404, 413, 429]}
+        }
+      ],
+      "revision_semantics": "All records may be corrected as new evidence arrives. Pin archive retrieval time, ETag/Last-Modified and hash; retain missing and deduced-event flags.",
+      "publication_time": {
+        "reliability": "release_date_only",
+        "issue_time_proof": false,
+        "rule": "Archive metadata proves a bulk release/retrieval, not historical pregame availability of an event."
+      },
+      "rights": {
+        "permissible_usage": "Any use is permitted under the Retrosheet notice when its required statement is displayed.",
+        "redistribution": "Permitted with the required Retrosheet statement retained prominently.",
+        "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org."
+      },
+      "coverage": [
+        {
+          "dataset": "mlb_events",
+          "granularity": "game/play/substitution/lineup",
+          "earliest_tested_season": 2010,
+          "latest_tested_season": 2010,
+          "levels": ["MLB"],
+          "probe_ids": ["retrosheet_2010_range"],
+          "confidence": "tested_sample",
+          "limitations": "2010 archive range-probed and official index lists files through 2025; it is not a MiLB source and older files can contain deduced/missing events."
+        }
+      ],
+      "evidence": [
+        {"url": "https://www.retrosheet.org/game.htm", "checked_at": "2026-09-05", "finding": "Official annual event archive index lists regular-season files through 2025."},
+        {"url": "https://www.retrosheet.org/notice.txt", "checked_at": "2026-09-05", "finding": "Notice permits use and redistribution with a required attribution statement and warns that corrections occur."}
+      ],
+      "probe_required": true,
+      "probe_ids": ["retrosheet_2010_range", "retrosheet_notice"],
+      "fallback": "MLB StatsAPI remains authoritative for modern universals; if Retrosheet is unavailable, independent reconciliation is incomplete and must be reported."
+    },
+    {
+      "id": "chadwick_register",
+      "name": "Chadwick Baseball Bureau Persons Register",
+      "unique_information": "Versioned crosswalks among MLBAM, Retrosheet, FanGraphs and other baseball identifiers with a durable full UUID.",
+      "decision": {"status": "optional_allowed_import", "enabled": true, "reason": "The public register has an explicit ODC Attribution license and git revision history, but updates can lag and identities can merge or split."},
+      "provides_required_routes": [],
+      "access": {"mode": "versioned_bulk", "credentials": "none", "runtime_network": true},
+      "endpoints": [
+        {
+          "id": "pinned_git_revision",
+          "method": "GET",
+          "url_template": "https://raw.githubusercontent.com/chadwickbureau/register/{commit}/data/people-{0-f}.csv",
+          "allowed_hosts": ["raw.githubusercontent.com"],
+          "granularity": "identity cluster and external-ID crosswalk",
+          "policy": {
+            "throttle": {"requests_per_second": 0.5, "burst": 1},
+            "retry": {"max_attempts": 3, "max_elapsed_seconds": 45, "backoff_seconds": [2, 8], "honor_retry_after": true},
+            "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []},
+            "max_response_bytes": 10485760,
+            "stop_on_status": [400, 401, 403, 404, 413, 429]
+          }
+        }
+      ],
+      "revision_semantics": "Pin a full git commit and key_uuid. Public revisions are delayed; key_person is unique only within a release and may be reused after identity merges/splits.",
+      "publication_time": {"reliability": "release_date_only", "issue_time_proof": false, "rule": "Git commit time dates the public register revision but is not the availability time of underlying baseball facts."},
+      "rights": {"permissible_usage": "Reuse under Open Data Commons Attribution 1.0.", "redistribution": "Permitted with attribution and the applicable ODC-By terms.", "attribution": "Chadwick Baseball Bureau Persons Register (ODC-By 1.0)"},
+      "coverage": [{"dataset": "identity_crosswalk", "granularity": "person identity cluster", "earliest_tested_season": null, "latest_tested_season": 2026, "levels": ["professional baseball identities"], "confidence": "documented_claim", "limitations": "The people-0 header was range-probed, but it does not establish a tested season bound; year spans are incomplete and identity matching remains corroborative, not automatic truth."}],
+      "evidence": [{"url": "https://github.com/chadwickbureau/register/blob/master/README.md", "checked_at": "2026-09-05", "finding": "README states ODC-By licensing, delayed public updates, full UUID semantics and short-key reuse risk."}],
+      "probe_required": true,
+      "probe_ids": ["chadwick_readme", "chadwick_people_header"],
+      "fallback": "Use MLBAM identifiers from StatsAPI and quarantine unresolved cross-provider links; never merge by name alone."
+    },
+    {
+      "id": "fangraphs",
+      "name": "FanGraphs leaders, THE BOARD and projections",
+      "unique_information": "Provider-specific advanced metrics, splits, park context, prospect evaluations and independent projection benchmarks.",
+      "decision": {"status": "optional_allowed_import", "enabled": true, "reason": "The user confirmed continued project use of the FanGraphs leader and GUTS paths already used by the legacy analysis. Fresh adapter admission remains subject to a bounded technical probe."},
+      "provides_required_routes": [],
+      "access": {"mode": "https_get", "credentials": "none", "runtime_network": true},
+      "endpoints": [
+        {"id": "major_league_leaders", "method": "GET", "url_template": "https://www.fangraphs.com/api/leaders/major-league/data?season={season}&team={team}&type={type}&...", "allowed_hosts": ["www.fangraphs.com"], "granularity": "provider-defined MLB player-season or split leaderboard", "policy": {"throttle": {"requests_per_second": 0.2, "burst": 1}, "retry": {"max_attempts": 3, "max_elapsed_seconds": 60, "backoff_seconds": [5, 15], "honor_retry_after": true}, "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []}, "max_response_bytes": 52428800, "stop_on_status": [400, 401, 403, 404, 413, 429]}},
+        {"id": "guts_constants", "method": "GET", "url_template": "https://www.fangraphs.com/api/tools/guts/data?season={season}&type={type}&teamid={teamid}", "allowed_hosts": ["www.fangraphs.com"], "granularity": "provider-defined season constants and park factors", "policy": {"throttle": {"requests_per_second": 0.2, "burst": 1}, "retry": {"max_attempts": 3, "max_elapsed_seconds": 60, "backoff_seconds": [5, 15], "honor_retry_after": true}, "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []}, "max_response_bytes": 10485760, "stop_on_status": [400, 401, 403, 404, 413, 429]}}
+      ],
+      "revision_semantics": "Imports retain provider metric namespace, file hash, export filters, retrieved time, license note and issue/vintage time when independently proved.",
+      "publication_time": {"reliability": "unknown", "issue_time_proof": false, "rule": "A current export does not establish a historical forecast vintage or fit cutoff; such rows are retrospective unless separate proof accompanies the file."},
+      "rights": {"permissible_usage": "Project-specific user-confirmed local analysis through the previously used leader and GUTS paths; this is not a blanket source license.", "redistribution": "Do not redistribute raw responses or republish provider datasets; retain provider metric names and attribution in local derived analysis.", "attribution": "FanGraphs and the named projection/scouting methodology"},
+      "coverage": [{"dataset": "optional_metrics_and_constants", "granularity": "provider-defined", "earliest_tested_season": null, "latest_tested_season": null, "levels": ["MLB"], "confidence": "unverified", "limitations": "Legacy scripts identify previously used paths, but T02 did not save a fresh bounded probe. A new adapter must technically validate its exact query and schema before claiming coverage. Scouting and projection products remain outside this admission."}],
+      "evidence": [{"url": "https://www.fangraphs.com/", "checked_at": "2026-09-05", "finding": "Public site exposes the information families, but that alone does not establish automated or redistribution rights."}, {"url": "https://blogs.fangraphs.com/instagraphs/weve-added-stat-filters-to-the-minor-league-leaderboards/", "checked_at": "2026-09-05", "finding": "Provider description establishes unique minor-league leaderboard information, not a stable bulk contract."}],
+      "probe_required": false,
+      "probe_ids": [],
+      "fallback": "Disable FanGraphs-derived features and benchmarks; use canonical counts, local definitions and baseline forecasts."
+    },
+    {
+      "id": "sabr_lahman",
+      "name": "SABR Lahman Baseball Database",
+      "unique_information": "Annual long-run MLB and recognized Negro Leagues totals useful for historical baselines and identity sanity checks.",
+      "decision": {"status": "optional_allowed_import", "enabled": true, "reason": "The official site provides a versioned CSV download for personal research; raw redistribution is disabled because current dataset-specific redistribution terms were not established."},
+      "provides_required_routes": [],
+      "access": {"mode": "manual_file_only", "credentials": "none", "runtime_network": false},
+      "endpoints": [{"id": "official_csv_release", "method": "FILE_IMPORT", "url_template": "file://user-download-from-https://sabr.org/lahman-database/", "allowed_hosts": ["local"], "granularity": "player/team/franchise season totals", "policy": {"throttle": {"requests_per_second": 1, "burst": 1}, "retry": {"max_attempts": 1, "max_elapsed_seconds": 1, "backoff_seconds": [0], "honor_retry_after": true}, "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []}, "max_response_bytes": 52428800, "stop_on_status": [400, 401, 403, 404, 413, 429]}}],
+      "revision_semantics": "Pin named annual release, official release/correction dates, local file hash and included table documentation; later BOM or statistical corrections create a new snapshot.",
+      "publication_time": {"reliability": "release_date_only", "issue_time_proof": false, "rule": "The annual release date supports retrospective summaries only, not in-season or pregame issue-time claims."},
+      "rights": {"permissible_usage": "Personal local research from the official download under SABR site terms.", "redistribution": "Not established for the current combined release; do not redistribute raw tables, especially separately licensed Negro Leagues content.", "attribution": "SABR Lahman Baseball Database; preserve any included Seamheads attribution"},
+      "coverage": [{"dataset": "historical_season_totals", "granularity": "player/team season", "earliest_tested_season": 1871, "latest_tested_season": 2025, "levels": ["MLB", "recognized Negro Leagues"], "confidence": "documented_claim", "limitations": "Official page claims complete batting/pitching through 2025; no MiLB detail and no local CSV payload was downloaded during this audit."}],
+      "evidence": [{"url": "https://sabr.org/lahman-database/", "checked_at": "2026-09-05", "finding": "Version 2025 covers 1871-2025, released 2026-01-02 and received BOM corrections 2026-02-18."}, {"url": "https://sabr.org/terms-of-use/", "checked_at": "2026-09-05", "finding": "Site terms provide personal-use access; broader redistribution permission was not established."}],
+      "probe_required": false,
+      "probe_ids": ["lahman_csv_redirect"],
+      "fallback": "Use StatsAPI and Retrosheet for the requested modern windows; omit long-run sanity comparisons."
+    },
+    {
+      "id": "mlb_pipeline",
+      "name": "MLB Pipeline",
+      "unique_information": "Dated first-party prospect rankings and published 20-80 scouting context.",
+      "decision": {"status": "optional_allowed_import", "enabled": false, "reason": "Unique dated context is useful, but no stable machine-readable export or redistribution permission was established; only a future user-supplied permitted snapshot may enable it."},
+      "provides_required_routes": [],
+      "access": {"mode": "manual_file_only", "credentials": "user_licensed_file", "runtime_network": false},
+      "endpoints": [{"id": "permitted_snapshot_import", "method": "FILE_IMPORT", "url_template": "file://imports/mlb_pipeline/{published_date}/{snapshot}", "allowed_hosts": ["local"], "granularity": "dated published ranking or scouting-grade snapshot", "policy": {"throttle": {"requests_per_second": 1, "burst": 1}, "retry": {"max_attempts": 1, "max_elapsed_seconds": 1, "backoff_seconds": [0], "honor_retry_after": true}, "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []}, "max_response_bytes": 10485760, "stop_on_status": [400, 401, 403, 404, 413, 429]}}],
+      "revision_semantics": "Preserve the article/list publication date and snapshot hash; reranks are separate vintages and never outcome truth.",
+      "publication_time": {"reliability": "release_date_only", "issue_time_proof": false, "rule": "A dated article supports availability no earlier than its publication time; undated current ranking pages are not backdated."},
+      "rights": {"permissible_usage": "Manual local reference only when the user supplies a permitted snapshot.", "redistribution": "Not admitted; MLB materials remain proprietary.", "attribution": "MLB Pipeline and named authors"},
+      "coverage": [{"dataset": "prospect_context", "granularity": "ranked prospect/vintage", "earliest_tested_season": null, "latest_tested_season": 2026, "levels": ["prospects across MLB organizations"], "confidence": "documented_claim", "limitations": "Current public articles exist, but historical machine-readable vintage coverage is unverified."}],
+      "evidence": [{"url": "https://www.mlb.com/milb/news/mlb-preseason-top-30-prospects-lists-2026", "checked_at": "2026-09-05", "finding": "Dated rankings explain inputs and note that lists evolve and are reranked."}, {"url": "https://www.mlb.com/glossary/miscellaneous/scouting-grades", "checked_at": "2026-09-05", "finding": "MLB defines the published 20-80 scale."}],
+      "probe_required": false,
+      "probe_ids": [],
+      "fallback": "Show statistics-based development context without Pipeline ranks or grades."
+    },
+    {
+      "id": "baseball_america",
+      "name": "Baseball America",
+      "unique_information": "Potentially broader lower-minors scouting, grades, risk and proprietary RoboScout/tracking-derived evaluations.",
+      "decision": {"status": "deferred_licensing", "enabled": false, "reason": "Visible breadth does not establish a licensed machine-readable export, historical vintages or redistribution rights; no subscription was purchased."},
+      "provides_required_routes": [],
+      "access": {"mode": "none", "credentials": "not_provisioned", "runtime_network": false},
+      "endpoints": [],
+      "revision_semantics": "Unverified until a license specifies snapshot/version and correction delivery.",
+      "publication_time": {"reliability": "unknown", "issue_time_proof": false, "rule": "Current pages cannot establish historical issue-time availability."},
+      "rights": {"permissible_usage": "No automated ingestion admitted.", "redistribution": "No redistribution admitted.", "attribution": "Baseball America if a future license is executed"},
+      "coverage": [{"dataset": "prospect_grades_tracking_context", "granularity": "unverified", "earliest_tested_season": null, "latest_tested_season": null, "levels": ["potential MiLB levels"], "confidence": "unverified", "limitations": "Advertised examples do not prove export scope or history."}],
+      "evidence": [{"url": "https://www.baseballamerica.com/stories/explaining-baseball-americas-updated-mlb-prospect-grades-risk-system/", "checked_at": "2026-09-05", "finding": "Establishes unique grades/risk information only."}, {"url": "https://www.baseballamerica.com/terms-of-use/", "checked_at": "2026-09-05", "finding": "No machine-readable reuse permission was established for this project."}],
+      "probe_required": false,
+      "probe_ids": [],
+      "fallback": "Use public universals and explicitly covered Savant tracking; do not infer lower-minors tracking."
+    },
+    {
+      "id": "baseball_prospectus",
+      "name": "Baseball Prospectus and other projection providers",
+      "unique_information": "Potential independent projection benchmarks and proprietary development context.",
+      "decision": {"status": "deferred_licensing", "enabled": false, "reason": "No product-specific export, historical vintage, machine-use right or coverage contract was verified."},
+      "provides_required_routes": [],
+      "access": {"mode": "none", "credentials": "not_provisioned", "runtime_network": false},
+      "endpoints": [],
+      "revision_semantics": "Unverified; any future import must pin provider, model/version, issue time, fit cutoff if known and file hash.",
+      "publication_time": {"reliability": "unknown", "issue_time_proof": false, "rule": "No as-issued historical evidence was established."},
+      "rights": {"permissible_usage": "No automated or file ingestion admitted without a specific license.", "redistribution": "No redistribution admitted.", "attribution": "Named provider and methodology if licensed"},
+      "coverage": [{"dataset": "projection_benchmark", "granularity": "unverified", "earliest_tested_season": null, "latest_tested_season": null, "levels": ["unverified"], "confidence": "unverified", "limitations": "Candidate family only; no access assumption."}],
+      "evidence": [{"url": "https://www.baseballprospectus.com/", "checked_at": "2026-09-05", "finding": "Candidate site identified; export, historical vintage and reuse terms remain unverified."}],
+      "probe_required": false,
+      "probe_ids": [],
+      "fallback": "Evaluate against locally implemented baselines; optional external benchmark is unavailable."
+    },
+    {
+      "id": "sports_reference",
+      "name": "Sports Reference / Stathead",
+      "unique_information": "Potential historical comparison tables and licensed query results.",
+      "decision": {"status": "excluded", "enabled": false, "reason": "Automated site scraping is excluded; no explicitly permitted licensed file was supplied and custom data requests have a material paid threshold."},
+      "provides_required_routes": [],
+      "access": {"mode": "none", "credentials": "not_provisioned", "runtime_network": false},
+      "endpoints": [],
+      "revision_semantics": "Not applicable while excluded.",
+      "publication_time": {"reliability": "unknown", "issue_time_proof": false, "rule": "No records are admitted from this source."},
+      "rights": {"permissible_usage": "No automated dependency or scraping.", "redistribution": "No redistribution admitted.", "attribution": "Sports Reference only if a future explicit license changes this decision"},
+      "coverage": [{"dataset": "historical_comparison", "granularity": "not admitted", "earliest_tested_season": null, "latest_tested_season": null, "levels": ["not applicable"], "confidence": "not_applicable", "limitations": "Excluded access path."}],
+      "evidence": [{"url": "https://www.sports-reference.com/data_use.html", "checked_at": "2026-09-05", "finding": "Policy governs automated access and says custom downloads require a substantial paid request."}],
+      "probe_required": false,
+      "probe_ids": [],
+      "fallback": "Use Retrosheet, StatsAPI and optional Lahman imports."
+    },
+    {
+      "id": "open_meteo",
+      "name": "Open-Meteo and first-party venue information",
+      "unique_information": "Archived weather-model runs with explicit initialization cycles for leakage-safe pregame weather scenarios; venue sources remain necessary for roof state and geometry.",
+      "decision": {"status": "optional_allowed_import", "enabled": true, "reason": "The no-key API has explicit CC BY 4.0 terms and an exact single-run archive, but mature as-issued coverage is short and roof state is not supplied."},
+      "provides_required_routes": [],
+      "access": {"mode": "https_get", "credentials": "none", "runtime_network": true},
+      "endpoints": [{"id": "single_forecast_run", "method": "GET", "url_template": "https://single-runs-api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&run={UTC_init}&models={model}&hourly={variables}", "allowed_hosts": ["single-runs-api.open-meteo.com"], "granularity": "model, initialization cycle, location and forecast-valid hour", "policy": {"throttle": {"requests_per_second": 0.5, "burst": 1}, "retry": {"max_attempts": 3, "max_elapsed_seconds": 45, "backoff_seconds": [2, 8], "honor_retry_after": true}, "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []}, "max_response_bytes": 5242880, "stop_on_status": [400, 401, 403, 404, 413, 429]}}],
+      "revision_semantics": "Archive exact request, model, initialization cycle, response and retrieval. Never substitute stitched historical/reanalysis output for an issued run.",
+      "publication_time": {"reliability": "bounded_model_delay", "issue_time_proof": false, "rule": "The run parameter is initialization time, not public availability; apply the documented model-specific 1-6 hour delivery delay or use an observed archived retrieval."},
+      "rights": {"permissible_usage": "API data may be used and adapted under CC BY 4.0 within the non-commercial free tier.", "redistribution": "Permitted under CC BY 4.0 with credit, license link and change notice.", "attribution": "Weather data by Open-Meteo.com (CC BY 4.0), plus upstream provider where required"},
+      "coverage": [{"dataset": "issued_weather_runs", "granularity": "model run/location/hour", "earliest_tested_season": 2026, "latest_tested_season": 2026, "levels": ["MLB/MiLB venue coordinates"], "probe_ids": ["open_meteo_single_run"], "confidence": "tested_sample", "limitations": "GFS run tested for Globe Life Field. Most single-run models begin 2026-04-02; ECMWF IFS HRES documentation extends to 2024-03-14. This cannot support 2010-era strict pregame backtests."}],
+      "evidence": [{"url": "https://open-meteo.com/en/docs/single-runs-api", "checked_at": "2026-09-05", "finding": "Documents exact run endpoint, archive starts and initialization-versus-availability delay."}, {"url": "https://open-meteo.com/en/licence", "checked_at": "2026-09-05", "finding": "API data is CC BY 4.0 with attribution requirements."}],
+      "probe_required": true,
+      "probe_ids": ["open_meteo_single_run"],
+      "fallback": "Publish labeled neutral/weather scenarios or omit weather; roof state stays unknown without a dated first-party venue record."
+    },
+    {
+      "id": "licensed_vendor",
+      "name": "Licensed vendor feed (example: Sportradar)",
+      "unique_information": "Potential supported delivery, change feeds, lineups and statuses under a contractual SLA.",
+      "decision": {"status": "deferred_licensing", "enabled": false, "reason": "No public-stack gap yet justifies purchase, and advertised MLB roster scope does not prove affiliated MiLB coverage."},
+      "provides_required_routes": [],
+      "access": {"mode": "none", "credentials": "not_provisioned", "runtime_network": false},
+      "endpoints": [],
+      "revision_semantics": "Unverified until a contract specifies corrections, versions, archive retention and replay semantics.",
+      "publication_time": {"reliability": "unknown", "issue_time_proof": false, "rule": "No feed or credentials were provisioned; no issue-time claim is allowed."},
+      "rights": {"permissible_usage": "None until licensed.", "redistribution": "None until licensed.", "attribution": "Vendor-specific contract if purchased"},
+      "coverage": [{"dataset": "status_lineup_change_feed", "granularity": "unverified", "earliest_tested_season": null, "latest_tested_season": null, "levels": ["MLB advertised; MiLB unverified"], "confidence": "unverified", "limitations": "No subscription, credential or probe; full-roster MLB marketing is not MiLB scope evidence."}],
+      "evidence": [{"url": "https://developer.sportradar.com/sportradar-updates/changelog/mlb-api-full-roster-endpoint", "checked_at": "2026-09-05", "finding": "Changelog establishes an MLB full-roster feature only; it does not establish required MiLB universals."}],
+      "probe_required": false,
+      "probe_ids": [],
+      "fallback": "Use admitted public sources and label unsupported pregame status/lineup history explicitly."
+    }
+  ]
+}

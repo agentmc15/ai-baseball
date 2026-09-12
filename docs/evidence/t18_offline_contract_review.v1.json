@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "scope": "offline canonical-dataset implementation only",
+  "verdict": "pass",
+  "real_training_readiness": "pending_actual_annual_acquisition_and_real_gate",
+  "t18_complete": false,
+  "t19_started": false,
+  "preregistration_canonical_sha256": "fb6b7b6b74851728c1399ca3f9f571712a3ee97bcd5fdf0d708618f2ec0557c1",
+  "t17_handoff": {
+    "path": "docs/evidence/t17_forecast_evaluation_handoff.json",
+    "sha256": "0135909b53b6343f0364851ac46b808556bea33333149c51c85f6dd69d8580b6"
+  },
+  "contracts": [
+    {
+      "path": "src/baseball_forecast/acquisition.py",
+      "sha256": "168c1ee7b81a1afd90519fbdde42511e89a1e63cc5a48296ff25627d44edafd6"
+    },
+    {
+      "path": "src/baseball_forecast/annual_rollup.py",
+      "sha256": "8adfe71f719eb9014059043984ae18b20e86022d00c34f9de9c984b57c8e8efb"
+    },
+    {
+      "path": "src/baseball_forecast/datasets.py",
+      "sha256": "18bfbc1e276a4822a42a96f437a346ec81d8cc0a8f7071b5a311f2b6e2107d0d"
+    },
+    {
+      "path": "src/baseball_forecast/features.py",
+      "sha256": "03f9ce226fba7c42242df21b894fedf7948045351e86cff861195ec874510d42"
+    },
+    {
+      "path": "src/baseball_forecast/labels.py",
+      "sha256": "7dbf481f7638f3b5e7bf03bb4ff6b7832ac151319278e4c555fbe149309faf13"
+    },
+    {
+      "path": "src/baseball_forecast/pipeline.py",
+      "sha256": "aacc906d02ed84fad75760f5f722c727ddbac81ead6ab08e97aa23eaeff190b9"
+    },
+    {
+      "path": "src/baseball_forecast/readiness.py",
+      "sha256": "f0012f8cc2f909a7b74dfc536d77c57839bc0953d1c393fc7d73372932792a57"
+    },
+    {
+      "path": "src/baseball_forecast/snapshot_inputs.py",
+      "sha256": "db7b9b77f23c4366264305d6641147ed92e4e657c90fc0e7d02e46fc457a1506"
+    },
+    {
+      "path": "tests/features/test_asof.py",
+      "sha256": "5b9acfc31c468699fc51674ed2f57b422bd9a0e6e5cdb25a8fef9b1966d08e06"
+    },
+    {
+      "path": "tests/features/test_cohort_readiness.py",
+      "sha256": "8ccb6161f65fc8ae33690acd9af653a6554e7211b2e0bd9ebd28986f1d724446"
+    },
+    {
+      "path": "tests/features/test_preprocessing.py",
+      "sha256": "74bec17249edb123ac4faf70c97416c5fa675be9a077137506a3f366fd7851e3"
+    },
+    {
+      "path": "tests/features/test_synthetic_readiness_roundtrip.py",
+      "sha256": "5236084ac6c92fd937242a48a42d599f7fc8de1fc6d7a77340f1827f41ce702c"
+    },
+    {
+      "path": "tests/labels/test_calendar_outcomes.py",
+      "sha256": "ef777ce38b42e377fb68512437e9980acd7e092aa297d219753f518e104bee14"
+    },
+    {
+      "path": "tests/labels/test_censoring.py",
+      "sha256": "47c66367633e88a3535856698399a1ba1467e6086ada69a618cc9b37bf366d4a"
+    },
+    {
+      "path": "tests/labels/test_population.py",
+      "sha256": "eae49e498233738d221e2c923e1cb93e90c4754c813b02d9c3edb9daf7b3e415"
+    }
+  ],
+  "verification": {
+    "independent_reviewer": "Astra",
+    "independent_focused_tests": {
+      "t18": 35,
+      "frozen_t17": 24
+    },
+    "parent_full_suite": {
+      "passed": 439,
+      "existing_warnings": 2
+    },
+    "durable_synthetic_roundtrip": {
+      "path": "tests/features/test_synthetic_readiness_roundtrip.py",
+      "passed": 1,
+      "scope": "192 synthetic monthly canonical snapshots, 16 annual datasets, 30 mapped organizations, 1000-player development and final datasets, public reload and derived readiness publication",
+      "real_source_authenticity_claim": false
+    },
+    "negative_cases": [
+      "MiLB coverage cannot stand in for MLB target coverage",
+      "rehashed wrong player/year/workload labels reject during semantic replay",
+      "future or unregistered preprocessing rejects during semantic replay",
+      "caller count and verified flag cannot bypass derived readiness",
+      "survival administrative endpoint is 365 days with G(365-)=1",
+      "actual verified-empty January produces zero observations safely"
+    ]
+  },
+  "real_gate_requirements": [
+    "Exact readiness, dataset, and identity manifests and canonical artifacts",
+    "Transitive original raw payload and sidecar hashes",
+    "Admitted source configuration, requested windows, source-backed enumeration and reconciliation",
+    "Producing and validating code versions"
+  ],
+  "limitations": [
+    "Synthetic publication tests validate contract behavior, not source authenticity.",
+    "Canonical snapshot authenticity must be established by the actual training-readiness --require-real gate.",
+    "No model training or forecast quality claim follows from this offline acceptance."
+  ]
+}

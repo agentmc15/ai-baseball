@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1.0",
+  "evidence_id": "explorer:phase03:2026-09-05",
+  "gate": "explorer",
+  "provenance": "real",
+  "dataset_ids": [
+    "identity-2026-a9c6071dc64e4fd8",
+    "mlb-2025-2025-7f6669fb4b372a57",
+    "milb-2025-2025-1eef96adedc510d4",
+    "mlb-2019-2019-ac714ec9d0dffb4a",
+    "tracking-mlb-2025-33e247839a688371"
+  ],
+  "model_ids": [],
+  "execution": [{
+    "command": "offline-phase03-explorer-audit", "exit_code": 0,
+    "evidence_artifact_id": "phase03-audit", "result_json_pointer": "/executions/0"
+  }],
+  "artifacts": [
+    {
+      "artifact_id": "phase03-audit", "path": "reports/audits/phase03.json",
+      "sha256": "1f43d0d9322a14140664f3b8d185ce00549c6ba3c0d08c1a5aa6d16546ed5c6f",
+      "scope": "repository", "media_type": "application/json", "provenance": "real",
+      "lineage_role": "data", "dataset_ids": ["identity-2026-a9c6071dc64e4fd8", "mlb-2025-2025-7f6669fb4b372a57", "milb-2025-2025-1eef96adedc510d4", "mlb-2019-2019-ac714ec9d0dffb4a", "tracking-mlb-2025-33e247839a688371"],
+      "provenance_json_pointer": "/provenance",
+      "members": {"json_pointer": "/audit_contracts", "path_field": "path", "sha256_field": "sha256", "scope": "repository"}
+    },
+    {
+      "artifact_id": "identity-manifest", "path": "identity/snapshots/identity-2026-a9c6071dc64e4fd8/manifest.json", "sha256": "69b9bf2f589ba61187bcd1277de6127428e6afedf9f83e88bfbee8eba0151e31", "scope": "platform", "media_type": "application/json", "provenance": "real", "lineage_role": "data", "dataset_ids": ["identity-2026-a9c6071dc64e4fd8"], "provenance_json_pointer": "/provenance", "members": {"json_pointer": "/artifacts", "path_field": "path", "sha256_field": "sha256", "scope": "platform"}
+    },
+    {
+      "artifact_id": "mlb-manifest", "path": "mlb/snapshots/mlb-2025-2025-7f6669fb4b372a57/manifest.json", "sha256": "2cea162937bb68530a68c23dc0330fd02218bcd8776152ea9edbff417dc438e3", "scope": "platform", "media_type": "application/json", "provenance": "real", "lineage_role": "data", "dataset_ids": ["mlb-2025-2025-7f6669fb4b372a57"], "provenance_json_pointer": "/provenance", "members": {"json_pointer": "/artifacts", "path_field": "path", "sha256_field": "sha256", "scope": "platform"}
+    },
+    {
+      "artifact_id": "milb-manifest", "path": "milb/snapshots/milb-2025-2025-1eef96adedc510d4/manifest.json", "sha256": "48b908c07fa0e4189607e28156563fb79412184022d9218f8278bc40134b4d4c", "scope": "platform", "media_type": "application/json", "provenance": "real", "lineage_role": "data", "dataset_ids": ["milb-2025-2025-1eef96adedc510d4"], "provenance_json_pointer": "/provenance", "members": {"json_pointer": "/artifacts", "path_field": "path", "sha256_field": "sha256", "scope": "platform"}
+    },
+    {
+      "artifact_id": "historical-manifest", "path": "mlb/snapshots/mlb-2019-2019-ac714ec9d0dffb4a/manifest.json", "sha256": "7c3017c48659e0f8425bc3a8e2a5d99092796221ab0d13153e3b7cd59922561e", "scope": "platform", "media_type": "application/json", "provenance": "real", "lineage_role": "data", "dataset_ids": ["mlb-2019-2019-ac714ec9d0dffb4a"], "provenance_json_pointer": "/provenance", "members": {"json_pointer": "/artifacts", "path_field": "path", "sha256_field": "sha256", "scope": "platform"}
+    },
+    {
+      "artifact_id": "tracking-manifest", "path": "tracking/snapshots/tracking-mlb-2025-33e247839a688371/manifest.json", "sha256": "3b49f5ae4ac7c086fc049851966cfcb18839da3411d70cd1b4bfc2f097c2be0f", "scope": "platform", "media_type": "application/json", "provenance": "real", "lineage_role": "data", "dataset_ids": ["tracking-mlb-2025-33e247839a688371"], "provenance_json_pointer": "/provenance", "members": {"json_pointer": "/artifacts", "path_field": "path", "sha256_field": "sha256", "scope": "platform"}
+    },
+    {
+      "artifact_id": "legacy-inventory", "path": "docs/legacy_inventory.json", "sha256": "5c3c54c7a9176a863a54515077bf8d66f7007be65996570c6309b47c60070e9f", "scope": "repository", "media_type": "application/json", "provenance": "real", "lineage_role": "neutral", "dataset_ids": ["identity-2026-a9c6071dc64e4fd8"], "members": {"json_pointer": "/files", "path_field": "path", "sha256_field": "sha256", "scope": "repository"}
+    },
+    {
+      "artifact_id": "phase03-report", "path": "reports/audits/phase03.md", "sha256": "3905442537804791a7be6e4fba37cbd1d576c69fcbebbb1949b7210ad399e0fa", "scope": "repository", "media_type": "text/markdown", "provenance": "real", "lineage_role": "neutral", "dataset_ids": ["mlb-2025-2025-7f6669fb4b372a57"]
+    },
+    {
+      "artifact_id": "phase02-raw-inventory", "path": "reports/audits/phase02.json", "sha256": "25a3d255a82f46ba5634fa02d85ddfb7fba99bf68193531b4eb2fc76333a6aff", "scope": "repository", "media_type": "application/json", "provenance": "real", "lineage_role": "neutral", "dataset_ids": ["identity-2026-a9c6071dc64e4fd8", "mlb-2025-2025-7f6669fb4b372a57", "milb-2025-2025-1eef96adedc510d4", "mlb-2019-2019-ac714ec9d0dffb4a", "tracking-mlb-2025-33e247839a688371"], "provenance_json_pointer": "/provenance", "members": {"json_pointer": "/artifact_inventory", "path_field": "path", "sha256_field": "sha256", "scope": "platform"}
+    }
+  ],
+  "requirements": [
+    {"requirement_id": "all-organizations", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/organization_denominator", "comparison": "eq", "expected": 30, "count_role": "observed"},
+    {"requirement_id": "all-org-filters", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/organization_filters_exercised", "comparison": "eq", "expected": 30, "count_role": "evaluated_rows"},
+    {"requirement_id": "analysis-sources", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/analytical_source_count", "comparison": "eq", "expected": 5, "count_role": "observed"},
+    {"requirement_id": "diagnostic-probes", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/diagnostic_probe_count", "comparison": "eq", "expected": 2, "count_role": "observed"},
+    {"requirement_id": "source-members", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/verified_analytical_member_count", "comparison": "gt", "expected": 0, "count_role": "evaluated_rows"},
+    {"requirement_id": "cutoff-contexts", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/cross_page_context_count", "comparison": "ge", "expected": 4, "count_role": "evaluated_rows"},
+    {"requirement_id": "provider-namespaces", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/provider_namespace_count", "comparison": "ge", "expected": 2, "count_role": "evaluated_rows"},
+    {"requirement_id": "provider-key-duplicates", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/provider_key_duplicates", "comparison": "eq", "expected": 0, "count_role": "observed"},
+    {"requirement_id": "metric-namespace-separation", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/metric_namespace_separation_checks", "comparison": "eq", "expected": 3, "count_role": "evaluated_rows"},
+    {"requirement_id": "unsupported-provider-metrics", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/unsupported_provider_metrics_rejected", "comparison": "eq", "expected": 3, "count_role": "evaluated_rows"},
+    {"requirement_id": "player-rate-traces", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/player_rate_checks", "comparison": "gt", "expected": 0, "count_role": "evaluated_rows"},
+    {"requirement_id": "raw-player-traces", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/original_boxscore_player_checks", "comparison": "gt", "expected": 0, "count_role": "evaluated_rows"},
+    {"requirement_id": "missing-metrics", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/explicit_missing_obp_rows", "comparison": "gt", "expected": 0, "count_role": "evaluated_rows"},
+    {"requirement_id": "legacy-preserved", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/legacy_failure_count", "comparison": "eq", "expected": 0, "count_role": "observed"},
+    {"requirement_id": "hard-findings", "kind": "count", "artifact_id": "phase03-audit", "json_pointer": "/summary/hard_findings_open", "comparison": "eq", "expected": 0, "count_role": "observed"}
+  ],
+  "declared_verdict": "pass"
+}

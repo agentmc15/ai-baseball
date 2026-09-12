@@ -1,0 +1,877 @@
+{
+  "format_version": 2,
+  "baseline_commit": "14497fe97f43cd9d13736b2c629b72f7b20a4f73",
+  "purpose": "Read-only preservation inventory for the pre-platform Rangers research project.",
+  "required_paths": [
+    "data/processed/fangraphs_rangers_park_factors_2022_2026.csv",
+    "data/processed/fangraphs_rangers_player_batting_2022_2026.csv",
+    "data/processed/fangraphs_rangers_team_batting_2022_2026.csv",
+    "data/processed/fangraphs_team_batting_ranked_2022_2026.csv",
+    "data/processed/globe_life_carry_candidates_with_sectors_2022_2026.csv",
+    "data/processed/globe_life_ev_la_sector_change_2025_26_vs_2022_23.csv",
+    "data/processed/globe_life_ev_la_sector_outcomes_2022_2026.csv",
+    "data/processed/globe_life_recent_optimal_ev_la_by_sector.csv",
+    "data/processed/globe_life_sector_carry_by_period_2022_2026.csv",
+    "data/processed/globe_life_sector_ev100_la22_estimates.csv",
+    "data/processed/globe_life_sector_ev100_la22_wide.csv",
+    "data/processed/globe_life_sector_matched_bins_2025_26_vs_2022_23.csv",
+    "data/processed/globe_life_sector_matched_bins_2025_26_vs_2022_24.csv",
+    "data/processed/globe_life_sector_matched_summary_2025_26_vs_2022_23.csv",
+    "data/processed/globe_life_sector_matched_summary_2025_26_vs_2022_24.csv",
+    "data/processed/globe_life_value_hitter_screen_all.csv",
+    "data/processed/globe_life_value_hitter_screen_candidates.csv",
+    "data/processed/globe_life_value_hitter_screen_top20.csv",
+    "data/processed/globe_life_value_hitter_screen_top50.csv",
+    "data/processed/manifest.json",
+    "data/processed/rangers_2023_home_hr_2026_environment_estimate.csv",
+    "data/processed/rangers_current_roster_globe_life_suppression_impact.csv",
+    "data/processed/rangers_hitting_combined_summary_2022_2026.csv",
+    "data/processed/rangers_recent_globe_life_player_suppressed_bins.csv",
+    "data/processed/rangers_since_2024_road_overall_rankings.csv",
+    "data/processed/rangers_since_2024_road_overall_rankings_all_teams.csv",
+    "data/processed/savant_globe_life_distance_environment_2022_2026.csv",
+    "data/processed/savant_globe_life_park_factors_2022_2026.csv",
+    "data/processed/savant_globe_life_rangers_vs_visitors_2022_2026.csv",
+    "data/processed/savant_rangers_statcast_home_road_2022_2026.csv",
+    "data/processed/savant_rangers_statcast_players_2022_2026.csv",
+    "data/raw/baseball_reference_player_batting_ops_plus_2025_2026.csv",
+    "data/raw/baseball_reference_standard_batting_2025.html",
+    "data/raw/baseball_reference_standard_batting_2026.html",
+    "data/raw/fangraphs_all_player_batting_2025.json",
+    "data/raw/fangraphs_all_player_batting_2025_2026.csv",
+    "data/raw/fangraphs_all_player_batting_2026.json",
+    "data/raw/fangraphs_park_factors_2022.json",
+    "data/raw/fangraphs_park_factors_2022_2026.csv",
+    "data/raw/fangraphs_park_factors_2023.json",
+    "data/raw/fangraphs_park_factors_2024.json",
+    "data/raw/fangraphs_park_factors_2025.json",
+    "data/raw/fangraphs_park_factors_2026.json",
+    "data/raw/fangraphs_rangers_player_batting_2022_2026_all_splits.csv",
+    "data/raw/fangraphs_rangers_player_batting_2022_away.json",
+    "data/raw/fangraphs_rangers_player_batting_2022_home.json",
+    "data/raw/fangraphs_rangers_player_batting_2022_total.json",
+    "data/raw/fangraphs_rangers_player_batting_2023_away.json",
+    "data/raw/fangraphs_rangers_player_batting_2023_home.json",
+    "data/raw/fangraphs_rangers_player_batting_2023_total.json",
+    "data/raw/fangraphs_rangers_player_batting_2024_away.json",
+    "data/raw/fangraphs_rangers_player_batting_2024_home.json",
+    "data/raw/fangraphs_rangers_player_batting_2024_total.json",
+    "data/raw/fangraphs_rangers_player_batting_2025_away.json",
+    "data/raw/fangraphs_rangers_player_batting_2025_home.json",
+    "data/raw/fangraphs_rangers_player_batting_2025_total.json",
+    "data/raw/fangraphs_rangers_player_batting_2026_away.json",
+    "data/raw/fangraphs_rangers_player_batting_2026_home.json",
+    "data/raw/fangraphs_rangers_player_batting_2026_total.json",
+    "data/raw/fangraphs_team_batting_2022_2026_all_splits.csv",
+    "data/raw/fangraphs_team_batting_2022_away.json",
+    "data/raw/fangraphs_team_batting_2022_home.json",
+    "data/raw/fangraphs_team_batting_2022_total.json",
+    "data/raw/fangraphs_team_batting_2023_away.json",
+    "data/raw/fangraphs_team_batting_2023_home.json",
+    "data/raw/fangraphs_team_batting_2023_total.json",
+    "data/raw/fangraphs_team_batting_2024_away.json",
+    "data/raw/fangraphs_team_batting_2024_home.json",
+    "data/raw/fangraphs_team_batting_2024_total.json",
+    "data/raw/fangraphs_team_batting_2025_away.json",
+    "data/raw/fangraphs_team_batting_2025_home.json",
+    "data/raw/fangraphs_team_batting_2025_total.json",
+    "data/raw/fangraphs_team_batting_2026_away.json",
+    "data/raw/fangraphs_team_batting_2026_home.json",
+    "data/raw/fangraphs_team_batting_2026_total.json",
+    "data/raw/mlb_schedule_regular_season_2024_2026_to_date.json",
+    "data/raw/mlb_statsapi_rangers_40man_roster_2026.json",
+    "data/raw/mlb_statsapi_rangers_active_roster_2026.json",
+    "data/raw/savant_park_factors_distance_2022.html",
+    "data/raw/savant_park_factors_distance_2022_2026.csv",
+    "data/raw/savant_park_factors_distance_2023.html",
+    "data/raw/savant_park_factors_distance_2024.html",
+    "data/raw/savant_park_factors_distance_2025.html",
+    "data/raw/savant_park_factors_distance_2026.html",
+    "data/raw/savant_park_factors_year_2022.html",
+    "data/raw/savant_park_factors_year_2022_2026.csv",
+    "data/raw/savant_park_factors_year_2023.html",
+    "data/raw/savant_park_factors_year_2024.html",
+    "data/raw/savant_park_factors_year_2025.html",
+    "data/raw/savant_park_factors_year_2026.html",
+    "data/raw/savant_statcast_all_batters_bbe_2025.csv",
+    "data/raw/savant_statcast_all_batters_bbe_2025_2026.csv",
+    "data/raw/savant_statcast_all_batters_bbe_2026.csv",
+    "data/raw/savant_statcast_globe_life_all_batters_2022.csv",
+    "data/raw/savant_statcast_globe_life_all_batters_2022_2026.csv",
+    "data/raw/savant_statcast_globe_life_all_batters_2023.csv",
+    "data/raw/savant_statcast_globe_life_all_batters_2024.csv",
+    "data/raw/savant_statcast_globe_life_all_batters_2025.csv",
+    "data/raw/savant_statcast_globe_life_all_batters_2026.csv",
+    "data/raw/savant_statcast_rangers_batting_2022.csv",
+    "data/raw/savant_statcast_rangers_batting_2022_2026.csv",
+    "data/raw/savant_statcast_rangers_batting_2023.csv",
+    "data/raw/savant_statcast_rangers_batting_2024.csv",
+    "data/raw/savant_statcast_rangers_batting_2025.csv",
+    "data/raw/savant_statcast_rangers_batting_2026.csv",
+    "reports/globe_life_dead_zone_spray_chart.png",
+    "reports/globe_life_ev_la_countermeasures.md",
+    "reports/globe_life_sector_suppression.md",
+    "reports/globe_life_value_hitter_targets.md",
+    "reports/rangers_2023_hr_2026_environment_estimate.md",
+    "reports/rangers_hitting_2022_present.md",
+    "reports/rangers_since_2024_road_overall_rankings.md",
+    "scripts/analyze_globe_life_ev_la_and_hitter_impact.py",
+    "scripts/analyze_globe_life_sector_suppression.py",
+    "scripts/compare_globe_life_visitors.py",
+    "scripts/create_globe_life_dead_zone_visual.py",
+    "scripts/estimate_2023_rangers_hr_2026_globe_life.py",
+    "scripts/fetch_and_analyze_rangers.py",
+    "scripts/generate_rangers_overview_report.py",
+    "scripts/rangers_since_2024_rankings.py",
+    "scripts/screen_globe_life_value_hitters.py",
+    "tasks/kits/minor-league-mlb-projection-platform/PLAN.md"
+  ],
+  "manifest_cutoffs": {
+    "data/processed/manifest.json": {
+      "created_at_local_note": "Run on local machine; 2026 Statcast through game_date_lt=2026-07-10.",
+      "statcast_exclusive_game_date_lt": "2026-07-10",
+      "seasons": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "data/processed/fangraphs_rangers_park_factors_2022_2026.csv",
+      "sha256": "3959f4b65d4e51bffc1054439adfb46252592bb9c736557caf2f23c084d44ff7",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/fangraphs_rangers_player_batting_2022_2026.csv",
+      "sha256": "c45c9c8cac2174c4de8459bd7fc372b8c1e3ecc0e2702757dc2f2bb68e792ec5",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/fangraphs_rangers_team_batting_2022_2026.csv",
+      "sha256": "d777b31c8bce7b9e08e81049fa13b31d95e4b04470a9c748d8694ad6b924dcc2",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/fangraphs_team_batting_ranked_2022_2026.csv",
+      "sha256": "1294ca3ce15bf5bc9a6587d175a65c85cd6005030bbf69ff0e3e493d466f1577",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_carry_candidates_with_sectors_2022_2026.csv",
+      "sha256": "df97d4e72e7183651fc53033627e8a1041a3ed8246b8de3cb4a4d531a3888d4e",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_ev_la_sector_change_2025_26_vs_2022_23.csv",
+      "sha256": "89e10f7ebc063354342dac03887dcc39b8fb1e98e34042eb558c222d9be68f1e",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_ev_la_sector_outcomes_2022_2026.csv",
+      "sha256": "d1df7fdeaab79f48171322bb51a3f32857d05047cd4fdaeece3914666baf2177",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_recent_optimal_ev_la_by_sector.csv",
+      "sha256": "4b30db7c6fa3b738f4f9e5a379745d1abbc3c42e42b713f80dacce77709ca263",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_sector_carry_by_period_2022_2026.csv",
+      "sha256": "216998b256734612c301bc2ed7e8a02eb1463ae985838bd43eedaf0f59d11101",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_sector_ev100_la22_estimates.csv",
+      "sha256": "ccc7c3e54985a59dc3a742706bd0a9d68fc6a78dcc501396051f25ff73803151",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_sector_ev100_la22_wide.csv",
+      "sha256": "9199ebedca0a109e94cf7b1fd377985b57eb693bb34c4abe9c18b9cad2273e14",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_sector_matched_bins_2025_26_vs_2022_23.csv",
+      "sha256": "7b9b796f54eae099b7776d996b54ee2ea0d9b2e4fbf9e5d040a1dcfef8b6b1b5",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_sector_matched_bins_2025_26_vs_2022_24.csv",
+      "sha256": "621e73021c6d220f36d6051eeb03c1822f16485ccde1e893b023b7ba70957850",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_sector_matched_summary_2025_26_vs_2022_23.csv",
+      "sha256": "82963b2a6bd96a8a0135de3e74483771811c954b5bf91225b403f6741a093a74",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_sector_matched_summary_2025_26_vs_2022_24.csv",
+      "sha256": "f0bb93892371ca2185d3794213802152e4730fe7846a5201e01fd5597471cc8b",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_value_hitter_screen_all.csv",
+      "sha256": "0f905748c3702e9f5f992c31e4086d3432fa4fe3092bd9ab92d80cf49a7b34bf",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_value_hitter_screen_candidates.csv",
+      "sha256": "296651a38c908a0948196e0e5e198724203afb7df760a28325ce53539a7ba625",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_value_hitter_screen_top20.csv",
+      "sha256": "f4df588d3420fc7d758bbdc798d1fb54b7c5bf8fc202d5ed8ad08965843891d2",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/globe_life_value_hitter_screen_top50.csv",
+      "sha256": "85946dd09bc2709a8b9daf231eb813391474a709b9af8f4b74187b51712b1cca",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/manifest.json",
+      "sha256": "d01edd80b385c9b38a24343745733517f9dfea7e51be23d14cf00cd9786301b1",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/rangers_2023_home_hr_2026_environment_estimate.csv",
+      "sha256": "1ea4bb3351bb8e00528f267442d295639fa579e6e74f08716b347c4ca1ee090c",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/rangers_current_roster_globe_life_suppression_impact.csv",
+      "sha256": "618d802923ad7f50eb4d49380c98bcb7cef82c039030ea6688118eda62bcdabc",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/rangers_hitting_combined_summary_2022_2026.csv",
+      "sha256": "3fc6cef71ac314209ca75607e233b24584365f925bdb2102c88e304524241fa3",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/rangers_recent_globe_life_player_suppressed_bins.csv",
+      "sha256": "3af484a6db3737e69f9b634f55bddb123f2b0d13d8bc4aebf29de502febcd23e",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/rangers_since_2024_road_overall_rankings.csv",
+      "sha256": "98aa258a740e13671cf706d95fcaf7f5c57253232ac67ecde07f8cd24a7c1512",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/rangers_since_2024_road_overall_rankings_all_teams.csv",
+      "sha256": "bdecf7e33dd249bbb9d2091cc3b9e7f3fb8957af55609a0ffc99443e12a68348",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/savant_globe_life_distance_environment_2022_2026.csv",
+      "sha256": "4c10bb6666055ecb4a1ceec7f70987315f76452deda87ce845a5be92232a6c3e",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/savant_globe_life_park_factors_2022_2026.csv",
+      "sha256": "939043dd7ccc9ca12706efe59bfc4abf2866468a1b42520afa6e9edd639a0dd8",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/savant_globe_life_rangers_vs_visitors_2022_2026.csv",
+      "sha256": "b966cbf27e244359a098bc203d1d798a4a605a82d00217816bbac46489c967e2",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/savant_rangers_statcast_home_road_2022_2026.csv",
+      "sha256": "49da9934c53eb9135bfa722d5a507cca55987fa1ceea1f68b66bdbac7f58ca9f",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/processed/savant_rangers_statcast_players_2022_2026.csv",
+      "sha256": "aa052e50f15b9c8cab298457594b58160722066d73b30f1fa0d8027a00b412fc",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/baseball_reference_player_batting_ops_plus_2025_2026.csv",
+      "sha256": "f7233dc1c0560676b2ca9d3dbf50d5a617b296eb1aff4cf7de7a945a9bdcbc24",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/baseball_reference_standard_batting_2025.html",
+      "sha256": "8a096ff79773df31a6f1699292da4cccf81fbd18d9b7f5da14c1b3382005e3ce",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/baseball_reference_standard_batting_2026.html",
+      "sha256": "926d194d65d542b8b8975aa4c7472887b8ff40288409bde86f1dc401777589a5",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_all_player_batting_2025.json",
+      "sha256": "91029c17a468eb5461188b5e74b8a6289bd6bc020bd2aaaf7f02c2a0ba148dc5",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_all_player_batting_2025_2026.csv",
+      "sha256": "485c9e6c1639990fb23ca6950941cd83a200805b100806675c6f7bef2beb745d",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_all_player_batting_2026.json",
+      "sha256": "43443d958751daf7cda5480ca51ce3bf59ec68de2a93b689753e1758d4b12af9",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_park_factors_2022.json",
+      "sha256": "c048f85d33c9ea9f8ba4a3128f6b6bfed1df5b8fe7f0999706a706de904588fa",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_park_factors_2022_2026.csv",
+      "sha256": "c25f2040b66c489bc98c98052c6b2f8a4ee28b3b42123b2927b193be291e149d",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_park_factors_2023.json",
+      "sha256": "eb6513724f0b2eeb5d2df737d66929eb0789ef18e095857b1b3324a73590f741",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_park_factors_2024.json",
+      "sha256": "b9d69c66a420867dbd98c63c29b773006d5d6841b49feeb0af171a90c5e709d8",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_park_factors_2025.json",
+      "sha256": "3993f6523b2c4b7dd8625ec39d2d0d2179efb0d2e37aace74812b948d5de086f",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_park_factors_2026.json",
+      "sha256": "84231c81838f09e2bc45a1597e31a8300efb5ed0ab6fcfd89317dca489355ceb",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2022_2026_all_splits.csv",
+      "sha256": "8ffcf67d49931d554cea623c979df56d0fd58a1ecf5a00005423b580df4dda69",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2022_away.json",
+      "sha256": "3855a5d8df8a99116fdcbdf2400554cb612d369b22b3af03146ffc058fd5aa40",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2022_home.json",
+      "sha256": "71ef003411f67bd618261e7411dbe1a63b15155ac2f08dcd6b7b6456fb468918",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2022_total.json",
+      "sha256": "177674b4cfc08f78e63583f6634369498bf94fe7157488c18f7298dc3dda767d",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2023_away.json",
+      "sha256": "6e69ab2d554621ae800ce4b79ce2743e64754eb790f3df6a2a716d3c9b156c69",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2023_home.json",
+      "sha256": "b61a16d8f048022c3721648ddc111434968646f7dd19f286ff4c31805434d2f0",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2023_total.json",
+      "sha256": "b7ecc464d2fbaf047484779e6ee91a4ea4b031d3bfeb8812802c4bf1a281b59a",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2024_away.json",
+      "sha256": "f229ea49a2d1605f24db4be6a17b39306034670362b4bd0d66f553d122755ced",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2024_home.json",
+      "sha256": "cee2c0b1c92a2aa81f5af877c5b858ff693b5059489f5d287c31ea7f0cc0cb47",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2024_total.json",
+      "sha256": "cd46bd187acd4ae7dcb4401a21487e34562452c4c73bba820a438156482aa4f2",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2025_away.json",
+      "sha256": "78f2ed8f9a7f4734c465dfe150f2c4c6b6d1473f4f2e2f5ba44a9de81e4e3fd0",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2025_home.json",
+      "sha256": "4a0b83b58fe301de66c3b1798acfd291e33acf4a88060401424b3ce1641824e0",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2025_total.json",
+      "sha256": "dd48d7ac981c6a6b45bd5772127ae6c16bdb7a550aab78c471aba6b7a8cd3e64",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2026_away.json",
+      "sha256": "ed16155c67fa10a303a94410d9c3f46c9f6fb1de9e7db72f35d2b5be7cb479f1",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2026_home.json",
+      "sha256": "4094a9c82bc4aa33b3993d80683d678f2d6f999458278e205944cf72f4213094",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_rangers_player_batting_2026_total.json",
+      "sha256": "40fb7229403638e6879f992766524d2b497db9e55b96d2e9201cd9de2a1b713b",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2022_2026_all_splits.csv",
+      "sha256": "58ed7aad29f21768a12d8f900f1d0c9f2651895f4fd412b4d860d58edcccb57f",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2022_away.json",
+      "sha256": "20b668b5a45fdaa996de8dc8ba60bc17fa35bc96c7aa7fdfe977aed64f5bcd59",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2022_home.json",
+      "sha256": "5bb75842644ca1f7fcc3ff16ee1efcd916c8ee4d26c506ce2d3bf87ee849c873",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2022_total.json",
+      "sha256": "0d22cc5224c1f645bef0a6aee08c6209c8902507acacb03891e3e158875a17dd",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2023_away.json",
+      "sha256": "5e56ac68b02399ce56fb6938131714a72e11532f3e44b83e27ded90ed177987b",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2023_home.json",
+      "sha256": "cd30bb6109d627da0080a998bb416de1a9a962320f0153d323f2682a028ffe93",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2023_total.json",
+      "sha256": "290024d122b57882763f6010234c33cf02f2001bb3456e6018194a3e42116ac0",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2024_away.json",
+      "sha256": "f42311b2c81d15791fc43638ee106d6b9e605b66251bfceb4b6be6a128c2d008",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2024_home.json",
+      "sha256": "503ef3f50aba936b8ed2fd6af3dc76398dae60595645e7129a3facc6d2df13f6",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2024_total.json",
+      "sha256": "934b14c11f46af5012b3af6f8836b8c104927487e0477dde732a04ec6d977655",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2025_away.json",
+      "sha256": "65298e2d713655f9701e9bbdfddd6e0d82aa809341929c9aaddd63b31023e6ce",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2025_home.json",
+      "sha256": "d7b7857bb689be3d6fa5618deeae4c2f2986911d92163704d6b8dde92c6b4e7d",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2025_total.json",
+      "sha256": "4283e6de2ef8c50ac4685691e939c75e29336c2a454b03b9fbe51822d852bd9f",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2026_away.json",
+      "sha256": "1cc81463c21d4f91895632b4e77cc4e405606f8517daf83c694e30d36b5a9747",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2026_home.json",
+      "sha256": "77d0312d23d01f272e10346192677414c378671e736db55f799248df76639ca4",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/fangraphs_team_batting_2026_total.json",
+      "sha256": "f06aed843ed1e13be6989f0127f82d77249748db456f7138ea2a107637b1e0d8",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/mlb_schedule_regular_season_2024_2026_to_date.json",
+      "sha256": "8760a4a9b46ed49c1cb07865477902a881481f7d277ee5edbcee3186e036c06a",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/mlb_statsapi_rangers_40man_roster_2026.json",
+      "sha256": "d7dee80974f22fce38b396d247f2441a90522604f5317b18dbc94eb55f4b9c49",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/mlb_statsapi_rangers_active_roster_2026.json",
+      "sha256": "a9dd3454f68a4619206aa93d49551ea3d226099e8a48a55491d33fb45879cf6a",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_distance_2022.html",
+      "sha256": "c2b7291b036fd4ca3125c0203003e56b518cb5031fd91ae393baa49e93c60b87",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_distance_2022_2026.csv",
+      "sha256": "2175f0098015937b542d88f4a3a416e2fde8a90f1cc283cd333f5d1b97209098",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_distance_2023.html",
+      "sha256": "049e93dc402a034d8cac6bc9e45ecdae488a69b93398f87a252ffacf780dee11",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_distance_2024.html",
+      "sha256": "9a78471a0d6781bba1f0d0db43ea5b09064080a7011fd10e9e19709d3181f9f6",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_distance_2025.html",
+      "sha256": "9b7c4cf88ab6710690dd9fb85f574eae994ba88e5bff24a86247f27ea38cce51",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_distance_2026.html",
+      "sha256": "097fc4ca8d0e8f69ef5edde5251756bf1417b39142bd62cd76c0a114556aee3a",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_year_2022.html",
+      "sha256": "da6c7e8956e5e2f11b8681eddfaed1b5674b17e220a3c6f73c788299d60e9a95",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_year_2022_2026.csv",
+      "sha256": "a3bc2c2fffe402d5229203c321525f3ea8a3a16b23f4ad444069d103efac7243",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_year_2023.html",
+      "sha256": "034921d0c3946698cd41ac277bf8cb73589e30d1d8dc14bdba58854083aafd50",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_year_2024.html",
+      "sha256": "bc085b99d7a5f320330f7383de54a41859c754e2718f701df304accee6e1c6bd",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_year_2025.html",
+      "sha256": "83a846cbab78f41bf7f3144b49f2bf0351228980b53364b1aeba0ac908b7c5f0",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_park_factors_year_2026.html",
+      "sha256": "7a671a57c7a1141b022dba7cf389470849af2138504b61e51b4e56dd652e41ae",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_all_batters_bbe_2025.csv",
+      "sha256": "02f4b909d6f5318a9d9c78665a912bc7860f52486c1c64eb0b656521351ea6c3",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_all_batters_bbe_2025_2026.csv",
+      "sha256": "19e09b9cbfa2787369a69fa3b6c156f0b99b24242df67fa0c61d788e497a4527",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_all_batters_bbe_2026.csv",
+      "sha256": "788e0347a7b1243e03a90384f25191e83ebb42f5543eb3df433e1ea9fb2c4616",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_globe_life_all_batters_2022.csv",
+      "sha256": "49e92f957c577d88b87ba7ad4cd126aebaf8c7fab37c3a27a009e65e47e2e681",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_globe_life_all_batters_2022_2026.csv",
+      "sha256": "e7e358097a1c738ac0db715429fb39c5cc460e6aacd81d2cdccd8c030a59c849",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_globe_life_all_batters_2023.csv",
+      "sha256": "7c7f01615871856a5067511f761c18c7aad3a4a36fc9ec70df93f6710b6da6fe",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_globe_life_all_batters_2024.csv",
+      "sha256": "0c4e60110a2535d698169b60c6d06804fb00a2beb31d4b42fc38fe021660afd9",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_globe_life_all_batters_2025.csv",
+      "sha256": "252f502b2ea11cc3e3713936f93a4688c6dd8ef0afbb425d97b165627c44675f",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_globe_life_all_batters_2026.csv",
+      "sha256": "406aac3360f51deac3e8ea620995dc9f7373598400b5965d605a971e7207c926",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_rangers_batting_2022.csv",
+      "sha256": "12bcca7a1422a3308615da09a12da06ee667bedbf71a6be96b78fcde732e83c0",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_rangers_batting_2022_2026.csv",
+      "sha256": "ddbdc2291057f5ee253e8e471c17b1a70f8780cb4e0a76806fcff8d7f9ea63af",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_rangers_batting_2023.csv",
+      "sha256": "7f313c5810a703ccb7314643a467b9f4054a1fdd54f8cbb06876261aa143d50b",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_rangers_batting_2024.csv",
+      "sha256": "c88561c0529be1df00033d65c775695ce2cec9b96205095eff77e05b99ebbd52",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_rangers_batting_2025.csv",
+      "sha256": "d55f2ff575c2717b9ce22dd1f90743891775786d5a8acaf6e67b4ec3534fb86b",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "data/raw/savant_statcast_rangers_batting_2026.csv",
+      "sha256": "9b8e63908055303f34493d7ce93a4b0c8515c04d2d57441313fc48207a97bec5",
+      "tracked": true,
+      "category": "legacy-data"
+    },
+    {
+      "path": "reports/globe_life_dead_zone_spray_chart.png",
+      "sha256": "86dc48d648dc5e408a58e059c24685c83720b0e7728327ea3a7110fdcf3fd38c",
+      "tracked": true,
+      "category": "legacy-report"
+    },
+    {
+      "path": "reports/globe_life_ev_la_countermeasures.md",
+      "sha256": "1949c43f905ca3c141fb1a2bb34620e8c0e61f54cbe2d62220651ea86d0e0a5e",
+      "tracked": true,
+      "category": "legacy-report"
+    },
+    {
+      "path": "reports/globe_life_sector_suppression.md",
+      "sha256": "fff6f7be518d88beb4669321fcc378c815bf4b92eabf52c8d601c1602511f38b",
+      "tracked": true,
+      "category": "legacy-report"
+    },
+    {
+      "path": "reports/globe_life_value_hitter_targets.md",
+      "sha256": "825e7b7bbc3952dd6ebd13b251b3b8cc83bde7a96c6eecab86a264eb090800d4",
+      "tracked": true,
+      "category": "legacy-report"
+    },
+    {
+      "path": "reports/rangers_2023_hr_2026_environment_estimate.md",
+      "sha256": "e504cfb0825bd16cda85179da1405804ee1741bc2cf56b3b629c42e2a0f8b91b",
+      "tracked": true,
+      "category": "legacy-report"
+    },
+    {
+      "path": "reports/rangers_hitting_2022_present.md",
+      "sha256": "a44e2793726d677ee3560b1ba8abd2731a1cc717afc41762b3cf24434b290f99",
+      "tracked": true,
+      "category": "legacy-report"
+    },
+    {
+      "path": "reports/rangers_since_2024_road_overall_rankings.md",
+      "sha256": "d7a6ec39cff1adac2135e39d03a6109f9d49f9775ef6b3178552294249ea46aa",
+      "tracked": true,
+      "category": "legacy-report"
+    },
+    {
+      "path": "scripts/analyze_globe_life_ev_la_and_hitter_impact.py",
+      "sha256": "1f8c3b12326b438f1f78a1cf3afda688c7a6c08c2b30d5c6cb90b50e09c13065",
+      "tracked": true,
+      "category": "legacy-script"
+    },
+    {
+      "path": "scripts/analyze_globe_life_sector_suppression.py",
+      "sha256": "27f1b5cb78449a73e4c8e8adedfcbe00da951606f0268845644347003ae628c9",
+      "tracked": true,
+      "category": "legacy-script"
+    },
+    {
+      "path": "scripts/compare_globe_life_visitors.py",
+      "sha256": "65bcee0db694f15d7ab329937798f801097842fa8eb7e928c5658f4dd7e2c374",
+      "tracked": true,
+      "category": "legacy-script"
+    },
+    {
+      "path": "scripts/create_globe_life_dead_zone_visual.py",
+      "sha256": "95924c8de15629b3f454c962e82590c958a4762886de47edd9b900de47a67cc8",
+      "tracked": true,
+      "category": "legacy-script"
+    },
+    {
+      "path": "scripts/estimate_2023_rangers_hr_2026_globe_life.py",
+      "sha256": "ee1941445715432bc245ee37a5c01abc79e35911f6e94cfdf36899ad3bde2f80",
+      "tracked": true,
+      "category": "legacy-script"
+    },
+    {
+      "path": "scripts/fetch_and_analyze_rangers.py",
+      "sha256": "5378bb6fa980e1c8b34cdbb5d1833597381ce624c0d972db9f66ba9a9e0f31e1",
+      "tracked": true,
+      "category": "legacy-script"
+    },
+    {
+      "path": "scripts/generate_rangers_overview_report.py",
+      "sha256": "d171807ad646ab9aec8e11c1b1963d18bb3876caf9586ea0e977b3ed7cc04b6b",
+      "tracked": true,
+      "category": "legacy-script"
+    },
+    {
+      "path": "scripts/rangers_since_2024_rankings.py",
+      "sha256": "32e995faa3919805f4e362561b5d7191a9f11b2cca48adac5a64939689a32bef",
+      "tracked": true,
+      "category": "legacy-script"
+    },
+    {
+      "path": "scripts/screen_globe_life_value_hitters.py",
+      "sha256": "7f2c3007301f62f76169db0595124e35d8fcc475048733bf32ec3dd78832db9e",
+      "tracked": true,
+      "category": "legacy-script"
+    },
+    {
+      "path": "tasks/kits/minor-league-mlb-projection-platform/PLAN.md",
+      "sha256": "bb76cf70d9f53d484c8f74c7a4a35c1b4726fc26f36f8908df2d073f581a4701",
+      "tracked": false,
+      "category": "prior-kit"
+    }
+  ]
+}
+

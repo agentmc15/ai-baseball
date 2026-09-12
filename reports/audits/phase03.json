@@ -1,0 +1,346 @@
+{
+  "audit_contracts": [
+    {
+      "path": "src/baseball_app/explorer_audit.py",
+      "sha256": "6aca2b1e94e34f819b72df5dca864a39bdc71b657a4bae33591f8472c4fad49f"
+    },
+    {
+      "path": "src/baseball_app/read_service.py",
+      "sha256": "4776b44b19af6dc3c400f22babe1d69a91359cf6f6ef4bab9f28631d3a188485"
+    },
+    {
+      "path": "src/baseball_app/api.py",
+      "sha256": "6b2f2d09a66f49e1657da8c1d779369c6b4ab1b0dda0d3c211ac3eabfc4b20e8"
+    },
+    {
+      "path": "src/baseball_app/streamlit_app.py",
+      "sha256": "fc44ab2009ce4d76973f1c95b4c278b7774ab100167d3947a0778b3e13cd6a96"
+    },
+    {
+      "path": "src/baseball_app/evidence.py",
+      "sha256": "92fe07afa28f35d95d4149383c58d4eb79169c66a7450ce7866c54be7f9db6e3"
+    },
+    {
+      "path": "tests/audits/test_phase03.py",
+      "sha256": "6e67417acabbd274a9da89425efabe0c4b14160ff9b79f8593670eb86901ae7e"
+    },
+    {
+      "path": "docs/evidence/t11_data_pilot_handoff.json",
+      "sha256": "b69590a6cade2ea79ff21767a81be8da3732810826dc6e7d32c2d7e386dcada7"
+    },
+    {
+      "path": "docs/evidence/t12_baseball_analysis_handoff.json",
+      "sha256": "09af583611d22ca489d504a03b1b6e5968a487fd0d31ed757fab330b8ddc58df"
+    },
+    {
+      "path": "docs/evidence/t13_park_context_handoff.json",
+      "sha256": "1421a41e98f47f311b098f4af2ecf040d6db620343890589ae9bb1c4b407efad"
+    },
+    {
+      "path": "docs/evidence/t14_query_api_handoff.json",
+      "sha256": "2af7c038bd41739a5064b2adb9f94f00558c699668f0c8dba2c148f7f79035bc"
+    },
+    {
+      "path": "docs/evidence/t15_streamlit_explorer_handoff.json",
+      "sha256": "ce6d7c8b3c233401c5afa69cf0f89ec83dea45be5b0e4dc9952e83ff97919bb4"
+    },
+    {
+      "path": "src/baseball_core/metrics.py",
+      "sha256": "cec421e4162b1ba898da7003be2e8399734974a2cee4dd0f5424af9b27b17630"
+    },
+    {
+      "path": "src/baseball_core/analysis.py",
+      "sha256": "8fb27d29875bd5688b3309dbcbc1308d0cfccaebb5e7d8600a408d6a306833bd"
+    },
+    {
+      "path": "src/baseball_core/comparables.py",
+      "sha256": "28f853bd16c09920a34fd6b232d70c4ac9aca6abcb6df06dcf5c045667c8c518"
+    },
+    {
+      "path": "src/baseball_core/descriptive.py",
+      "sha256": "504193e5272c87f07d54db90555fc28ba8e255c0a3d28123f6c84d7d4407cbda"
+    },
+    {
+      "path": "src/mlb_engine/analysis.py",
+      "sha256": "18ff6226b5ed6c52e6e5199b5b09437a823f05fcfe2d5d539a9483a4251f8f61"
+    },
+    {
+      "path": "src/milb_engine/analysis.py",
+      "sha256": "c55c1ab051659769e63b336cfeffe8070f4b7e14f74a95002360cab783616d30"
+    },
+    {
+      "path": "tests/analysis/test_metrics.py",
+      "sha256": "a46910e87a13a1fc592fcd39274213918fe9d17c8239bd9cc26cc62507c9de8a"
+    },
+    {
+      "path": "tests/analysis/test_splits.py",
+      "sha256": "2b371de857fb08bceaa72c5fb97d795b8b82b4a1f572b86fd298cd9c7af27760"
+    },
+    {
+      "path": "tests/analysis/test_comparables.py",
+      "sha256": "c7ad64fdc4f9287b387199cda8823c6e9e78f13b425f0d31e2d8e41219005b6d"
+    },
+    {
+      "path": "docs/baseball_analysis.md",
+      "sha256": "c689f32d16c0c39a7a8a8940793a0feaead8e7ba4405375e8e4362bd9ac08b25"
+    },
+    {
+      "path": "src/baseball_core/park.py",
+      "sha256": "a57016bfa88aa95ebbdf64bda4b95c3f4a7074aa5e12c14d5a98e704ed29509a"
+    },
+    {
+      "path": "config/parks.json",
+      "sha256": "faa08fac30299b249aed54c5369b45be9c1d7dc54d85292fa2c13224bb681c8d"
+    },
+    {
+      "path": "tests/fixtures/baseball/synthetic/park_context.json",
+      "sha256": "d35352e53d528101b495777f3f906a75a5a31cb622380e9e9668ad5a46d5a0c3"
+    },
+    {
+      "path": "tests/analysis/test_park_context.py",
+      "sha256": "c819d4e2dfeb89d91b14a6aecbb91a88b4e4f1b49f171a7c7e481577ca7e69b6"
+    },
+    {
+      "path": "tests/analysis/test_legacy_regression.py",
+      "sha256": "3bd178540d4b2bc6b9af701d4274e7c45590d90b19356c188a39e5cef7df00b4"
+    },
+    {
+      "path": "tests/analysis/test_era_context.py",
+      "sha256": "fa96096a0ce178b739815b8f4af869034fe56049a80bddc91d6199a37af092dc"
+    },
+    {
+      "path": "docs/park_context.md",
+      "sha256": "3c129cb0f9f8efc5da2a5781474337d580280303a82c35edf71c5cc47c1b23e0"
+    },
+    {
+      "path": "tests/api/test_analysis.py",
+      "sha256": "6d1a1cab4e31476eda26fda31cef7eb9b904ab1def69fa4f76b58e102a3426d0"
+    },
+    {
+      "path": "tests/api/test_snapshot_consistency.py",
+      "sha256": "c9a1fe9cd2435445b07fad5fa7122e780bbfcf9a89e6bcf24dcd6360b38f30bd"
+    },
+    {
+      "path": "tests/api/test_exports.py",
+      "sha256": "f1a29b222dede401ee3ff955196fabc2bddf830c35f821d49babbb8078b210a3"
+    },
+    {
+      "path": "docs/api.md",
+      "sha256": "76de6908c8dcebccb5515c91d1cdc3375374a4d30f94f935cab342ecc5b6efd4"
+    },
+    {
+      "path": "tests/app/test_explorer.py",
+      "sha256": "4f9fdec99accfcf6429884056c7d6c32e760617c0d26c33835743e1ab66b87db"
+    },
+    {
+      "path": "tests/app/test_saved_state.py",
+      "sha256": "5b7b4a616af3d0365b0cad8fea1dce7407a1dbb5db7567605ea268b10111f4d7"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0e440a66dc1d6e0457109785a0239bf977f4eb6245456e52b2ddd812aed00a3e"
+    }
+  ],
+  "audit_id": "phase03-explorer-2026-09-05",
+  "declared_verdict": "pass",
+  "executions": [
+    {
+      "command": "offline-phase03-explorer-audit",
+      "exit_code": 0,
+      "tests": [
+        "api-journey",
+        "raw-count-lineage",
+        "all-organizations",
+        "cutoff-consistency",
+        "missing-metrics",
+        "source-attribution",
+        "provider-namespaces",
+        "legacy-preservation"
+      ]
+    }
+  ],
+  "limitations": [
+    "Bounded retrospective 2025 pilot; no forecasts or full-season claims.",
+    "MiLB tracking remains unavailable; park output is configuration-only."
+  ],
+  "provenance": "real",
+  "publication": {
+    "manifest_path": "releases/data-pilot-2026-09-05-86a856ec09ee/manifest.json",
+    "manifest_sha256": "2ad6bcc07a968ae1233ee5a52c85a1c0680d349b42826b06852b691c734d5566",
+    "published_at": "2026-09-05T05:30:27.394096Z",
+    "release_id": "data-pilot-2026-09-05-86a856ec09ee",
+    "schema_version": "1.0.0"
+  },
+  "release_id": "data-pilot-2026-09-05-86a856ec09ee",
+  "schema_version": "1.0.0",
+  "scope": {
+    "audit_cutoff": "2026-09-05",
+    "historical_window": [
+      "2019-07-08",
+      "2019-07-14"
+    ],
+    "milb_outcome_cutoff": "2025-12-31",
+    "milb_window": [
+      "2025-07-10",
+      "2025-07-10"
+    ],
+    "mlb_outcome_cutoff": "2025-07-13",
+    "mlb_window": [
+      "2025-07-07",
+      "2025-07-13"
+    ],
+    "pilot_organizations": [
+      {
+        "name": "Texas Rangers",
+        "organization_id": "org-0391a06a-644c-5b94-bd5c-f34c1a8d49bf",
+        "role": "default_regression_workspace"
+      },
+      {
+        "name": "Chicago White Sox",
+        "organization_id": "org-6a7b46a5-18d5-5396-8874-dba8466c6770",
+        "role": "contrast",
+        "selection_basis": "Charlotte had uniquely documented 2022 MiLB Savant coverage; affiliate and park contexts differ from Texas."
+      }
+    ],
+    "schedule_window_basis": "source_schedule_bucket",
+    "target_season": 2025,
+    "tracking_window": [
+      "2025-07-12",
+      "2025-07-12"
+    ]
+  },
+  "source_inventory": [
+    {
+      "kind": "identity_manifest",
+      "path": "identity/snapshots/identity-2026-a9c6071dc64e4fd8/manifest.json",
+      "role": "analysis",
+      "sha256": "69b9bf2f589ba61187bcd1277de6127428e6afedf9f83e88bfbee8eba0151e31",
+      "verified_member_count": 9
+    },
+    {
+      "kind": "mlb_manifest",
+      "path": "mlb/snapshots/mlb-2025-2025-7f6669fb4b372a57/manifest.json",
+      "role": "analysis",
+      "sha256": "2cea162937bb68530a68c23dc0330fd02218bcd8776152ea9edbff417dc438e3",
+      "verified_member_count": 7
+    },
+    {
+      "kind": "milb_manifest",
+      "path": "milb/snapshots/milb-2025-2025-1eef96adedc510d4/manifest.json",
+      "role": "analysis",
+      "sha256": "48b908c07fa0e4189607e28156563fb79412184022d9218f8278bc40134b4d4c",
+      "verified_member_count": 11
+    },
+    {
+      "kind": "historical_manifest",
+      "path": "mlb/snapshots/mlb-2019-2019-ac714ec9d0dffb4a/manifest.json",
+      "role": "analysis",
+      "sha256": "7c3017c48659e0f8425bc3a8e2a5d99092796221ab0d13153e3b7cd59922561e",
+      "verified_member_count": 7
+    },
+    {
+      "kind": "tracking_manifest",
+      "path": "tracking/snapshots/tracking-mlb-2025-33e247839a688371/manifest.json",
+      "role": "analysis",
+      "sha256": "3b49f5ae4ac7c086fc049851966cfcb18839da3411d70cd1b4bfc2f097c2be0f",
+      "verified_member_count": 9
+    },
+    {
+      "kind": "mlb_cutoff_probe_manifest",
+      "path": "mlb/snapshots/mlb-2025-2025-22c762da7a1d6e5e/manifest.json",
+      "role": "diagnostic_probe",
+      "sha256": "d24d8b3b949b354832809c5ab03b499256792003a1f0769678c61e742c571ea0",
+      "verified_member_count": 7
+    },
+    {
+      "kind": "milb_cutoff_probe_manifest",
+      "path": "milb/snapshots/milb-2025-2025-107f50b1bb3e893b/manifest.json",
+      "role": "diagnostic_probe",
+      "sha256": "832375a44e9a6c83a71705abe5773515e6ef9e975643ec742f912473a88bebf2",
+      "verified_member_count": 11
+    }
+  ],
+  "summary": {
+    "affiliate_rows_examined": 232,
+    "analytical_source_count": 5,
+    "api_counts_by_pilot_organization": {
+      "Chicago White Sox": {
+        "at_bats": 212,
+        "hits": 40,
+        "home_runs": 6,
+        "total_bases": 68
+      },
+      "Texas Rangers": {
+        "at_bats": 261,
+        "hits": 72,
+        "home_runs": 13,
+        "total_bases": 128
+      }
+    },
+    "api_organization_count": 30,
+    "canonical_counts_by_pilot_organization": {
+      "Chicago White Sox": {
+        "at_bats": 212,
+        "hits": 40,
+        "home_runs": 6,
+        "total_bases": 68
+      },
+      "Texas Rangers": {
+        "at_bats": 261,
+        "hits": 72,
+        "home_runs": 13,
+        "total_bases": 128
+      }
+    },
+    "canonical_player_game_rows_by_pilot_organization": {
+      "Chicago White Sox": 75,
+      "Texas Rangers": 76
+    },
+    "cross_page_context_count": 4,
+    "diagnostic_probe_count": 2,
+    "displayed_counts_by_pilot_organization": {
+      "Chicago White Sox": {
+        "at_bats": 212,
+        "hits": 40,
+        "home_runs": 6,
+        "total_bases": 68
+      },
+      "Texas Rangers": {
+        "at_bats": 261,
+        "hits": 72,
+        "home_runs": 13,
+        "total_bases": 128
+      }
+    },
+    "explicit_missing_obp_rows": 13,
+    "hard_findings_open": 0,
+    "legacy_failure_count": 0,
+    "metric_namespace_separation_checks": 3,
+    "organization_denominator": 30,
+    "organization_filters_exercised": 30,
+    "original_boxscore_counts": {
+      "Chicago White Sox": {
+        "at_bats": 212,
+        "hits": 40,
+        "home_runs": 6,
+        "total_bases": 68
+      },
+      "Texas Rangers": {
+        "at_bats": 261,
+        "hits": 72,
+        "home_runs": 13,
+        "total_bases": 128
+      }
+    },
+    "original_boxscore_games_by_pilot_organization": {
+      "Chicago White Sox": 7,
+      "Texas Rangers": 7
+    },
+    "original_boxscore_player_checks": 28,
+    "player_rate_checks": 56,
+    "provider_key_duplicates": 0,
+    "provider_namespace_count": 2,
+    "unsupported_provider_metrics_rejected": 3,
+    "verified_analytical_member_count": 43
+  }
+}

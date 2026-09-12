@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "status": "confirmed_open_chronology_defect",
+  "actual_training_ready": false,
+  "game_pk": 781382,
+  "source_schedule_metadata": "raw/mlb_statsapi/2026/09/05/ee/ee93711a31b492a3a48768622665f1e66d4922343cd8b426fbff8fc280524514.49f60e579e0e0bbd8029.json",
+  "canonical_snapshot": "milb-2025-2025-4e934fbfbaba9e63",
+  "official_date": "2025-04-04",
+  "source_resume_at": "2025-04-06T16:15:00Z",
+  "current_feature_event_at": "2025-04-04T23:59:59Z",
+  "incorrectly_eligible_at": "2025-04-05T23:59:59Z",
+  "batting_observations": 19,
+  "plate_appearances": 86,
+  "affected_code": {
+    "src/milb_engine/statsapi_milb.py": "38fa16d77544d69031ed0b45a4ffdcfcf01796fce9fc6bc77616f1a35167fc5d",
+    "src/baseball_forecast/snapshot_inputs.py": "db7b9b77f23c4366264305d6641147ed92e4e657c90fc0e7d02e46fc457a1506"
+  },
+  "next_step": "Astra plans additive raw-backed chronology correction before feature/training readiness; preserve original source artifacts."
+}

@@ -1,0 +1,101 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+{
+  "annual_incomplete": {
+    "batting": {
+      "Complex": 0,
+      "DSL": 0
+    },
+    "pitching": {
+      "Complex": 0,
+      "DSL": 0
+    }
+  },
+  "annual_rows": {
+    "batting": {
+      "Complex": 760,
+      "DSL": 983
+    },
+    "pitching": {
+      "Complex": 956,
+      "DSL": 1205
+    }
+  },
+  "coverage_cells": {
+    "Complex": 30,
+    "DSL": 30
+  },
+  "examples": {
+    "Complex": {
+      "boxscore_payload_sha256": "ec9d772bbebffb526e19f23a554db5d9cf0fa47a541e3261aa0562277a3316fd",
+      "game_pk": 807144,
+      "official_date": "2025-07-22",
+      "schedule_payload_sha256s": [
+        "862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b"
+      ],
+      "source_status": "Final",
+      "teams": [
+        {
+          "identity_affiliation_level": "Rookie",
+          "level_id": "Complex",
+          "organization_id": "org-d5dfe176-9d7b-521a-83bd-b93c6088a6d0",
+          "source_team_id": "469",
+          "team_name": "FCL Phillies"
+        },
+        {
+          "identity_affiliation_level": "Rookie",
+          "level_id": "Complex",
+          "organization_id": "org-51fa7ed3-f852-5b76-995a-8a35007c2c3d",
+          "source_team_id": "475",
+          "team_name": "FCL Yankees"
+        }
+      ]
+    },
+    "DSL": {
+      "boxscore_payload_sha256": "cf05a9ef95f1bf0b46c5150a1f7021677c2b4c4fd5bd9bd94cb5b7c5ff35fbcf",
+      "game_pk": 811218,
+      "official_date": "2025-08-19",
+      "schedule_payload_sha256s": [
+        "ae23682f26b18aa149c6633d52114be53332c86c380da9fb224e48a967db1e97"
+      ],
+      "source_status": "Final",
+      "teams": [
+        {
+          "identity_affiliation_level": "Rookie",
+          "level_id": "DSL",
+          "organization_id": "org-a49080c3-2027-536f-b844-f0dc4b8b6fd8",
+          "source_team_id": "618",
+          "team_name": "DSL Mariners"
+        },
+        {
+          "identity_affiliation_level": "Rookie",
+          "level_id": "DSL",
+          "organization_id": "org-6a7b46a5-18d5-5396-8874-dba8466c6770",
+          "source_team_id": "633",
+          "team_name": "DSL White Sox"
+        }
+      ]
+    }
+  },
+  "result": "PASS",
+  "sport16_teams_source_binding": {
+    "canonical_counts": {
+      "Complex": 30,
+      "DSL": 52
+    },
+    "metadata_path": "raw/mlb_statsapi/2026/09/05/f0/f0411d429824ae330bffb0b62b31c0226b2b4b04f9a29d6cb44c2c489e0b6770.8b740539bb2b05c6427d.json",
+    "organizations_per_level": {
+      "Complex": 30,
+      "DSL": 30
+    },
+    "payload_sha256": "f0411d429824ae330bffb0b62b31c0226b2b4b04f9a29d6cb44c2c489e0b6770",
+    "request_url": "https://statsapi.mlb.com/api/v1/teams?sportId=16&season=2025&hydrate=league%2Cvenue%2CparentOrg",
+    "source_team_rows": 82
+  },
+  "team_game_rows": {
+    "Complex": 1786,
+    "DSL": 2974
+  }
+}

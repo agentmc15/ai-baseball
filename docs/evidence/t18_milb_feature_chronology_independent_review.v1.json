@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "evidence_id": "milb_feature_chronology_independent_review_v1",
+  "status": "chronology_mechanics_pass_strict_readiness_gap_open",
+  "review_scope": "Independent verification of MiLB final-performance chronology mechanics and bounded April 2025 real-source evidence.",
+  "reviewer_execution": {
+    "agent_path": "/root/t18_chronology_independent_review",
+    "agent_session_id": "01a07422-0627-7013-89c9-3098e790e79a",
+    "turn_id": "01a07422-06b0-7bd1-ace9-896f47e6a504",
+    "observed_model": "gpt-5.6-sol",
+    "observed_reasoning_effort": "high",
+    "rollout_path": "/Users/michaelcave/.codex/sessions/2026/09/05/rollout-2026-09-05T19-33-02-01a07422-0627-7013-89c9-3098e790e79a.jsonl"
+  },
+  "source_bindings": {
+    "all_nine_feed_index": {
+      "path": "var/mlb-platform/training/chronology/sources/04cee5cf97e932abd5ed9f39640ee0b985fcf48e6b45ecd1a20ce452a66edc88.json",
+      "sha256": "04cee5cf97e932abd5ed9f39640ee0b985fcf48e6b45ecd1a20ce452a66edc88",
+      "strict_v1_shape": true,
+      "source_count": 9,
+      "provenance": "real",
+      "source_vintage": "retrospective_archived_retrieval",
+      "training_ready": false
+    },
+    "acquisition_receipt": {
+      "path": "var/mlb-platform/training/chronology/receipts/93d352812d05cccab8d596d11150c0f97aa095fb582bdf9e26c8d00f2567a26a.json",
+      "sha256": "93d352812d05cccab8d596d11150c0f97aa095fb582bdf9e26c8d00f2567a26a",
+      "source_index_and_parent_index_bindings_verified": true,
+      "policy_and_acquisition_code_bindings_verified": true,
+      "producer_storage_and_transport_hashes_present": true
+    }
+  },
+  "independent_raw_feed_checks": {
+    "assertions": [
+      "Exact https://statsapi.mlb.com/api/v1.1/game/{gamePk}/feed/live endpoint and request scope.",
+      "Feed gamePk and 2025 season match the source index; status is terminal Final.",
+      "Play indexes are contiguous and every play is complete with an endTime.",
+      "Raw batting plate appearances and batting/pitching player counts equal the canonical snapshot.",
+      "The maximum complete-play endTime is retained when provider clocks are nonmonotone."
+    ],
+    "games": [
+      {"game_pk": 779873, "plays": 65, "batting_plate_appearances": 65, "batters": 18, "pitchers": 8, "terminal_play_end_at": "2025-04-23T23:41:42.733Z", "maximum_complete_play_end_at": "2025-04-23T23:41:42.733Z", "nonmonotone_play_end_times": false},
+      {"game_pk": 781382, "plays": 86, "batting_plate_appearances": 86, "batters": 19, "pitchers": 9, "terminal_play_end_at": "2025-04-06T16:32:12.531Z", "maximum_complete_play_end_at": "2025-04-06T16:32:12.531Z", "nonmonotone_play_end_times": false},
+      {"game_pk": 782094, "plays": 69, "batting_plate_appearances": 68, "batters": 18, "pitchers": 7, "terminal_play_end_at": "2025-04-27T18:51:51.927Z", "maximum_complete_play_end_at": "2025-04-27T18:51:51.927Z", "nonmonotone_play_end_times": false},
+      {"game_pk": 782577, "plays": 77, "batting_plate_appearances": 77, "batters": 18, "pitchers": 8, "terminal_play_end_at": "2025-04-25T22:26:02.980Z", "maximum_complete_play_end_at": "2025-04-25T22:26:02.980Z", "nonmonotone_play_end_times": false},
+      {"game_pk": 784555, "plays": 74, "batting_plate_appearances": 72, "batters": 18, "pitchers": 6, "terminal_play_end_at": "2025-04-12T20:54:43.759Z", "maximum_complete_play_end_at": "2025-04-12T20:54:43.759Z", "nonmonotone_play_end_times": true},
+      {"game_pk": 784683, "plays": 59, "batting_plate_appearances": 59, "batters": 20, "pitchers": 5, "terminal_play_end_at": "2025-04-19T18:53:20.673Z", "maximum_complete_play_end_at": "2025-04-19T18:53:20.673Z", "nonmonotone_play_end_times": false},
+      {"game_pk": 784947, "plays": 91, "batting_plate_appearances": 91, "batters": 19, "pitchers": 8, "terminal_play_end_at": "2025-04-19T23:46:53.748Z", "maximum_complete_play_end_at": "2025-04-20T01:04:58Z", "nonmonotone_play_end_times": true},
+      {"game_pk": 785407, "plays": 92, "batting_plate_appearances": 92, "batters": 22, "pitchers": 9, "terminal_play_end_at": "2025-05-21T03:05:05.175Z", "maximum_complete_play_end_at": "2025-05-21T03:05:05.175Z", "nonmonotone_play_end_times": false},
+      {"game_pk": 788366, "plays": 78, "batting_plate_appearances": 77, "batters": 18, "pitchers": 9, "terminal_play_end_at": "2025-04-27T22:38:38.204Z", "maximum_complete_play_end_at": "2025-04-28T03:03:20Z", "nonmonotone_play_end_times": true}
+    ]
+  },
+  "chronology_replay": {
+    "resolver_sha256": "475927a1f06eb72cfa84855cbe4a36d45b404d905443e5d88c3009d4b6ad06a9",
+    "result_sha256": "3a8cdc0c470847b49cd56bff314bd8fb36a1a1b0d08f9c1a61dbb41908d7f9b1",
+    "canonical_games": 1410,
+    "clean_actual_completion_games": 6,
+    "clock_anomaly_conservative_boundary_games": 3,
+    "unresolved_resumed_games": 0,
+    "ordinary_date_convention_games": 1401,
+    "no_play_games": 5,
+    "game_781382_plate_appearances_before_supported_completion": 0,
+    "game_781382_plate_appearances_at_supported_completion": 86
+  },
+  "strict_source_gap": {
+    "feature_cutoff": "2025-07-01T00:00:00Z",
+    "lookback_start": "2022-07-02T00:00:00Z",
+    "ordinary_performance_intervals_crossing_a_window_boundary": 1396,
+    "strict_training_readiness": false,
+    "source_availability_claimed": false,
+    "reason": "Cached ordinary schedules and boxes do not establish UTC completion instants; the supported scheduled-start to earliest authenticated Final-retrieval intervals cross the frozen feature cutoff."
+  },
+  "reviewed_file_hashes": [
+    {"path": "src/baseball_forecast/chronology.py", "sha256": "475927a1f06eb72cfa84855cbe4a36d45b404d905443e5d88c3009d4b6ad06a9"},
+    {"path": "src/baseball_forecast/snapshot_inputs.py", "sha256": "ff5cd9a80cd3bf6a0b5a0be64f889b9735073f39a08f62fd20120b35eca5b01d"},
+    {"path": "src/baseball_forecast/pipeline.py", "sha256": "f2c70962d28de9d82fe3937325905f4b0038c6cd08d1bdf02dc1167b8a07d6f5"},
+    {"path": "src/baseball_forecast/features.py", "sha256": "03f9ce226fba7c42242df21b894fedf7948045351e86cff861195ec874510d42"},
+    {"path": "src/baseball_forecast/datasets.py", "sha256": "f653480e8691bd32e416c6290a6c3d8083d6a954ade60db36f84124ad43583ae"},
+    {"path": "src/baseball_forecast/readiness.py", "sha256": "049e47ac217b771ee2c63d21e915ff88624c0c4788742db4c5ecf22c5a6ee07e"},
+    {"path": "src/baseball_app/training_readiness_audit.py", "sha256": "7c58eb00abcf036fd95d17a30f8516753f5b4a4c65632fd4d50b35575fded98b"},
+    {"path": "tests/features/test_milb_feature_chronology.py", "sha256": "18610343cff9593c7cdce410bd037484dd8dd9269d2a4772a48bf6e84a7d51a2"},
+    {"path": "tests/features/test_asof.py", "sha256": "85b14dadaa967086265fb777d39d00158712ef7907bc001dad263424fed17bad"},
+    {"path": "docs/t18_milb_feature_chronology_addendum.md", "sha256": "80b9d08978d9066c6e0142214f8d067f35f5eb38bbeae150262e267d8bc1adf5"}
+  ],
+  "verification": [
+    {
+      "command": "PYTHONPATH=.:src .venv/bin/python -m pytest -q tests/features/test_milb_feature_chronology.py tests/features/test_asof.py",
+      "passed": 26
+    },
+    {
+      "command": "PYTHONPATH=.:src .venv/bin/python -m pytest -q tests/features/test_milb_feature_chronology.py tests/features/test_asof.py tests/features/test_cohort_readiness.py tests/features/test_synthetic_readiness_roundtrip.py tests/audits/test_training_readiness.py",
+      "passed": 62
+    },
+    {
+      "command": "PYTHONPATH=.:src .venv/bin/python -m pytest -q",
+      "passed": 581,
+      "warnings": 2,
+      "duration_seconds": 376.16
+    }
+  ],
+  "frozen_t17_preservation": {
+    "handoff_path": "docs/evidence/t17_forecast_evaluation_handoff.json",
+    "handoff_sha256": "0135909b53b6343f0364851ac46b808556bea33333149c51c85f6dd69d8580b6",
+    "owned_file_count": 17,
+    "hash_mismatches": 0
+  },
+  "verdict": {
+    "chronology_mechanics": "pass",
+    "strict_real_data_readiness": "unsupported",
+    "task_completion_claimed": false
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "decision": "accept_chronology_mechanics_only",
+  "acceptance_role": "Astra orchestration and final acceptance",
+  "ordinary_implementation_by_astra": false,
+  "astra_recovery_invoked": false,
+  "implementation_evidence": {
+    "path": "docs/evidence/t18_milb_feature_chronology.v1.json",
+    "sha256": "e96fb6ff00532a72bd0d95b7a6d696339d90c19cd74187aecdbfcdbd73b16541",
+    "worker_model": "gpt-5.6-sol"
+  },
+  "independent_evidence": {
+    "path": "docs/evidence/t18_milb_feature_chronology_independent_review.v1.json",
+    "sha256": "dab2c8736f5c7659784519766aaa8292cb097c388772f8c36f1eb5a9ae781ec0",
+    "worker_model": "gpt-5.6-sol",
+    "full_suite_passed": 581,
+    "reviewed_file_hash_count": 10,
+    "frozen_t17_hash_mismatches": 0
+  },
+  "acceptance_basis": [
+    "Separate implementation and independent Sol review agree on the resolver and replay identities.",
+    "All nine resumed-game sources reconcile; ordinary timing uncertainty cannot silently pass strict window eligibility.",
+    "The independent report supplements the owner's shorter implementation list with features.py and readiness.py hash coverage.",
+    "Public build and reload, including legacy replay, preserve chronology checks and separate official-date identity from performance eligibility.",
+    "Independent focused, integration and full regression checks pass without changing frozen evaluation contracts."
+  ],
+  "training_ready": false,
+  "parent_task_status": "in-progress",
+  "remaining_gaps": [
+    "1396 April ordinary-game performance completion intervals intersect the frozen July 2025 feature window.",
+    "Full requested historical source cohorts remain incomplete.",
+    "July 2025 acquisition stopped on game 807472 lifecycle variants after June completed with 14 later-month pending games."
+  ],
+  "integration_decisions": [
+    "Keep the period adapter acquisition-only; defer its second dataset path because per-game chronology removes the expected request savings.",
+    "Prepare a three-game 2010/2019/2025 completion-source feasibility probe before planning a large feed backfill.",
+    "Route the separate July source conflict to a worker and independently review any repair before restarting acquisition.",
+    "Do not begin T19 or claim validated forecasts until real training-readiness evidence passes."
+  ]
+}

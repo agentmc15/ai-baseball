@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "provenance": "real",
+  "repair_id": "mlb_may_runner_and_injury_substitutions",
+  "previous_repair": {
+    "path": "docs/evidence/t18_mlb_event_repair.v1.json",
+    "sha256": "1ce2cd1bb19e4739f7aa35bdaf85840b8dfbbec9fed959ce07e3dd83cfdbd9a8"
+  },
+  "code_successor": {
+    "path": "src/mlb_engine/statsapi_games.py",
+    "previous_sha256": "82d803dc25bd3698691729cc8fb83cdd39d542802a69cddc5444afb1008d89d2",
+    "current_sha256": "536116d90b422bba9f6eadc7e18becfb8d987e910c89ba18c8ce8c25ff1fe7de"
+  },
+  "tests": {
+    "path": "tests/ingest/test_mlb_may_event_repair.py",
+    "sha256": "80139e3961d6f7331f4e33bfd25d9d85d9007014b7cea0b71c16232d88b56230",
+    "command": ".venv/bin/python -m pytest tests/ingest/test_mlb_event_repair.py tests/ingest/test_mlb_may_event_repair.py -q",
+    "passed": 12
+  },
+  "replay": {
+    "snapshot_id": "mlb-2025-2025-edec3fe751870c70",
+    "manifest_path": "mlb/snapshots/mlb-2025-2025-edec3fe751870c70/manifest.json",
+    "manifest_sha256": "dd76f29efd0bcacf210a00d3fa3df66364b5a8e3efaf10dd6bcc6a8160f381ef",
+    "games": 413,
+    "plate_appearances": 31128,
+    "incomplete_games": 0,
+    "mismatches": 0
+  },
+  "affected_games": [
+    {
+      "game_pk": 777721,
+      "plate_appearance_index": 55,
+      "event": "strikeout",
+      "physical_pitcher_mlbam": 672282,
+      "expected_pa_rows": 79
+    },
+    {
+      "game_pk": 777869,
+      "plate_appearance_index": 53,
+      "event": "field_out",
+      "physical_pitcher_mlbam": 676395,
+      "expected_pa_rows": 70
+    },
+    {
+      "game_pk": 777876,
+      "excluded_feed_index": 38,
+      "event": "stolen_base_2b",
+      "reason": "runner retires at third for third out; standing batter did not complete a PA",
+      "expected_pa_rows": 82
+    }
+  ],
+  "limits": [
+    "Multiple-substitution walks remain unresolved and fail closed.",
+    "Retrospective source replay does not establish historical publication time.",
+    "Complete May is not annual training readiness."
+  ]
+}

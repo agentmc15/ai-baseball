@@ -1,0 +1,32 @@
+{
+  "schedule": {
+    "gamePk": 776251,
+    "season": "2025",
+    "officialDate": "2025-07-10",
+    "gameType": "R",
+    "sport": {"id": 13},
+    "status": {"abstractGameState": "Final", "detailedState": "Final"},
+    "teams": {
+      "away": {"team": {"id": 10}},
+      "home": {"team": {"id": 20}}
+    }
+  },
+  "boxscore": {
+    "teams": {
+      "away": {
+        "teamStats": {"batting": {"plateAppearances": 4, "atBats": 3, "runs": 1, "hits": 1, "doubles": 0, "triples": 0, "homeRuns": 1, "rbi": 1, "baseOnBalls": 1, "strikeOuts": 1, "stolenBases": 0, "caughtStealing": 0, "sacFlies": 0, "sacBunts": 0, "totalBases": 4}, "pitching": {"inningsPitched": "1.0", "battersFaced": 3, "hits": 0, "runs": 0, "earnedRuns": 0, "baseOnBalls": 0, "strikeOuts": 2, "homeRuns": 0}},
+        "players": {
+          "ID101": {"person": {"id": 101, "fullName": "Result Batter"}, "stats": {"batting": {"plateAppearances": 4, "atBats": 3, "runs": 1, "hits": 1, "doubles": 0, "triples": 0, "homeRuns": 1, "rbi": 1, "baseOnBalls": 1, "strikeOuts": 1, "stolenBases": 0, "caughtStealing": 0, "sacFlies": 0, "sacBunts": 0, "totalBases": 4}}},
+          "ID901": {"person": {"id": 901, "fullName": "Result Pitcher"}, "stats": {"pitching": {"inningsPitched": "1.0", "battersFaced": 3, "hits": 0, "runs": 0, "earnedRuns": 0, "baseOnBalls": 0, "strikeOuts": 2, "homeRuns": 0}}}
+        }
+      },
+      "home": {
+        "teamStats": {"batting": {"plateAppearances": 3, "atBats": 3, "runs": 0, "hits": 0, "doubles": 0, "triples": 0, "homeRuns": 0, "rbi": 0, "baseOnBalls": 0, "strikeOuts": 2, "stolenBases": 0, "caughtStealing": 0, "sacFlies": 0, "sacBunts": 0, "totalBases": 0}, "pitching": {"inningsPitched": "0.2", "battersFaced": 4, "hits": 1, "runs": 1, "earnedRuns": 1, "baseOnBalls": 1, "strikeOuts": 1, "homeRuns": 1}},
+        "players": {
+          "ID102": {"person": {"id": 102, "fullName": "Opponent Batter"}, "stats": {"batting": {"plateAppearances": 3, "atBats": 3, "runs": 0, "hits": 0, "doubles": 0, "triples": 0, "homeRuns": 0, "rbi": 0, "baseOnBalls": 0, "strikeOuts": 2, "stolenBases": 0, "caughtStealing": 0, "sacFlies": 0, "sacBunts": 0, "totalBases": 0}}},
+          "ID902": {"person": {"id": 902, "fullName": "Opponent Pitcher"}, "stats": {"pitching": {"inningsPitched": "0.2", "battersFaced": 4, "hits": 1, "runs": 1, "earnedRuns": 1, "baseOnBalls": 1, "strikeOuts": 1, "homeRuns": 1}}}
+        }
+      }
+    }
+  }
+}

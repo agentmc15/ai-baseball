@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "status": "bounded_feasibility_pass_not_production_admission",
+  "actual_training_ready": false,
+  "probe_index": "var/mlb-platform/probes/aggregate-feasibility-c2db4d7dfe72483ebf310e14f583bab0/index.json",
+  "probe_index_sha256": "e66b37711bd71fdc5ed15f601ea07a8f9cf42a9707e29b3f0d2e5459f8112e69",
+  "requests": 20,
+  "independent_reviewer": "Astra",
+  "matched_2010_short_a_one_day": {
+    "batting_rows": 210,
+    "pitching_rows": 74,
+    "teams": 22,
+    "primitive_comparisons": 3742,
+    "differences": 0
+  },
+  "unproved": [
+    "complete pagination and tie stability",
+    "multi-team stints",
+    "doubleheaders and date boundaries",
+    "roster-only population",
+    "complete historical year-level coverage"
+  ],
+  "source_permission": "User reaffirmed previously used sources and Baseball Savant; technical route remains exploratory."
+}

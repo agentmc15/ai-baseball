@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T01",
+  "provenance": "real",
+  "resolution_status": "resolved",
+  "resolution_summary": "Final bounded review correction: final-state aliases now require a nonempty string game GUID on every variant, with exact agreement retained by the existing typed identity and projection checks. The authenticated game 807472 replay remains a timing-free final-state alias.",
+  "prior_reports": {
+    "v1_path": "docs/evidence/t18_milb_july_lifecycle_repair.v1.json",
+    "v1_sha256": "bfa2f561506cd69f169c4df278f6f41e247f5596a592e4dba13b589fdb8856d7",
+    "v2_path": "docs/evidence/t18_milb_july_lifecycle_repair.v2.json",
+    "v2_sha256": "85e7688b565e8c054637db9a5b52e884f043c70830b178f1f588d6d9efb1d1cd"
+  },
+  "raw_bindings": {
+    "source": "v2 raw_bindings (all five exact cached July 2025 schedule references preserved unchanged)",
+    "game_807472": [
+      {"row_sha256":"5013aa9e1619f88bcad76a9e794e212368c3d1240f933c191a20cfd7d3f21c35","game_date":"2025-07-02T14:05:00Z","metadata_path":"raw/mlb_statsapi/2026/09/06/86/862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b.c86e09607ffa9b5211cf.json"},
+      {"row_sha256":"3c75f4726b1a38303e588411ef22bd435424a4b931f4db52b18760edac8cf950","game_date":"2025-07-19T14:05:00Z","metadata_path":"raw/mlb_statsapi/2026/09/06/86/862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b.c86e09607ffa9b5211cf.json"}
+    ],
+    "v2_raw_bindings_sha256": "85e7688b565e8c054637db9a5b52e884f043c70830b178f1f588d6d9efb1d1cd"
+  },
+  "actual_behavior": {
+    "before": "The alias branch accepted otherwise equivalent final rows when both game GUIDs were absent.",
+    "after": "Missing, null, empty, whitespace-only, and non-string GUID variants are rejected; the cached 807472 pair resolves to one final_state_alias projection with officialDate 2025-07-19, score 5-9, no gameDate, selected_row_sha256 null, and both raw timings retained."
+  },
+  "controls": ["missing gameGuid rejects", "null gameGuid rejects", "empty gameGuid rejects", "whitespace-only gameGuid rejects", "non-string gameGuid rejects", "cached 807472 alias remains permutation-stable", "existing lifecycle, conflict, pending, identity, graph, and source-scope controls remain passing"],
+  "commands": [
+    {"command":"set -eu; .venv/bin/python -m pytest tests/ingest/test_milb_lifecycle_repair.py tests/ingest/test_milb_pilot_repairs.py tests/ingest/test_milb_pending_acquisition.py -q", "exit_code":0, "result":"55 passed in 1.00s"},
+    {"command":".venv/bin/python -c 'import json; from pathlib import Path; r=json.loads(Path(\"docs/evidence/t18_milb_july_lifecycle_repair.v3.json\").read_text()); assert r[\"resolution_status\"] == \"resolved\"'", "exit_code":0, "result":"passed"}
+  ],
+  "source_hashes": {
+    "current_statsapi_milb_py_sha256":"e60807febf82fc054c8cb72a49a2568a49f83c94787d569a271b7e13136f9da3",
+    "current_lifecycle_test_sha256":"eba1f285beda8b29e5a7da7ff4ce4656a0a23355c5ff36f7332e6486bec1a570",
+    "v1_report_sha256":"bfa2f561506cd69f169c4df278f6f41e247f5596a592e4dba13b589fdb8856d7",
+    "v2_report_sha256":"85e7688b565e8c054637db9a5b52e884f043c70830b178f1f588d6d9efb1d1cd"
+  },
+  "remaining_source_gaps": ["The source does not establish which scheduled timestamp is actual completion time; chronology remains conservative.", "No July completeness or training-readiness claim."],
+  "runtime_identity": {"planned_task_pin":"strong", "planned_worker_role":"Luna/low", "observed_runtime_model":"unknown", "observed_runtime_role":"implementer"}
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "overlay_id": "t18_milb_period_aggregates_v1",
+  "mode": "exploratory_opt_in",
+  "extends": {
+    "path": "config/sources.yaml",
+    "sha256": "b29fa2c7d7bf337e2ac59d13942b1867e2e5b7650bacfd0fff45a004bdf580a4",
+    "source_id": "mlb_statsapi"
+  },
+  "admission": {
+    "status": "exploratory_eligible_acquisition",
+    "eligible_for_acquisition": true,
+    "eligible_for_training": false,
+    "training_ready": false,
+    "scope": "team-filtered regular-season player byDateRange aggregates only",
+    "reason": "Bounded probes support complete response pagination and exact team/date filtering for the tested matrix. They do not establish population completeness, continuous 2010-2025 coverage, activity on empty dates, or point-in-time availability."
+  },
+  "endpoint": {
+    "id": "period_aggregates_by_date_range",
+    "method": "GET",
+    "url_template": "https://statsapi.mlb.com/api/v1/stats",
+    "allowed_hosts": ["statsapi.mlb.com"],
+    "granularity": "one verified team, one sport, one season, one hitting or pitching group, and one exact inclusive date period",
+    "policy": {
+      "throttle": {"requests_per_second": 1, "burst": 1},
+      "retry": {"max_attempts": 4, "max_elapsed_seconds": 60, "backoff_seconds": [1, 3, 8], "honor_retry_after": true},
+      "redirects": {"mode": "deny", "max_redirects": 0, "allowed_hosts": []},
+      "max_response_bytes": 26214400,
+      "stop_on_status": [400, 401, 403, 404, 413, 429]
+    }
+  },
+  "query_contract": {
+    "stats": "byDateRange",
+    "groups": ["hitting", "pitching"],
+    "game_type": "R",
+    "player_pool": "ALL",
+    "team_filter_required": true,
+    "team_catalog_source": "verified MLB StatsAPI team-season enumeration",
+    "page_limit": 500,
+    "maximum_pages_per_team_group_period": 100,
+    "period_semantics": "source official-date inclusive date filters; no intraday or completion-time claim"
+  },
+  "output_contract": {
+    "namespace": "milb-period-aggregates/v1",
+    "tables": ["player_period_batting", "player_period_pitching"],
+    "fabricates_player_games": false,
+    "population_proof": false,
+    "schedule_activity_proof": false,
+    "empty_response_semantics": "source_empty_only"
+  },
+  "tested_matrix": [
+    {
+      "sport_id": 15,
+      "season": 2010,
+      "groups": ["hitting", "pitching"],
+      "period": "2010-07-01/2010-07-01",
+      "finding": "Global exact-date rows matched the cached game snapshot primitive counts; team-filter fanout remains the admitted representation."
+    },
+    {
+      "sport_id": 15,
+      "season": 2019,
+      "groups": ["hitting", "pitching"],
+      "period": "2019-07-01/2019-07-01",
+      "finding": "Global exact-date response returned 210 hitting and 83 pitching rows, matching cached counts."
+    },
+    {
+      "sport_id": 11,
+      "season": 2025,
+      "groups": ["hitting", "pitching"],
+      "period": "2025-04-02/2025-04-03 and 2025-07-10/2025-07-10",
+      "finding": "Team 451 filters returned 31 season hitters and 48 season pitchers; April 2 was source-empty and April 3 included official-date totals. July 10 positive-stat rows omitted independently known zero-stat batting players, so result rows are not population proof."
+    }
+  ],
+  "pagination_evidence": {
+    "sport_11_season_2025": {"hitting_pages": [500, 420], "hitting_total": 920, "pitching_pages": [500, 500, 264], "pitching_total": 1264},
+    "sport_15_season_2010": {"hitting_pages": [466], "hitting_total": 466, "pitching_pages": [500, 9], "pitching_total": 509}
+  },
+  "evidence": [
+    {
+      "kind": "bounded_route_probe",
+      "path": "var/mlb-platform/probes/aggregate-feasibility-c2db4d7dfe72483ebf310e14f583bab0/index.json",
+      "sha256": "e66b37711bd71fdc5ed15f601ea07a8f9cf42a9707e29b3f0d2e5459f8112e69"
+    },
+    {
+      "kind": "pagination_team_period_probe",
+      "path": "var/mlb-platform/probes/aggregate-feasibility-42fe319e666f45a6a5b25dc8f39738e6/index.json",
+      "sha256": "8e9e674efd5d401512f228c189b68b0cf0ddb47715ffc7e4ed975d69f0bcb0e4"
+    }
+  ],
+  "limitations": [
+    "The tested matrix is bounded evidence, not proof of every sport-year from 2010 through 2025.",
+    "Global results collapse multi-team stints and are excluded; callers must fan out a source-verified team catalog.",
+    "A response with zero splits cannot establish no scheduled activity, a zero workload, or population completeness.",
+    "Official-date filters do not establish actual completion timestamps, suspended-game allocation, or historical available_at.",
+    "Schedule, roster, transaction, affiliation, lifecycle and independently enumerated population evidence remain separate requirements."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "configurations": [
+    {
+      "venue_id": "5325",
+      "configuration_id": "globe-life-2020-v1",
+      "name": "Globe Life Field",
+      "effective_from": "2020-01-01",
+      "effective_to": null,
+      "coordinate_origin": [125.42, 198.27],
+      "fair_angle": [-55.0, 55.0],
+      "sector_edges": [-27.0, -9.0, 9.0, 27.0],
+      "sector_names": ["LF", "LCF", "CF", "RCF", "RF"],
+      "fence_points": [[-45.0, 329.0], [-27.0, 372.0], [0.0, 407.0], [27.0, 374.0], [45.0, 326.0]],
+      "roof_capability": "retractable"
+    }
+  ]
+}

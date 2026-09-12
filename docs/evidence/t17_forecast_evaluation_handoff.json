@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "task": "T17",
+  "status": "candidate_for_independent_acceptance",
+  "preregistration_id": "forecast-evaluation-v1",
+  "preregistration_sha256": "fb6b7b6b74851728c1399ca3f9f571712a3ee97bcd5fdf0d708618f2ec0557c1",
+  "source_handoffs": {
+    "t16": "353a2abfd17b6cdd31f667fb74e2facbc076fdf6bb4ae8b761eb34ab374e4973",
+    "t12_repaired": "09af583611d22ca489d504a03b1b6e5968a487fd0d31ed757fab330b8ddc58df"
+  },
+  "verification": [
+    {
+      "command": ".venv/bin/python -m pytest tests/evaluation/test_splits.py tests/evaluation/test_scores.py tests/evaluation/test_promotion_policy.py tests/evaluation/test_preregistration.py -q",
+      "result": "24 passed in 5.94s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/evaluation/test_calibration.py -q",
+      "result": "5 passed in 0.14s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "result": "372 passed, 2 warnings in 75.91s"
+    }
+  ],
+  "t18_consumption": [
+    "Load and validate config/evaluation/forecast_preregistration.v1.json before cohort construction.",
+    "Materialize each T18-owned requested universal cohort in bounded restartable batches and publish requested/observed windows, source provenance, maturity and gaps in a readiness manifest.",
+    "Bind feature/label and later evaluation artifacts to preregistration_sha256; readiness evidence can satisfy pending prerequisites without editing this frozen preregistration.",
+    "Do not access a final holdout while fitting preprocessing, calibration, routes, thresholds, features or models."
+  ],
+  "limits": [
+    "T11 pilot data is bounded retrospective pipeline evidence and satisfies no annual, arrival, survival, game or career evaluation lane.",
+    "Requested 2010-2025 windows reflect tested source bounds, not asserted complete realized coverage; T18 must report actual availability including structural 2020 MiLB absence.",
+    "Strict as-issued game readiness belongs to T34 and requires exact archived event-relative issuance times."
+  ],
+  "owned_files": [
+    {
+      "path": "config/evaluation/forecast_preregistration.v1.json",
+      "sha256": "e2c7cded9fbf8df759ec97a3d2f437f9a7a68e1acad0b1dc2f3292be3ac7af68"
+    },
+    {
+      "path": "docs/forecast_evaluation.md",
+      "sha256": "d72d824cea4a71788c3319cdb660b011fab719d55c0431c94623302c4d4b6216"
+    },
+    {
+      "path": "schemas/forecast_preregistration.v1.schema.json",
+      "sha256": "f404e074da2e03034a71002ac1dec50c5240b32702fe43c3f90dae6960e792b5"
+    },
+    {
+      "path": "schemas/forecast_evaluation_artifact.v1.schema.json",
+      "sha256": "8aa65f1e32dc2d3ca33de0156ebc77bf5ab35ebd20e9fcabe2a65f4c79a34556"
+    },
+    {
+      "path": "src/baseball_forecast/__init__.py",
+      "sha256": "472cdd69d557a45f7e2efbc5b6c6f0e64af9d916908bf39196b02d751778da03"
+    },
+    {
+      "path": "src/baseball_forecast/calibration.py",
+      "sha256": "4f3a274193a1ffe751961aac760cf663ed182112c6c037582d878336ed3366aa"
+    },
+    {
+      "path": "src/baseball_forecast/evaluation.py",
+      "sha256": "27d33cdc9ca92078588479a8bc125ef32009e6cfdd41f651312f83ac693d6b9c"
+    },
+    {
+      "path": "src/baseball_forecast/splits.py",
+      "sha256": "01725970cffd7159e8e77c203a15f65bad32dcb95ecefbffed997d4e81785542"
+    },
+    {
+      "path": "src/baseball_forecast/scores.py",
+      "sha256": "43ebb1e96f30fadf490f7ac30dee5cae1e06875d200d5062b62429991cea19a4"
+    },
+    {
+      "path": "src/baseball_forecast/promotion.py",
+      "sha256": "17196da791572a9c3f5421d47fd885f92d15b3a9b0b26724ecca5a4a3e9cda63"
+    },
+    {
+      "path": "src/baseball_forecast/runner.py",
+      "sha256": "eee05adf81b7be196ac537559eb5d4cc705ad05ec219aca3830a5c5e9da11e82"
+    },
+    {
+      "path": "tests/evaluation/__init__.py",
+      "sha256": "187dcbeb37d9d008967f88c9a9ec114c36cd69dc62ebc702e06639c7e3464a2e"
+    },
+    {
+      "path": "tests/evaluation/test_splits.py",
+      "sha256": "975864fd0839d9a11273702bc5faddceedc84c354af259ce41bbdb38f6557808"
+    },
+    {
+      "path": "tests/evaluation/test_scores.py",
+      "sha256": "a23435a9f34f51cda70f269f6788b87d1aa2667a5da1877908615dd34e0d6b68"
+    },
+    {
+      "path": "tests/evaluation/test_promotion_policy.py",
+      "sha256": "a801504db7b91a181dd373027b8ce65467099f2125a3d81d36b014d9440b8f25"
+    },
+    {
+      "path": "tests/evaluation/test_calibration.py",
+      "sha256": "0f441b0c9dc8c747703e0563479df8c42bd6074557506e7ffaf7de6af11aa942"
+    },
+    {
+      "path": "tests/evaluation/test_preregistration.py",
+      "sha256": "7ea79d6057f3297fb104f0919554606a2fb2a2ab9990baa3ed23a9b88127d172"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "status": "bounded_pagination_and_stint_feasibility_pass",
+  "actual_training_ready": false,
+  "probe_index": "var/mlb-platform/probes/aggregate-feasibility-42fe319e666f45a6a5b25dc8f39738e6/index.json",
+  "probe_index_sha256": "8e9e674efd5d401512f228c189b68b0cf0ddb47715ffc7e4ed975d69f0bcb0e4",
+  "requests": 20,
+  "results": {
+    "AAA_2025": {
+      "batting": 920,
+      "pitching": 1264,
+      "pagination_duplicates": 0
+    },
+    "ShortA_2010": {
+      "batting": 466,
+      "pitching": 509,
+      "pagination_duplicates": 0
+    },
+    "team_filter_451": {
+      "batting": 31,
+      "pitching": 48,
+      "stint_values_differ_from_global": [
+        4,
+        12
+      ]
+    },
+    "2019_July1_ShortA": {
+      "batting": 210,
+      "pitching": 83,
+      "cached_count_differences": 0
+    },
+    "2025_July10_AAA": {
+      "aggregate_batting": 291,
+      "game_batting": 303,
+      "pitching": 136,
+      "cached_count_differences": 0,
+      "omitted_zero_stat_batting_rows": 12
+    }
+  },
+  "requirements": [
+    "Per-team fanout; global rows collapse multi-team stints",
+    "Independent roster/identity population including zero-stat participants",
+    "Separate schedule and lifecycle proof",
+    "Exact tested date allocation and cutoff handling",
+    "No aggregate row presented as a game"
+  ],
+  "next_step": "Isolated period source adapter; independent verification before production use"
+}

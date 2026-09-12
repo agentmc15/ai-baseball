@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T01",
+  "kit": "mlb-level-recovery-regressions",
+  "provenance": "independent_production_regression_gate",
+  "scope": {
+    "owned_files": [
+      "tests/features/test_milb_level_recovery_contract.py",
+      "docs/evidence/t18_milb_level_recovery_regressions.v1.json"
+    ],
+    "implementation_changed": false,
+    "network_used": false,
+    "status_or_notes_changed": false
+  },
+  "review_inputs": {
+    "review_log": "/private/tmp/t18_rookie_level_review3.log",
+    "repair_plan": "tasks/kits/mlb-rookie-level-repair/PLAN.md",
+    "pinned_2023_identity": {
+      "path": "var/mlb-platform/identity/snapshots/identity-2023-26f60117102d1269/affiliations.json",
+      "sha256": "040dbe7160bad0ceb41cf04f6197c299f964ee7f801086eca6739f04699b1ef0",
+      "published_level": "Rookie"
+    },
+    "pinned_2023_snapshot": {
+      "path": "var/mlb-platform/milb/snapshots/milb-2023-2023-6d61021b88bfdd55",
+      "manifest_sha256": "b0bd9bbea2bcf48d14337ca5a3392e5aa958829468629954eac812f15f75f706",
+      "team_parquet_sha256": "899fb32bcf4d4e4f9c0544c6f12cd5934193590fe0a1a6764ec7611140c0cce1"
+    },
+    "source_backed_subtypes": [
+      {
+        "level": "Complex",
+        "game_pk": 742810,
+        "source_team_ids": [2003, 474],
+        "boxscore_payload_sha256": "d75ddec5f23648a8e3ca3efbc3c63bfcb329666cccf3a20fd44c049ead3d99da"
+      },
+      {
+        "level": "DSL",
+        "game_pk": 740962,
+        "source_team_ids": [615, 632],
+        "boxscore_payload_sha256": "38915f384968da8cabc212afc7cd6eabf58b7e70aa504a716d3cfd5d6e5b87ae"
+      }
+    ]
+  },
+  "regression_cases": [
+    {
+      "review_findings": [1],
+      "test": "test_authenticated_pinned_2023_broad_rookie_identity_preserves_source_backed_subtypes",
+      "boundary": "immutable 2023 identity, StatsAPI schedule/boxscore raw lineage, and normalize_game",
+      "expected_contract": "Pinned authenticated 2023 Rookie affiliations coexist with source-backed Complex and DSL result classifications; source payload hashes and dated registry membership are exercised directly."
+    },
+    {
+      "review_findings": [1, 4],
+      "test": "test_assemble_preserves_source_backed_complex_and_dsl_over_broad_rookie_identity",
+      "boundary": "baseball_forecast.annual_rollup.assemble_milb_full_season",
+      "expected_contract": "A broad Rookie affiliation can be corroborated by source-backed Complex/DSL result dimensions; annual assembly must publish those refined levels."
+    },
+    {
+      "review_findings": [2, 4],
+      "test": "test_readiness_consumer_accepts_assembled_source_refined_level_denominator",
+      "boundary": "baseball_app.training_readiness_audit._verify_annual_sources after assemble_milb_full_season",
+      "expected_contract": "Readiness auditing must consume the same refined denominator as annual assembly rather than reject canonical team levels against the broad identity label."
+    },
+    {
+      "review_findings": [3],
+      "test": "test_registry_gap_quarantines_roster_instead_of_publishing_later_identity",
+      "boundary": "milb_engine.statsapi_milb.normalize_roster",
+      "expected_contract": "An effective-registry timeline gap emits quarantine only and cannot publish a later organization or level on an earlier roster observation."
+    },
+    {
+      "review_findings": [3],
+      "test": "test_source_parent_registry_gap_cannot_publish_game_or_observed_coverage",
+      "boundary": "milb_engine.statsapi_milb.normalize_game plus milb_engine.ingest._coverage",
+      "expected_contract": "A supplied registry gap remains fail-closed even when discovery used a verified source parent; game/player output and observed coverage must not be published."
+    },
+    {
+      "review_findings": [5],
+      "test": "test_annual_assembly_rejects_each_nonzero_coverage_failure_counter[three independent parameters]",
+      "boundary": "baseball_forecast.annual_rollup.assemble_milb_full_season",
+      "expected_contract": "Observed annual coverage rejects nonzero unexpected-observed, missing-canonical, and unresolved-expected counters."
+    },
+    {
+      "review_findings": [6],
+      "test": null,
+      "boundary": "evidence inventory",
+      "expected_contract": "This report makes no claim that application files were unchanged by the repair; its own changed-files inventory is limited to this independent gate."
+    }
+  ],
+  "verification": {
+    "task_verify": {
+      "command": "set -eu; .venv/bin/python -m pytest tests/features/test_milb_level_recovery_contract.py --collect-only -q",
+      "exit_code": 0,
+      "result": "8 tests collected in 0.40s"
+    },
+    "initial_gate_execution": {
+      "command": ".venv/bin/python -m pytest tests/features/test_milb_level_recovery_contract.py -q",
+      "exit_code": 1,
+      "result": "1 passed, 7 failed in 1.27s",
+      "failures": [
+        "Annual assembly rejects source-refined Complex/DSL team-game rows because _dimension_at retains the broad Rookie affiliation level.",
+        "The readiness gate reaches real assemble_milb_full_season first and is blocked by that same annual failure; the available production annual wrapper independently fails audit replay earlier with MiLB monthly record/wrapper differs from verified source collection.",
+        "normalize_roster publishes a July roster using discovery-time org-later/DSL despite an effective registry that begins July 16.",
+        "normalize_game publishes source-parent-discovered game rows across a supplied registry gap, allowing coverage to become observed.",
+        "Annual assembly accepts each of unexpected_observed_team_game_count, missing_canonical_game_count, and unresolved_expected_team_game_count independently when nonzero."
+      ]
+    }
+  },
+  "limitations": [
+    "The portable annual fixture uses a 2025 calendar only for the consumer fixture; an independent test authenticates and normalizes the immutable pinned 2023 Rookie/Complex/DSL sources with full raw lineage.",
+    "The readiness assertion cannot reach its subsequent denominator comparison until annual assembly is repaired. The available real 2023 annual wrapper additionally fails before that point because its monthly record/wrapper is not replay-valid under the current audit. Constructing a replacement audit-valid 12-month source graph would exceed the two-file fixture fence; no monkeypatch was used.",
+    "This task creates a failing gate only. It neither changes implementation nor claims replay, readiness, or training acceptance."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "repair": "opt-in historical ShortSeasonA classification",
+  "base_identity_sha256": "c8f969a1f27e6ddd48003bc1daa19b16665586bc7957b620e1208f06fc39e16e",
+  "mapping": {"path": "config/identity_mappings.t18.v1.json", "sha256": "aa0239fc0823f5b18dfd499335851aed578082a35280645dc0a0129b41d3d6b2", "only_extension": {"sport_id": 15, "level_id": "ShortSeasonA", "valid_through_season": 2020}},
+  "additive_code_repairs": [
+    {"path": "src/milb_engine/statsapi_milb.py", "accepted_old_sha256": "56a46f7e94d74735f8213a1db467eaca7c63f79bea6175633eacd1c0ace7bfc1", "new_sha256": "2a22d3201ab351d3e72187fdb6f5b6adff3a05ec0c45bef69c9ff02346a0068d"},
+    {"path": "src/milb_engine/ingest.py", "accepted_old_sha256": "b2692f0289b5612e9b89d334082fc71ce1d5c7992e3bed6ff19dbfd60b4a961e", "new_sha256": "6a8d3a44e8294752d03275f526a7d38861e81c37e6650f0aefdcb797ef22bc40"},
+    {"path": "src/baseball_app/cli.py", "accepted_old_sha256": "49d7aa95d90f437431430b95a366da60d2ba3665ba794e0e7d38307fcced9b1d", "new_sha256": "c3c2d52d85877a7a839716e4e595e78bfd28bce2ff07438535dd780a013e74d7"}
+  ],
+  "default_behavior": "LEVEL_SPECS remains the accepted five-class MiLB tuple; sport 15 requires --historical-level-config and rejects seasons after 2020",
+  "snapshot_binding": "the mapping path, bytes, and SHA-256 are included in request_scope.identity_inputs, canonical scope, and snapshot identity",
+  "real_bounded_evidence": [
+    {"season": 2010, "identity_snapshot_id": "identity-2010-262f0f61e1d33922", "identity_manifest_sha256": "72d0d4703b95ea2a6e585f9468a763940c4cbaccc1264d9768a537572f991e1c", "milb_snapshot_id": "milb-2010-2010-9a8b0bc1c36e292e", "milb_manifest_sha256": "01db3a4f7928396b4752dc42f3364766be546a21b486f69b1c822c73ac588f14", "games": 11, "teams": 22, "population_rows": 963, "incomplete": 0, "quarantine": 0},
+    {"season": 2019, "identity_snapshot_id": "identity-2019-ebcb4551a0467382", "identity_manifest_sha256": "6335898fea78a68341c2a9186be4098c20788776beb046c9aa7615091ff14805", "milb_snapshot_id": "milb-2019-2019-e4e385911ca7f2ba", "milb_manifest_sha256": "98f2e98de1d5c0d4cdb18dc93893484e2670b834c6322823313b83b50ab559eb", "games": 11, "teams": 22, "population_rows": 1212, "incomplete": 0, "quarantine": 0}
+  ],
+  "limitations": ["Both real proofs are one-day July windows and establish route/configuration feasibility only.", "Neither proof establishes annual completeness or T18 training readiness.", "Historical identity timelines retain their explicit unresolved and ambiguous transaction contexts."],
+  "verification": {"focused_default_and_historical_regressions": "35 passed", "network_in_tests": false}
+}

@@ -1,0 +1,33 @@
+{
+  "fixture_kind": "tiny_permitted_source_sample",
+  "schema_version": "1.0.0",
+  "copied_from": "tests/fixtures/sources/probe_evidence.json",
+  "source_audit_id": "source-admission-2026-09-05",
+  "notice": "Only tiny representative fields retained by T02 are copied here; these are not completeness evidence and raw payloads are not redistributed.",
+  "samples": [
+    {
+      "sample_id": "statsapi-sports-tiny",
+      "probe_id": "statsapi_sports",
+      "source_id": "mlb_statsapi",
+      "response_sha256": "8dfd7e456376b154645334d1029102ce4e9e19acbc26c516f39caf5255e683be",
+      "attribution": "MLB / MLB Advanced Media",
+      "data": {"sports": [{"id": 1, "code": "mlb", "name": "Major League Baseball"}, {"id": 11, "code": "aaa", "name": "Triple-A"}]}
+    },
+    {
+      "sample_id": "savant-2015-tiny",
+      "probe_id": "savant_mlb_2015",
+      "source_id": "baseball_savant_mlb",
+      "response_sha256": "faf45741916663099e1f9b3ce660e29b0842f33bae7814c36a3dc587b409403e",
+      "attribution": "Baseball Savant / MLB Statcast",
+      "data": {"pitch_type": "SL", "game_date": "2015-07-10", "release_speed": "88.5", "batter": "572821", "pitcher": "434378"}
+    },
+    {
+      "sample_id": "savant-2026-tiny",
+      "probe_id": "savant_mlb_2026",
+      "source_id": "baseball_savant_mlb",
+      "response_sha256": "75269e2bc2e0f9cbea97c3ff5999c8175591672671e7632c41a1945112dec42a",
+      "attribution": "Baseball Savant / MLB Statcast",
+      "data": {"game_pk": 824493, "at_bat_number": 40, "pitch_number": 3, "plate_x": 0.857957078537144, "plate_z": 1.6076946234276903, "zone": 14}
+    }
+  ]
+}

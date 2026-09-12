@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "provenance": "real",
+  "repair_id": "mlb_september_structured_non_ab_error_awards",
+  "previous_repair": {
+    "path": "docs/evidence/t18_mlb_august_event_repair.v1.json",
+    "sha256": "cfbd653dbb49c9bfb135874396661fe9be68f723d69e489694af15163ff1a576"
+  },
+  "code_successor": {
+    "path": "src/mlb_engine/statsapi_games.py",
+    "previous_sha256": "e03e2e5b969e7da9630b2895268dcd901340d84708bde552f4199e65c85cfb3a",
+    "current_sha256": "2c2002788f5d8fd681bfbd4f660e297f4a0001ff04eaa3c8db4b47a85e8a4944"
+  },
+  "source_rule": {
+    "title": "2025 Official Baseball Rules",
+    "rule": "9.02(a)(1)",
+    "url": "https://mktg.mlbstatic.com/mlb/official-information/2025-official-baseball-rules.pdf",
+    "application": "Do not charge a time at bat when the batter is awarded first base because of interference or obstruction. The repair also honors StatsAPI's exact defensive-shift-violation error credit when the play independently records a defensive_shift violation."
+  },
+  "tests": {
+    "path": "tests/ingest/test_mlb_september_event_repair.py",
+    "sha256": "479e78f009a47b1bc82592f03699aee029e7d176f8b6e323f193b600922a069a",
+    "command": ".venv/bin/python -m pytest tests/ingest/test_mlb_event_repair.py tests/ingest/test_mlb_may_event_repair.py tests/ingest/test_mlb_august_event_repair.py tests/ingest/test_mlb_september_event_repair.py -q",
+    "passed": 37,
+    "preserved_test_files": [
+      {
+        "path": "tests/ingest/test_mlb_event_repair.py",
+        "sha256": "c9729ee7741c9b960f1cfa849ba47329249397be1fc872dbaaf3df1b6f138c54"
+      },
+      {
+        "path": "tests/ingest/test_mlb_may_event_repair.py",
+        "sha256": "80139e3961d6f7331f4e33bfd25d9d85d9007014b7cea0b71c16232d88b56230"
+      },
+      {
+        "path": "tests/ingest/test_mlb_august_event_repair.py",
+        "sha256": "ae46fc054a8fa77f770e809f9876022a4c5ae75392eb0597f1f2f5413438343b"
+      }
+    ]
+  },
+  "source_snapshot": {
+    "snapshot_id": "mlb-2025-2025-1169c36db6eb9484",
+    "manifest_sha256": "fd753905803276841c321d63f192ce0de4ec9aea257ed6d3e6946f2051cb28ae",
+    "scheduled_games": 378,
+    "normalized_games_before_repair": 376,
+    "incomplete_game_pks": [
+      776272,
+      776474
+    ]
+  },
+  "affected_games": [
+    {
+      "game_pk": 776272,
+      "plate_appearance_index": 48,
+      "event": "field_error",
+      "batter_mlbam": 686527,
+      "physical_pitcher_mlbam": 663568,
+      "live_payload_sha256": "b565293d78a5ea694a2a635101dd296caef4c7edbc36c6a462724e2917a67f0a",
+      "boxscore_payload_sha256": "71aef7b6a949d9f0f5be4a777255d81edc305161dcd9735dced091d7630bd0aa",
+      "structured_award": {
+        "destination": "1B",
+        "credit": "f_defensive_shift_violation_error",
+        "corroborating_violation": "defensive_shift"
+      },
+      "expected_pa_rows": 65,
+      "expected_canonical_row": {
+        "person_id": "person-f427c69c-3fa0-5652-ba4b-99a589ab2719",
+        "pitcher_person_id": "person-ec8c6844-4542-5497-9b65-7693450e6d30",
+        "result_event_type": "field_error",
+        "outcome_counts": {
+          "plate_appearances": 1,
+          "at_bats": 0,
+          "hits": 0,
+          "home_runs": 0,
+          "base_on_balls": 0,
+          "strike_outs": 0,
+          "sac_flies": 0,
+          "total_bases": 0
+        }
+      },
+      "boxscore_proof": {
+        "batter_plate_appearances": 3,
+        "batter_at_bats": 2,
+        "team_plate_appearances": 32,
+        "team_at_bats": 30
+      }
+    },
+    {
+      "game_pk": 776474,
+      "plate_appearance_index": 14,
+      "event": "field_error",
+      "batter_mlbam": 608070,
+      "physical_pitcher_mlbam": 571927,
+      "live_payload_sha256": "adb974f0e83141726972e738c643a73a1b48c65f4b28c2eb1bf4114264089a5a",
+      "boxscore_payload_sha256": "269e7ed7a20d8e9c647113046796ec77c758be4685647e9127f3411e66fdc252",
+      "structured_award": {
+        "destination": "1B",
+        "credit": "f_interference"
+      },
+      "expected_pa_rows": 77,
+      "expected_canonical_row": {
+        "person_id": "person-427b99f9-c070-5d11-a952-9d46d1a5337b",
+        "pitcher_person_id": "person-e09b1337-226f-559f-9892-aab7a7069f09",
+        "result_event_type": "field_error",
+        "outcome_counts": {
+          "plate_appearances": 1,
+          "at_bats": 0,
+          "hits": 0,
+          "home_runs": 0,
+          "base_on_balls": 0,
+          "strike_outs": 0,
+          "sac_flies": 0,
+          "total_bases": 0
+        }
+      },
+      "boxscore_proof": {
+        "batter_plate_appearances": 5,
+        "batter_at_bats": 3,
+        "team_plate_appearances": 41,
+        "team_at_bats": 36
+      }
+    }
+  ],
+  "direct_cached_normalization": {
+    "games": 2,
+    "plate_appearances_by_game": {
+      "776272": 65,
+      "776474": 77
+    },
+    "incomplete_games": 0,
+    "mismatches": 0
+  },
+  "replay": {
+    "status": "complete",
+    "snapshot_id": "mlb-2025-2025-972de54806739baa",
+    "manifest_path": "mlb/snapshots/mlb-2025-2025-972de54806739baa/manifest.json",
+    "manifest_sha256": "0cc58289e602ba01621f93b3195f1a1b09a4f575c5a0995067b37a42d7d615db",
+    "games": 378,
+    "plate_appearances": 28291,
+    "incomplete_games": 0,
+    "mismatches": 0,
+    "artifacts": [
+      {
+        "path": "mlb/snapshots/mlb-2025-2025-972de54806739baa/game.parquet",
+        "row_count": 378,
+        "sha256": "e0d6339daf0f3a9c9b6d595049c6fc77793b62d1d8e064bc6060314b0383c6ce",
+        "table": "game"
+      },
+      {
+        "path": "mlb/snapshots/mlb-2025-2025-972de54806739baa/team_game.parquet",
+        "row_count": 756,
+        "sha256": "946468fbd2feac02401a3aaf12f470308e9e7dcc87823fc3d1378924f83e0795",
+        "table": "team_game"
+      },
+      {
+        "path": "mlb/snapshots/mlb-2025-2025-972de54806739baa/player_game_batting.parquet",
+        "row_count": 8180,
+        "sha256": "b23db7cf7e7336820ededb81efb624011aaca70e73da9c7fed979a173581fced",
+        "table": "player_game_batting"
+      },
+      {
+        "path": "mlb/snapshots/mlb-2025-2025-972de54806739baa/player_game_pitching.parquet",
+        "row_count": 3364,
+        "sha256": "aaf1b702f4493f7dacb8f60aaaeddf9eee49801ee719f09053b89b8bceba93ed",
+        "table": "player_game_pitching"
+      },
+      {
+        "path": "mlb/snapshots/mlb-2025-2025-972de54806739baa/plate_appearance.parquet",
+        "row_count": 28291,
+        "sha256": "f455605ef8134bf5182fa378e0e1e48ab281fce7efcddb271d968a11897e2167",
+        "table": "plate_appearance"
+      },
+      {
+        "path": "mlb/snapshots/mlb-2025-2025-972de54806739baa/mismatch_reports.json",
+        "row_count": 0,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "path": "mlb/snapshots/mlb-2025-2025-972de54806739baa/incomplete_games.json",
+        "row_count": 0,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    ]
+  },
+  "limits": [
+    "No network request or ingest was performed by this repair worker.",
+    "Descriptions and box-score totals do not select the repaired event semantics.",
+    "Ordinary fielding errors and incomplete structured awards remain at-bats."
+  ]
+}

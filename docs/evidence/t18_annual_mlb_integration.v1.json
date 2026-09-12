@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "provenance": "real",
+  "scope": "MLB 2025 annual integration only; broader historical readiness remains incomplete",
+  "previous_offline_review": {
+    "path": "docs/evidence/t18_offline_contract_review.v1.json",
+    "sha256": "2d449d69dc66bfe6bb57b234e2968e2c68416c4e2101dc39a4657b31afd37a19"
+  },
+  "code_successor": {
+    "path": "src/baseball_forecast/annual_rollup.py",
+    "previous_sha256": "8adfe71f719eb9014059043984ae18b20e86022d00c34f9de9c984b57c8e8efb",
+    "current_sha256": "02ae7036364a52724ca2ae5bc007deadc7b883add2d4bbdc8d5782be0004c33e"
+  },
+  "regression_test": {
+    "path": "tests/features/test_annual_game_integration.py",
+    "sha256": "0a809207a51fdd37e6fcbe2acd30a091b2652f8d886a6e364ab4095c7ad14fb0",
+    "passed": 7
+  },
+  "validation": {
+    "features_labels_passed": 43,
+    "independent_review": "pass",
+    "saved_reconciliation_issues": 0,
+    "charged_pitcher_rows_retained": 15,
+    "regular_season_games": 2430,
+    "all_games": 2477,
+    "plate_appearances": 186562,
+    "organizations": 30
+  },
+  "duplicate_games": [
+    "778372",
+    "778431",
+    "777825",
+    "777839",
+    "777459"
+  ],
+  "repair_rules": [
+    "Plate appearance identity is (game_id, plate_appearance_id).",
+    "Coalesce only proved schedule history; invariant game data and final live/boxscore revisions must agree.",
+    "Preserve both raw schedule lineages and original postponement evidence; unique played-final schedule selects scheduled_at.",
+    "Do not manufacture availability or strict as-issued evidence."
+  ],
+  "annual_manifest": {
+    "path": "training/annual/mlb/2025/manifest.json",
+    "sha256": "d26669452c5c24824bc19093e11a7405095d33f3f586ab169f2c78ddd146dd2e"
+  },
+  "monthly_snapshot_ids": [
+    "mlb-2025-2025-43ff37f893590197",
+    "mlb-2025-2025-f999ecf4b6fb846b",
+    "mlb-2025-2025-cef7c583a75dcd51",
+    "mlb-2025-2025-0220ec4947776e50",
+    "mlb-2025-2025-edec3fe751870c70",
+    "mlb-2025-2025-cbe84ff011e3547d",
+    "mlb-2025-2025-05985d53a03b1277",
+    "mlb-2025-2025-e1d7f8509b9164f0",
+    "mlb-2025-2025-972de54806739baa",
+    "mlb-2025-2025-f4e28cf65731eaec",
+    "mlb-2025-2025-4101e1f514ed2e64",
+    "mlb-2025-2025-0598ec3f392af0b8"
+  ],
+  "monthly_manifest_sha256s": [
+    "7796835727ab8cc8f85f11e3377d1d4e0b1d5c868800dc1ce491ab2779a45f46",
+    "8e47bc667d2b31eaea35faee37dcc654ca9d4534f3361e937596f589cfcc724b",
+    "60e47e80661e631f541bfff3a1dfcf096aa735f6084aa6ea77fd65706b2cc617",
+    "f36e325f35e07835b67d439df1dd20d1a4b228d8e290182786bb0ddb4e084605",
+    "dd76f29efd0bcacf210a00d3fa3df66364b5a8e3efaf10dd6bcc6a8160f381ef",
+    "25741e7a984acdc6ae71cf5adf5ff87a9401e36631d6918959c8496eca8bc015",
+    "8ca4612ccbc620304b1dbda2fd6d499d3e28e94e8c6bb7b8319ee4a10999d22b",
+    "86c23b2f0bf8f19c7e9c67c84f4f3713ba7a9e1edd690890d1b5e708ee24e388",
+    "0cc58289e602ba01621f93b3195f1a1b09a4f575c5a0995067b37a42d7d615db",
+    "c9a2f91b2b90c13f9ba81cd43100d64277ce04b6143093f58c3e793ab0c08bc0",
+    "17c524752d11f2c08cd726f9d83a5cf07446cdbbaad23741d8d0c58b2aea60ed",
+    "0a2d620f32524599f8b736950ef1122beb6039434726ab6bd1ba24d695ed384f"
+  ],
+  "identity_manifests": [
+    {
+      "manifest_path": "identity/snapshots/identity-2025-a6bccf719013bad6/manifest.json",
+      "sha256": "d6d46bf9328a44c94dc7bc27bc60cb4e4899257be23148d9e5ca6ed30ffa1a3b"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "training/annual/mlb/2025/game.parquet",
+      "row_count": 2477,
+      "sha256": "4c8ac30432410027ae910b45c0861b917c67d1b57451f0bbca95d104b51de348",
+      "table": "game"
+    },
+    {
+      "path": "training/annual/mlb/2025/team_game.parquet",
+      "row_count": 4954,
+      "sha256": "eda4945036ed503c5d41812569da4b02900bf34aeec4ad649f0caecdd52695f6",
+      "table": "team_game"
+    },
+    {
+      "path": "training/annual/mlb/2025/player_game_batting.parquet",
+      "row_count": 51894,
+      "sha256": "9ab99aaabf8eba253ff5d2ced9302427281ae09a5b53a2be99f8f8a6a49224bc",
+      "table": "player_game_batting"
+    },
+    {
+      "path": "training/annual/mlb/2025/player_game_pitching.parquet",
+      "row_count": 21346,
+      "sha256": "3280db77de94bc951d447a431b4d2301bfbc224c45139183cb8216ea356815d6",
+      "table": "player_game_pitching"
+    },
+    {
+      "path": "training/annual/mlb/2025/plate_appearance.parquet",
+      "row_count": 186562,
+      "sha256": "6371411a18cea3447e4b350e1ad32f615c4140386b01e6d1c608f4e8d2ace600",
+      "table": "plate_appearance"
+    }
+  ]
+}

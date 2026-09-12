@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "purpose": "Retained successful read-only audit programs and captured outputs from the exact correlated T03 source-audit rollout.",
+  "source_rollout": {
+    "path": "/Users/michaelcave/.codex/sessions/2026/09/07/rollout-2026-09-07T12-13-15-01a07cdc-1e3e-77f3-8314-0d3b6abd509e.jsonl",
+    "sha256": "dc5889153798d6fd20091b5e927cb96664c80f6c6925549be1f9644e5dd98940",
+    "selection": "Only successful readonly exec_command records needed for the listed claims were extracted. Report-writing, mutation, acquisition, and failed exploratory records are excluded."
+  },
+  "input_pins": [
+    {
+      "path": "var/mlb-platform/training/annual/milb/2025/manifest.json",
+      "sha256": "a9a071ed088bdc65b9da7409d673da4cb6dd7f28ab76774bab3fe3c9f84264a1"
+    },
+    {
+      "path": "var/mlb-platform/milb/snapshots/milb-2025-2025-bd9cb1795fc2cec1/manifest.json",
+      "sha256": "fa098c069c28d9b3b26dad26997d98aead72aa288241efb9a4a040845b690161"
+    },
+    {
+      "path": "var/mlb-platform/milb/snapshots/milb-2025-2025-7739fa586423c8a2/manifest.json",
+      "sha256": "bd3186f1b6a6a926239562ef4d07b1af9778a9cbf4b0a22e25bd5dc5fd9065bc"
+    }
+  ],
+  "rerun": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python docs/evidence/t18_corrected_2025_no_play_audit/run_audit.py",
+    "working_directory": "repository root",
+    "interpreter": "the current interpreter invoking run_audit.py",
+    "execution": "direct Python subprocesses only; no shell, network, or data writes"
+  },
+  "captured_stream_note": "The source exec_command result exposed one merged output field. Each output file preserves that exact captured stdout/stderr evidence; the source did not expose a trustworthy stream split.",
+  "programs": [
+    {
+      "id": "bindings",
+      "program": "programs/01_bindings.py",
+      "captured_output": "outputs/01_bindings.output.txt",
+      "tool_ordinal": 254,
+      "call_id": "call_CTkDTZ928vVeRPEe2Kg1vMWE",
+      "output_ordinal": 257,
+      "original_invocation": ".venv/bin/python - <<'PY' + exact contents of programs/01_bindings.py + 'PY'",
+      "source_exit_code": 0,
+      "program_sha256": "dc0947fc2a20cac0dc544d4f48000da0c2502336937a99865984b7da95e9a590",
+      "captured_output_sha256": "fdcf8703676aa1aa28956c6083c15658f7d4d20beaee4a783e73e5a125375404",
+      "claims": [
+        "wrapper, annual, monthly, identity, artifact, scope, and lineage bindings",
+        "all 11242 unique referenced raw sidecars and payloads"
+      ]
+    },
+    {
+      "id": "canonical-semantics",
+      "program": "programs/02_canonical_semantics.py",
+      "captured_output": "outputs/02_canonical_semantics.output.txt",
+      "tool_ordinal": 364,
+      "call_id": "call_StK7Y3RXHVmh9Y4Ta9p1nLUW",
+      "output_ordinal": 367,
+      "original_invocation": ".venv/bin/python - <<'PY' + exact contents of programs/02_canonical_semantics.py + 'PY'",
+      "source_exit_code": 0,
+      "program_sha256": "b91d6ac8f4f96db00bb8dfad09b74405dea8e2b4fa70763042c40264ebbae420",
+      "captured_output_sha256": "f64f65c992962d2ef5be1830fb10d927b42d1a57c1b641a9656bbfd8eaa76a70",
+      "claims": [
+        "canonical primary keys, game/team/player joins, dated affiliations, and level semantics",
+        "30-by-6 coverage grid, zero gap counters, annual regrouping, and population source constraints"
+      ]
+    },
+    {
+      "id": "player-annual-delta",
+      "program": "programs/03_player_annual_delta.py",
+      "captured_output": "outputs/03_player_annual_delta.output.txt",
+      "tool_ordinal": 313,
+      "call_id": "call_s7KGCpoFlBOzFTmh03nlc9SJ",
+      "output_ordinal": 316,
+      "original_invocation": ".venv/bin/python - <<'PY' + exact contents of programs/03_player_annual_delta.py + 'PY'",
+      "source_exit_code": 0,
+      "program_sha256": "fc015c4f25e4f51e2c93b32a43de83f3710e6b23827e6f80a41f256949b43a02",
+      "captured_output_sha256": "eb4c29cbcc9a4f19b678b382f3b0dec553c7e9e39ff4353ccb99679e59d72b73",
+      "claims": [
+        "20 batting and two pitching no-play rows removed from game 786622",
+        "affected annual keys, shell-only removals, unrelated-difference absence, and numeric-total preservation"
+      ]
+    },
+    {
+      "id": "population-preservation",
+      "program": "programs/04_population_preservation.py",
+      "captured_output": "outputs/04_population_preservation.output.txt",
+      "tool_ordinal": 306,
+      "call_id": "call_jamA8CUtrznxFu4extpEho4w",
+      "output_ordinal": 309,
+      "original_invocation": ".venv/bin/python - <<'PY' + exact contents of programs/04_population_preservation.py + 'PY'",
+      "source_exit_code": 0,
+      "program_sha256": "6e89cbaa3ced2bd5a10200a239e60f0bf87b98f81a08a3109982f0c13dc7394f",
+      "captured_output_sha256": "c05cf8ce49dc1c017d635b3587276257e6c9d530da4849f7a26febe83a7caadc",
+      "claims": [
+        "population row, observation, and lineage deltas",
+        "removed raw set equals the 119 no-play raw set and no played raw evidence was removed"
+      ]
+    },
+    {
+      "id": "lifecycle-no-play-replay",
+      "program": "programs/05_lifecycle_no_play_replay.py",
+      "captured_output": "outputs/05_lifecycle_no_play_replay.output.txt",
+      "tool_ordinal": 408,
+      "call_id": "call_UGQjvYYUAuY2EHlw3pHFynhW",
+      "output_ordinal": 411,
+      "original_invocation": ".venv/bin/python - <<'PY' + exact contents of programs/05_lifecycle_no_play_replay.py + 'PY'",
+      "source_exit_code": 0,
+      "program_sha256": "69f6a09bd44cd0ef68b53cc39a2ca7f2b965b9c6a1e2fee25826ef36859268c6",
+      "captured_output_sha256": "36c7d65c20cbd7d2ee3e287e9e865b1870c7dc2b8109c3f476b72216730ff09f",
+      "claims": [
+        "11241 schedule variants, 10725 selected games, 480 lifecycle records, and 81 monthly pending resolutions",
+        "all 119 no-play games replayed with no player, population, quarantine, or silent-conflict leakage",
+        "authenticated game 786622 schedule and boxscore bindings"
+      ]
+    },
+    {
+      "id": "complex-dsl-source-check",
+      "program": "programs/06_complex_dsl_source_check.py",
+      "captured_output": "outputs/06_complex_dsl_source_check.output.txt",
+      "tool_ordinal": 424,
+      "call_id": "call_UKP1m9aU7Tfje4OUXECBZ5qT",
+      "output_ordinal": 427,
+      "original_invocation": ".venv/bin/python - <<'PY' + exact contents of programs/06_complex_dsl_source_check.py + 'PY'",
+      "source_exit_code": 0,
+      "program_sha256": "707074f2331615167e9ea9b6f21ec361edb45f1704249defab8b71ba04ea7431",
+      "captured_output_sha256": "389c2154ce130b39954adc2d14e4c26f4dce322bf9f99c4db4a7fad1596c8b64",
+      "claims": [
+        "source-backed 82-team Complex/DSL split and 30-organization coverage",
+        "representative source-backed Complex and DSL result dimensions and complete annual aggregates"
+      ]
+    },
+    {
+      "id": "monthly-no-play-invariants",
+      "program": "programs/07_monthly_no_play_invariants.py",
+      "captured_output": "outputs/07_monthly_no_play_invariants.output.txt",
+      "tool_ordinal": 494,
+      "call_id": "call_NN9TfqWRf8jqnNabuvRqQhaY",
+      "output_ordinal": 497,
+      "original_invocation": ".venv/bin/python - <<'PY' + exact contents of programs/07_monthly_no_play_invariants.py + 'PY'",
+      "source_exit_code": 0,
+      "program_sha256": "e7d37181ce46bb2a2619064ec1c9fb86a4ae0d148866dc3d3ef66623ce9eb160",
+      "captured_output_sha256": "c5e4fc43b7112835109991316d708a9b8c089cb01fc4bd3f61b559fe527739c0",
+      "claims": [
+        "monthly no-play team rows are incomplete and numeric-shell-safe",
+        "monthly player-game and population game_result records contain no no-play observations"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+{
+  "batting": {
+    "added_player_rows": 0,
+    "affected_annual_keys": 20,
+    "global_numeric_totals_preserved": true,
+    "modified_player_rows": 0,
+    "new_annual_rows": 5272,
+    "new_player_rows": 200496,
+    "old_annual_rows": 5274,
+    "old_player_rows": 200516,
+    "removed_all_incomplete": true,
+    "removed_all_numeric_zero": true,
+    "removed_game_ids": [
+      "game:mlb_statsapi:786622"
+    ],
+    "removed_player_rows": 20,
+    "retained_affected": 18,
+    "retained_complete_count_same": true,
+    "retained_new_complete": true,
+    "retained_numeric_unchanged": true,
+    "retained_observed_minus_one": true,
+    "retained_old_poisoned": true,
+    "unrelated_annual_differences": 0,
+    "vanished_keys": [
+      [
+        "person-21346caf-caf5-5421-99e4-8a55f587cc18",
+        "team-c9dfa71d-8823-57f0-84ff-d24b55667a2b",
+        "org-2e1b3186-abc5-5963-bbba-d74c01adc52f",
+        2025,
+        "Single-A"
+      ],
+      [
+        "person-47357601-840e-57e5-8406-5753b1e1758c",
+        "team-4756bbce-8833-572f-924c-37ac04f1445e",
+        "org-a7ae9a97-7b0d-51cf-aec1-4059f4653ac0",
+        2025,
+        "Single-A"
+      ]
+    ],
+    "vanished_old_shell_only": true,
+    "vanished_shell_only": 2
+  },
+  "pitching": {
+    "added_player_rows": 0,
+    "affected_annual_keys": 2,
+    "global_numeric_totals_preserved": true,
+    "modified_player_rows": 0,
+    "new_annual_rows": 6914,
+    "new_player_rows": 84181,
+    "old_annual_rows": 6914,
+    "old_player_rows": 84183,
+    "removed_all_incomplete": true,
+    "removed_all_numeric_zero": true,
+    "removed_game_ids": [
+      "game:mlb_statsapi:786622"
+    ],
+    "removed_player_rows": 2,
+    "retained_affected": 2,
+    "retained_complete_count_same": true,
+    "retained_new_complete": true,
+    "retained_numeric_unchanged": true,
+    "retained_observed_minus_one": true,
+    "retained_old_poisoned": true,
+    "unrelated_annual_differences": 0,
+    "vanished_keys": [],
+    "vanished_old_shell_only": true,
+    "vanished_shell_only": 0
+  }
+}

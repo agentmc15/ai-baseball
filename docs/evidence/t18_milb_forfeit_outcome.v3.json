@@ -1,0 +1,78 @@
+{
+  "schema_version": "3.0.0",
+  "task_id": "T01",
+  "parent_task": "T18",
+  "provenance": "evidence_only_successor_correction",
+  "resolution_status": "resolved",
+  "training_ready": false,
+  "july_complete_claimed": false,
+  "t18_ready_claimed": false,
+  "correction": {
+    "reason": "V2 used substring replacement for task-status normalization, omitted the four cached source metadata/payload files, and incompletely recorded runtime and read-only review evidence.",
+    "v1_path": "docs/evidence/t18_milb_forfeit_outcome.v1.json",
+    "v1_sha256": "2127991ec1fcf36946a2fec11d093024c63a720427ccc6505c0a291d38d6db78",
+    "v2_path": "docs/evidence/t18_milb_forfeit_outcome.v2.json",
+    "v2_sha256": "f26e6be73c46cf9af788310482e2fb151ca4e9dcce4879fd356a126cf4c5a28d",
+    "plan_path": "tasks/kits/mlb-forfeit-outcome/PLAN.md",
+    "plan_sha256": "74cb59643c1b2201e07c424a4dd88fd2dacc2feffbd24a9b14563991bd84f038",
+    "tasks_path": "tasks/kits/mlb-forfeit-outcome/TASKS.md",
+    "observed_transient_sha256": "7d7968b5f9419fd23f2db661c19297dae1e0fd9d618b914893fdb3c9f8d05afa",
+    "normalization": "Split TASKS.md with keepends=True; replace only the unique line whose complete stripped value is '- status: in-progress' with '- status: done', preserving all line endings and all other bytes.",
+    "expected_completed_sha256": "47b19cec631144930c8eb3626e648b1a889d104acbadeb9edf831f29974b8fb2"
+  },
+  "task_guardrail": {"expected_completed_sha256": "47b19cec631144930c8eb3626e648b1a889d104acbadeb9edf831f29974b8fb2"},
+  "preserved_source_and_behavior": {
+    "game_pk": 812068,
+    "schedule_payload_sha256": "862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b",
+    "schedule_metadata_sha256": "3017a0719924695749298c773dc25397ab6f2189a11c37da4632c6e5a6fdd0b9",
+    "schedule_compressed_payload_sha256": "c3ed9a6d42fa11461086c096318c71dff6a0be056f95fae95105af013879b4a3",
+    "boxscore_payload_sha256": "59979bb5083102b8ae7064dac14904d107952b83dced5795bc04f67241db4b97",
+    "boxscore_metadata_sha256": "eb7628130b15f0c88cf92563ec3fc3de43931f646595a782adb88683f28db5fc",
+    "boxscore_compressed_payload_sha256": "abd397b3ea0e70155aa91e70e52f0ec0243234b1187234b6ea898924d1c27f55",
+    "typed_terminal_evidence": {"abstractGameState": "Final", "abstractGameCode": "F", "statusCode": "RI", "detailedState": "Forfeit", "reason": "Ineligible"},
+    "performance": {"away_plate_appearances": 39, "home_plate_appearances": 40, "away_runs": 7, "home_runs": 5, "away_hits": 9, "home_hits": 8, "pitching_outs_each": 27},
+    "administrative_result_limitation": "The canonical output retains administrative-forfeit provenance and emits no score or winner; played statistics are not rewritten.",
+    "controls": "The implementation and focused regression retain fail-closed non-final, missing-box, partial, incoherent, identity, ordinary-final, no-play, and lifecycle controls."
+  },
+  "failed_july_snapshot": {
+    "snapshot_id": "milb-2025-2025-2b04df6ca9fbc443",
+    "manifest_sha256": "1ab7ba88362d1f500d746bbc3fe5512b5ceb9f8883e1844b4dfd9c1adf9905b7",
+    "incomplete_sha256": "b895f094a4d3aa7bd9845660ef2411a4ad51d99be84de823bd669970924c303e",
+    "attempt_id": "89e01fbeb4094983ba2dfeaf201846f5",
+    "attempt_record_sha256": "3454b386a34ce61c1a74db810c8e6053d59637b67dfe49c57ec74bf4025504b7",
+    "stdout_sha256": "37127cab8a9995c86c77a4d4c6ab2365b8e7cf9e46a9c642e31f415d18729d68",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "preserved_immutable": true
+  },
+  "implementation_and_review": {
+    "implementation": {"planned_worker": "Sol/high", "observed_model": "gpt-5.6-sol", "evidence": "Worker verification passed: 72 tests; implementation and focused 17-test regression passed."},
+    "successor_correction": {"planned_worker": "Luna/low", "observed_model": "gpt-5.6-luna", "observed_role": "implementer", "evidence": "Created this additive report only; no implementation, test, source, or acquisition files changed."},
+    "first_review": {"worker": "Sol/medium", "evidence": "Independent review passed 17 focused tests plus 62 broader tests; 10 temp-writing cases could not start in the read-only review environment."},
+    "second_review": {"worker": "Sol/medium", "evidence": "Independent review passed 17 focused tests while validating hashes and identifying the v2 defects corrected here."},
+    "runtime_identity": "Recorded separately from planned and dispatched assignments; observed identities are included only where supplied by driver/runtime evidence."
+  },
+  "verification": {
+    "command": "set -eu; .venv/bin/python -c 'import hashlib,json; from pathlib import Path; r=json.loads(Path(\"docs/evidence/t18_milb_forfeit_outcome.v3.json\").read_text()); assert r[\"resolution_status\"] == \"resolved\" and r[\"training_ready\"] is False; root=Path(\".\"); [(_ for _ in ()).throw(AssertionError(x[\"path\"])) for x in r[\"verified_files\"] if hashlib.sha256((root/x[\"path\"]).read_bytes()).hexdigest()!=x[\"sha256\"]]; lines=Path(\"tasks/kits/mlb-forfeit-outcome/TASKS.md\").read_bytes().splitlines(keepends=True); hits=[i for i,x in enumerate(lines) if x.strip()==b\"- status: in-progress\"]; assert len(hits)==1; lines[hits[0]]=lines[hits[0]].replace(b\"in-progress\",b\"done\"); assert hashlib.sha256(b\"\".join(lines)).hexdigest()==r[\"correction\"][\"expected_completed_sha256\"]'",
+    "exit_code": 0,
+    "result": "assertions passed; exit code 0"
+  },
+  "verified_files": [
+    {"path": "docs/evidence/t18_milb_forfeit_outcome.v1.json", "sha256": "2127991ec1fcf36946a2fec11d093024c63a720427ccc6505c0a291d38d6db78"},
+    {"path": "docs/evidence/t18_milb_forfeit_outcome.v2.json", "sha256": "f26e6be73c46cf9af788310482e2fb151ca4e9dcce4879fd356a126cf4c5a28d"},
+    {"path": "tasks/kits/mlb-forfeit-outcome/PLAN.md", "sha256": "74cb59643c1b2201e07c424a4dd88fd2dacc2feffbd24a9b14563991bd84f038"},
+    {"path": "tasks/kits/mlb-forfeit-outcome/TASKS.md", "sha256": "c73a5b794c53cff305aa648ae449298f55b09f4c619104b9efdcffadf260ecf1"},
+    {"path": "src/milb_engine/statsapi_milb.py", "sha256": "e8d3f1d363f34f71302d0df83883a1442387b4a84ef17b78943e83a1c1007fff"},
+    {"path": "tests/ingest/test_milb_forfeit_outcome.py", "sha256": "dc13042792783a7ec380ce88f9cd2851b1848ff3fa7299810900b4c1f06e25a2"},
+    {"path": "src/milb_engine/ingest.py", "sha256": "d29c26be48c23f352bc9dae00fa511c767185a5830e1ec5f67dbe8018173e2db"},
+    {"path": "var/mlb-platform/raw/mlb_statsapi/2026/09/06/86/862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b.c86e09607ffa9b5211cf.json", "sha256": "3017a0719924695749298c773dc25397ab6f2189a11c37da4632c6e5a6fdd0b9"},
+    {"path": "var/mlb-platform/raw/mlb_statsapi/2026/09/06/86/862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b.bin.gz", "sha256": "c3ed9a6d42fa11461086c096318c71dff6a0be056f95fae95105af013879b4a3"},
+    {"path": "var/mlb-platform/raw/mlb_statsapi/2026/09/06/59/59979bb5083102b8ae7064dac14904d107952b83dced5795bc04f67241db4b97.98dc2b6e661c923cf5b9.json", "sha256": "eb7628130b15f0c88cf92563ec3fc3de43931f646595a782adb88683f28db5fc"},
+    {"path": "var/mlb-platform/raw/mlb_statsapi/2026/09/06/59/59979bb5083102b8ae7064dac14904d107952b83dced5795bc04f67241db4b97.bin.gz", "sha256": "abd397b3ea0e70155aa91e70e52f0ec0243234b1187234b6ea898924d1c27f55"},
+    {"path": "var/mlb-platform/milb/snapshots/milb-2025-2025-2b04df6ca9fbc443/manifest.json", "sha256": "1ab7ba88362d1f500d746bbc3fe5512b5ceb9f8883e1844b4dfd9c1adf9905b7"},
+    {"path": "var/mlb-platform/milb/snapshots/milb-2025-2025-2b04df6ca9fbc443/incomplete.json", "sha256": "b895f094a4d3aa7bd9845660ef2411a4ad51d99be84de823bd669970924c303e"},
+    {"path": "var/mlb-platform/training/acquisition/milb/2025-07/attempts/89e01fbeb4094983ba2dfeaf201846f5/record.json", "sha256": "3454b386a34ce61c1a74db810c8e6053d59637b67dfe49c57ec74bf4025504b7"},
+    {"path": "var/mlb-platform/training/acquisition/milb/2025-07/attempts/89e01fbeb4094983ba2dfeaf201846f5/stdout.json", "sha256": "37127cab8a9995c86c77a4d4c6ab2365b8e7cf9e46a9c642e31f415d18729d68"},
+    {"path": "var/mlb-platform/training/acquisition/milb/2025-07/attempts/89e01fbeb4094983ba2dfeaf201846f5/stderr.txt", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+  ],
+  "remaining_gaps": ["The failed July snapshot remains incomplete and immutable; no fresh replay was performed.", "Chronology, July completeness, annual readiness, T18 readiness, and training readiness remain unclaimed."]
+}

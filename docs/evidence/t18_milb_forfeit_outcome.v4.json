@@ -1,0 +1,294 @@
+{
+  "schema_version": "4.0.0",
+  "task_id": "T01",
+  "parent_task": "T18",
+  "provenance": "evidence_only_successor_correction",
+  "resolution_status": "resolved",
+  "training_ready": false,
+  "july_complete_claimed": false,
+  "t18_ready_claimed": false,
+  "correction": {
+    "reason": "V3 retained an internally inconsistent transient TASKS hash, inferred observed roles from dispatched roles despite driver-recorded unknown actual roles, and prescribed a task-status check that could not be rerun after completion.",
+    "scope": "Additive v4 evidence correction only. Production code, tests, v1, v2, v3, cached sources, the failed snapshot, and acquisition artifacts are unchanged.",
+    "predecessors": [
+      {
+        "path": "docs/evidence/t18_milb_forfeit_outcome.v1.json",
+        "sha256": "2127991ec1fcf36946a2fec11d093024c63a720427ccc6505c0a291d38d6db78"
+      },
+      {
+        "path": "docs/evidence/t18_milb_forfeit_outcome.v2.json",
+        "sha256": "f26e6be73c46cf9af788310482e2fb151ca4e9dcce4879fd356a126cf4c5a28d"
+      },
+      {
+        "path": "docs/evidence/t18_milb_forfeit_outcome.v3.json",
+        "sha256": "39afa56a98670da916f8183c39e84409f809588e8c7af8def011c8fbe7d10fd5"
+      }
+    ]
+  },
+  "task_guardrail": {
+    "path": "tasks/kits/mlb-forfeit-outcome/TASKS.md",
+    "accepted_complete_status_lines": [
+      "- status: in-progress",
+      "- status: done"
+    ],
+    "normalization": "Split TASKS.md with keepends=True; require exactly one complete stripped line equal to an accepted status line; replace only in-progress with done on that line, preserving its line ending and every other byte. If the line is already done, preserve all bytes.",
+    "expected_completed_sha256": "a93d73ca74843d0e2ce157d1de0f5d28c082606c2bd2d56cc95d84c739c142ce"
+  },
+  "preserved_source_and_behavior": {
+    "game_pk": 812068,
+    "game_guid": "b207a814-aba6-4b65-81a3-b9a4090c8dec",
+    "schedule_payload_sha256": "862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b",
+    "schedule_metadata_sha256": "3017a0719924695749298c773dc25397ab6f2189a11c37da4632c6e5a6fdd0b9",
+    "schedule_compressed_payload_sha256": "c3ed9a6d42fa11461086c096318c71dff6a0be056f95fae95105af013879b4a3",
+    "boxscore_payload_sha256": "59979bb5083102b8ae7064dac14904d107952b83dced5795bc04f67241db4b97",
+    "boxscore_metadata_sha256": "eb7628130b15f0c88cf92563ec3fc3de43931f646595a782adb88683f28db5fc",
+    "boxscore_compressed_payload_sha256": "abd397b3ea0e70155aa91e70e52f0ec0243234b1187234b6ea898924d1c27f55",
+    "typed_terminal_evidence": {
+      "abstractGameState": "Final",
+      "abstractGameCode": "F",
+      "codedGameState": "R",
+      "detailedState": "Forfeit",
+      "statusCode": "RI",
+      "reason": "Ineligible"
+    },
+    "performance": {
+      "away_plate_appearances": 39,
+      "home_plate_appearances": 40,
+      "away_runs": 7,
+      "home_runs": 5,
+      "away_hits": 9,
+      "home_hits": 8,
+      "away_pitching_outs": 27,
+      "home_pitching_outs": 27
+    },
+    "resulting_typed_behavior": "The exact terminal Final/F administrative forfeit admits complete reconciled on-field performance while preserving administrative-forfeit provenance. Unsupported or incomplete forfeits fail closed; ordinary Final, no-play, identity, and lifecycle controls remain unchanged.",
+    "administrative_result_limitation": "The canonical output retains the administrative-forfeit basis and source reason but emits no score or winner because the cache provides no non-conflicting official administrative score representation; played statistics are not rewritten."
+  },
+  "failed_july_state": {
+    "snapshot_id": "milb-2025-2025-2b04df6ca9fbc443",
+    "manifest_sha256": "1ab7ba88362d1f500d746bbc3fe5512b5ceb9f8883e1844b4dfd9c1adf9905b7",
+    "incomplete_sha256": "b895f094a4d3aa7bd9845660ef2411a4ad51d99be84de823bd669970924c303e",
+    "attempt_id": "89e01fbeb4094983ba2dfeaf201846f5",
+    "attempt_record_sha256": "3454b386a34ce61c1a74db810c8e6053d59637b67dfe49c57ec74bf4025504b7",
+    "stdout_sha256": "37127cab8a9995c86c77a4d4c6ab2365b8e7cf9e46a9c642e31f415d18729d68",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "preserved_immutable": true
+  },
+  "execution_events": [
+    {
+      "event": "implementation",
+      "timestamp": "2026-09-06T05:50:25Z",
+      "planned_tier": "strong",
+      "dispatched_model": "gpt-5.6-sol",
+      "dispatched_role": "implementer",
+      "observed_model": "gpt-5.6-sol",
+      "observed_effort": "unknown",
+      "observed_role": "unknown",
+      "evidence_citation": "tasks/kits/mlb-forfeit-outcome/NOTES.md lines 1-8",
+      "verification": "Worker focused regression passed 17 tests; worker broader command passed 72 tests total."
+    },
+    {
+      "event": "first_independent_review",
+      "timestamp": "2026-09-06T05:53:50Z",
+      "planned_tier": "policy",
+      "dispatched_model": "gpt-5.6-sol",
+      "dispatched_role": "verifier",
+      "observed_model": "gpt-5.6-sol",
+      "observed_effort": "unknown",
+      "observed_role": "unknown",
+      "evidence_citation": "tasks/kits/mlb-forfeit-outcome/NOTES.md lines 10-14",
+      "verification": "Independent focused regression passed 17 tests and 62 broader read-only-compatible tests passed; 10 temp-writing cases could not start because the read-only review environment lacked a writable temporary directory."
+    },
+    {
+      "event": "v2_report_correction",
+      "timestamp": "2026-09-06T05:57:03Z",
+      "planned_tier": "cheap",
+      "dispatched_model": "gpt-5.6-luna",
+      "dispatched_role": "implementer",
+      "observed_model": "gpt-5.6-luna",
+      "observed_effort": "unknown",
+      "observed_role": "unknown",
+      "evidence_citation": "tasks/kits/mlb-forfeit-outcome/NOTES.md lines 16-23",
+      "verification": "Driver-recorded task verification exited 0; the additive report correction was later rejected by independent review."
+    },
+    {
+      "event": "second_independent_review",
+      "timestamp": "2026-09-06T06:00:17Z",
+      "planned_tier": "policy",
+      "dispatched_model": "gpt-5.6-sol",
+      "dispatched_role": "verifier",
+      "observed_model": "gpt-5.6-sol",
+      "observed_effort": "unknown",
+      "observed_role": "unknown",
+      "evidence_citation": "tasks/kits/mlb-forfeit-outcome/NOTES.md lines 25-29",
+      "verification": "Independent focused regression passed 17 tests while hashes were validated; review rejected v2 because of evidence defects, including the documented read-only limitation."
+    },
+    {
+      "event": "v3_report_correction",
+      "timestamp": "2026-09-06T06:04:15Z",
+      "planned_tier": "cheap",
+      "dispatched_model": "gpt-5.6-luna",
+      "dispatched_role": "implementer",
+      "observed_model": "gpt-5.6-luna",
+      "observed_effort": "unknown",
+      "observed_role": "unknown",
+      "evidence_citation": "tasks/kits/mlb-forfeit-outcome/NOTES.md lines 31-38",
+      "verification": "Driver-recorded task verification exited 0; the additive report correction was later rejected by independent review."
+    },
+    {
+      "event": "third_independent_review",
+      "timestamp": "2026-09-06T06:07:00Z",
+      "planned_tier": "policy",
+      "dispatched_model": "gpt-5.6-sol",
+      "dispatched_role": "verifier",
+      "observed_model": "gpt-5.6-sol",
+      "observed_effort": "unknown",
+      "observed_role": "unknown",
+      "evidence_citation": "tasks/kits/mlb-forfeit-outcome/NOTES.md lines 40-44",
+      "verification": "Focused pytest could not start because the read-only environment lacked a usable temporary directory. An adapted read-only hash check matched 15 of 16 v3 declarations; TASKS was the sole mismatch and exposed the transient-hash defect."
+    },
+    {
+      "event": "v4_report_correction",
+      "timestamp": "2026-09-06",
+      "run": "2026-09-06-bc64",
+      "planned_tier": "strong",
+      "dispatched_model": "unknown",
+      "dispatched_role": "implementer",
+      "observed_model": "unknown",
+      "observed_effort": "unknown",
+      "observed_role": "unknown",
+      "evidence_citation": "current task envelope kit=mlb-forfeit-outcome run=2026-09-06-bc64 task=T01; tasks/kits/mlb-forfeit-outcome/PLAN.md final paragraph",
+      "verification": "The current runtime exposes no authoritative dispatched model or observed runtime identity; none is inferred from the planned tier or policy preparation."
+    }
+  ],
+  "historical_verification": {
+    "worker": [
+      {
+        "command": ".venv/bin/python -m pytest tests/ingest/test_milb_forfeit_outcome.py -q",
+        "exit_code": 0,
+        "result": "17 passed in 1.25s",
+        "test_count": 17,
+        "evidence_citation": "docs/evidence/t18_milb_forfeit_outcome.v1.json verification[0]"
+      },
+      {
+        "command": ".venv/bin/python -m pytest tests/ingest/test_milb_forfeit_outcome.py tests/ingest/test_milb_lifecycle_repair.py tests/ingest/test_milb_pilot_repairs.py tests/ingest/test_milb_pending_acquisition.py -q",
+        "exit_code": 0,
+        "result": "72 passed in 5.25s",
+        "test_count": 72,
+        "evidence_citation": "docs/evidence/t18_milb_forfeit_outcome.v1.json verification[1]"
+      }
+    ],
+    "reviews": [
+      {
+        "review": "first",
+        "focused_passed": 17,
+        "broader_passed": 62,
+        "broader_could_not_start": 10,
+        "limitation": "The 10 temp-writing cases could not start because the independent read-only review environment lacked a writable temporary directory.",
+        "evidence_citation": "tasks/kits/mlb-forfeit-outcome/NOTES.md lines 10-14"
+      },
+      {
+        "review": "second",
+        "focused_passed": 17,
+        "hashes_validated": true,
+        "evidence_citation": "tasks/kits/mlb-forfeit-outcome/NOTES.md lines 25-29"
+      },
+      {
+        "review": "third",
+        "focused_result": "not_started",
+        "focused_tests_executed": 0,
+        "focused_test_count_from_prior_successful_runs": 17,
+        "limitation": "The focused pytest rerun could not start because the independent read-only review environment lacked a usable temporary directory; this is not recorded as a test failure.",
+        "adapted_hash_check": "15 of 16 v3 declared files matched; TASKS was the sole mismatch.",
+        "evidence_citation": "tasks/kits/mlb-forfeit-outcome/NOTES.md lines 40-44"
+      }
+    ]
+  },
+  "verification": {
+    "command": "set -eu; .venv/bin/python -c 'import hashlib,json; from pathlib import Path; r=json.loads(Path(\"docs/evidence/t18_milb_forfeit_outcome.v4.json\").read_text()); assert r[\"resolution_status\"] == \"resolved\" and r[\"training_ready\"] is False; root=Path(\".\"); [(_ for _ in ()).throw(AssertionError(x[\"path\"])) for x in r[\"verified_files\"] if hashlib.sha256((root/x[\"path\"]).read_bytes()).hexdigest()!=x[\"sha256\"]]; lines=Path(\"tasks/kits/mlb-forfeit-outcome/TASKS.md\").read_bytes().splitlines(keepends=True); hits=[i for i,x in enumerate(lines) if x.strip() in (b\"- status: in-progress\",b\"- status: done\")]; assert len(hits)==1; lines[hits[0]]=lines[hits[0]].replace(b\"in-progress\",b\"done\"); assert hashlib.sha256(b\"\".join(lines)).hexdigest()==r[\"task_guardrail\"][\"expected_completed_sha256\"]'",
+    "exit_code": 0,
+    "result": "assertions passed; exit code 0",
+    "test_count": 0,
+    "scope": "Read-only evidence and completion-guardrail verification; no implementation tests rerun for this report-only correction."
+  },
+  "verified_files": [
+    {
+      "path": "docs/evidence/t18_milb_forfeit_outcome.v1.json",
+      "sha256": "2127991ec1fcf36946a2fec11d093024c63a720427ccc6505c0a291d38d6db78"
+    },
+    {
+      "path": "docs/evidence/t18_milb_forfeit_outcome.v2.json",
+      "sha256": "f26e6be73c46cf9af788310482e2fb151ca4e9dcce4879fd356a126cf4c5a28d"
+    },
+    {
+      "path": "docs/evidence/t18_milb_forfeit_outcome.v3.json",
+      "sha256": "39afa56a98670da916f8183c39e84409f809588e8c7af8def011c8fbe7d10fd5"
+    },
+    {
+      "path": "tasks/kits/mlb-forfeit-outcome/PLAN.md",
+      "sha256": "a77da8f30b57f91737fc8578f98bb226f329db5eadbe97be819cf2982dcd7123"
+    },
+    {
+      "path": "src/milb_engine/statsapi_milb.py",
+      "sha256": "e8d3f1d363f34f71302d0df83883a1442387b4a84ef17b78943e83a1c1007fff"
+    },
+    {
+      "path": "tests/ingest/test_milb_forfeit_outcome.py",
+      "sha256": "dc13042792783a7ec380ce88f9cd2851b1848ff3fa7299810900b4c1f06e25a2"
+    },
+    {
+      "path": "src/milb_engine/ingest.py",
+      "sha256": "d29c26be48c23f352bc9dae00fa511c767185a5830e1ec5f67dbe8018173e2db"
+    },
+    {
+      "path": "var/mlb-platform/raw/mlb_statsapi/2026/09/06/86/862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b.c86e09607ffa9b5211cf.json",
+      "sha256": "3017a0719924695749298c773dc25397ab6f2189a11c37da4632c6e5a6fdd0b9"
+    },
+    {
+      "path": "var/mlb-platform/raw/mlb_statsapi/2026/09/06/86/862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b.bin.gz",
+      "sha256": "c3ed9a6d42fa11461086c096318c71dff6a0be056f95fae95105af013879b4a3"
+    },
+    {
+      "path": "var/mlb-platform/raw/mlb_statsapi/2026/09/06/59/59979bb5083102b8ae7064dac14904d107952b83dced5795bc04f67241db4b97.98dc2b6e661c923cf5b9.json",
+      "sha256": "eb7628130b15f0c88cf92563ec3fc3de43931f646595a782adb88683f28db5fc"
+    },
+    {
+      "path": "var/mlb-platform/raw/mlb_statsapi/2026/09/06/59/59979bb5083102b8ae7064dac14904d107952b83dced5795bc04f67241db4b97.bin.gz",
+      "sha256": "abd397b3ea0e70155aa91e70e52f0ec0243234b1187234b6ea898924d1c27f55"
+    },
+    {
+      "path": "var/mlb-platform/milb/snapshots/milb-2025-2025-2b04df6ca9fbc443/manifest.json",
+      "sha256": "1ab7ba88362d1f500d746bbc3fe5512b5ceb9f8883e1844b4dfd9c1adf9905b7"
+    },
+    {
+      "path": "var/mlb-platform/milb/snapshots/milb-2025-2025-2b04df6ca9fbc443/incomplete.json",
+      "sha256": "b895f094a4d3aa7bd9845660ef2411a4ad51d99be84de823bd669970924c303e"
+    },
+    {
+      "path": "var/mlb-platform/training/acquisition/milb/2025-07/attempts/89e01fbeb4094983ba2dfeaf201846f5/record.json",
+      "sha256": "3454b386a34ce61c1a74db810c8e6053d59637b67dfe49c57ec74bf4025504b7"
+    },
+    {
+      "path": "var/mlb-platform/training/acquisition/milb/2025-07/attempts/89e01fbeb4094983ba2dfeaf201846f5/stdout.json",
+      "sha256": "37127cab8a9995c86c77a4d4c6ab2365b8e7cf9e46a9c642e31f415d18729d68"
+    },
+    {
+      "path": "var/mlb-platform/training/acquisition/milb/2025-07/attempts/89e01fbeb4094983ba2dfeaf201846f5/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "guardrails": {
+    "network_used": false,
+    "collector_restarted": false,
+    "source_policy_changed": false,
+    "model_or_feature_work": false,
+    "old_artifacts_modified": false,
+    "production_or_test_files_modified": false,
+    "nested_agents_used": false
+  },
+  "remaining_gaps": [
+    "The preserved sources do not establish a non-conflicting official administrative score, so none is emitted.",
+    "The failed July snapshot remains incomplete and immutable; no fresh replay was performed.",
+    "Completion chronology remains conservative and outside this task; July completeness, annual readiness, T18 readiness, and training readiness remain unclaimed."
+  ]
+}

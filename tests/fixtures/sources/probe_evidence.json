@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "source-admission-2026-09-05",
+  "checked_at": "2026-09-05",
+  "user_agent": "rangers-ai-source-audit/0.1 (personal research; bounded probe)",
+  "method_note": "Every request used GET, a 10-30 second timeout, redirects disabled and no credentials. Only compact metadata and tiny representative fields are retained; full payloads were not saved or bulk-downloaded.",
+  "probes": [
+    {
+      "id": "statsapi_sports",
+      "source_id": "mlb_statsapi", "endpoint_ids": ["sports_teams_schedule"], "supports_routes": ["mlb_universal", "milb_universal"], "coverage_claims": [], "proves_exact_issue_time": false,
+      "request": {"url": "https://statsapi.mlb.com/api/v1/sports", "redirect_limit": 0},
+      "response": {"status": 200, "bytes": 2946, "sha256": "8dfd7e456376b154645334d1029102ce4e9e19acbc26c516f39caf5255e683be", "http_date": "2026-09-05T00:24:31Z", "redirect": null},
+      "fixture": {"sports": [{"id": 1, "code": "mlb", "name": "Major League Baseball"}, {"id": 11, "code": "aaa", "name": "Triple-A"}, {"id": 12, "code": "aax", "name": "Double-A"}, {"id": 13, "code": "afa", "name": "High-A"}, {"id": 14, "code": "afx", "name": "Single-A"}, {"id": 16, "code": "rok", "name": "Rookie"}, {"id": 21, "code": "min", "name": "Minor League Baseball"}]},
+      "attribution": "MLB / MLB Advanced Media"
+    },
+    {
+      "id": "statsapi_schedule_matrix",
+      "source_id": "mlb_statsapi", "endpoint_ids": ["sports_teams_schedule"], "supports_routes": ["mlb_universal", "milb_universal"], "coverage_claims": [{"dataset": "mlb_universal", "seasons": [2010, 2025], "levels": ["MLB"]}, {"dataset": "milb_universal", "seasons": [2010, 2025], "levels": ["AAA", "AA", "High-A", "Single-A", "Rookie/complex/DSL"]}], "proves_exact_issue_time": false,
+      "request": {"url_template": "https://statsapi.mlb.com/api/v1/schedule?sportId={id}&date={date}", "dates": ["2010-07-10", "2025-07-10"], "sport_ids": [1, 11, 12, 13, 14, 16], "redirect_limit": 0},
+      "response": {"status": 200, "bytes": 19873, "sha256": "650e47e0cb6b9d825c0164173c2c8b9c11a43a1bd5654e79ea0c2037f27d1f47", "http_date": "2026-09-05T00:24:31Z", "redirect": null},
+      "fixture": {
+        "note": "response digest above is the MLB-2010 member; each observation carries its own full-response digest",
+        "observations": [
+          {"level": "MLB", "season": 2010, "games": 15, "sample_game_pk": 265120, "sha256": "650e47e0cb6b9d825c0164173c2c8b9c11a43a1bd5654e79ea0c2037f27d1f47"},
+          {"level": "MLB", "season": 2025, "games": 11, "sample_game_pk": 777165, "sha256": "adc7c41f4ea6eed67845774c810c13973757335a86e2409663431d376c07030e"},
+          {"level": "AAA", "season": 2010, "games": 30, "sample_game_pk": 280266, "sha256": "4802390b50bdb021df7de7f592ef2d031b52b9346b1476127e3fc436e422f6e1"},
+          {"level": "AAA", "season": 2025, "games": 16, "sample_game_pk": 781568, "sha256": "e4ed0415028e36314146ccf774d705a54c7dbda046f1428e5be15e6a04f8a918"},
+          {"level": "AA", "season": 2010, "games": 17, "sample_game_pk": 272501, "sha256": "4a025519dfb9f4eff211bc683181618c0b8b3fc420211b4bc9c1420b6df46c85"},
+          {"level": "AA", "season": 2025, "games": 17, "sample_game_pk": 783445, "sha256": "41b65dfd36c7dbd1d35f7c2b4d09726ac5a1f56ae285db2d05745ff520675d68"},
+          {"level": "High-A", "season": 2010, "games": 15, "sample_game_pk": 270031, "sha256": "b94f791757ed980dc728f67fdd695aae91f91203e5528c27eef40dad5ffb3284"},
+          {"level": "High-A", "season": 2025, "games": 18, "sample_game_pk": 784585, "sha256": "2d3a14849315324eeac813dd27de0e9caab08a0b57b659c202abf0f6855819b2"},
+          {"level": "Single-A", "season": 2010, "games": 16, "sample_game_pk": 273945, "sha256": "b76bbaac53d1cd677d0cb9f48467f5ed1717f676152ecd1129996fbf03cc54b4"},
+          {"level": "Single-A", "season": 2025, "games": 16, "sample_game_pk": 786833, "sha256": "4403493bcdb3dc8721d504ed090121a4b9665c1204240ce1153fbd43824390f3"},
+          {"level": "Rookie/complex/DSL", "season": 2010, "games": 46, "sample_game_pk": 281175, "sha256": "60feadfe532147064b734fa4d2a642fd8e5ee1f1206f1d98cc18329d96b14e9e"},
+          {"level": "Rookie/complex/DSL", "season": 2025, "games": 44, "sample_game_pk": 812014, "sha256": "887919557f15c7e258299f49b516ea6553b0bcd9e1e59c4f4af8bd6b1f4a8ae5"}
+        ]
+      },
+      "attribution": "MLB / MLB Advanced Media"
+    },
+    {
+      "id": "statsapi_game_routes",
+      "source_id": "mlb_statsapi", "endpoint_ids": ["game_feed_boxscore"], "supports_routes": ["mlb_universal", "milb_universal"], "coverage_claims": [], "proves_exact_issue_time": false,
+      "request": {"urls": ["https://statsapi.mlb.com/api/v1.1/game/265120/feed/live", "https://statsapi.mlb.com/api/v1/game/265120/boxscore", "https://statsapi.mlb.com/api/v1.1/game/280266/feed/live", "https://statsapi.mlb.com/api/v1/game/280266/boxscore"], "redirect_limit": 0},
+      "response": {"status": 200, "bytes": 746330, "sha256": "556cf845d97b139285212bf4b75ff93a78da60bcc140d4214f5cd1d28b006e06", "http_date": "2026-09-05T00:25:52Z", "redirect": null},
+      "fixture": {"mlb": {"game_pk": 265120, "plays": 84, "feed_revision_token": "20100710_203847", "boxscore_sha256": "98af281d9e6bed060306d4fe3490e2783a233e10af4ebade7a6f78ed9c1b8d1d"}, "milb_aaa": {"game_pk": 280266, "plays": 66, "feed_revision_token": "20100710_193200", "feed_sha256": "076aa8d4f4b97d51d9d9081969c74af64ab1275cf8c6c8760858214981af2d1b", "boxscore_sha256": "864e27aaf7a386275c4e4fdcbbd09534092514707d8f52fe5930c5500de7fa95"}},
+      "attribution": "MLB / MLB Advanced Media"
+    },
+    {
+      "id": "statsapi_identity_routes",
+      "source_id": "mlb_statsapi", "endpoint_ids": ["rosters_transactions_people"], "supports_routes": ["mlb_universal", "milb_universal"], "coverage_claims": [], "proves_exact_issue_time": false,
+      "request": {"urls": ["https://statsapi.mlb.com/api/v1/teams?sportIds=11,12,13,14,16&season=2025", "https://statsapi.mlb.com/api/v1/transactions?startDate=2025-07-10&endDate=2025-07-10&sportId=1", "https://statsapi.mlb.com/api/v1/teams/140/roster?rosterType=fullSeason&season=2025"], "redirect_limit": 0},
+      "response": {"status": 200, "bytes": 138371, "sha256": "5038ade5cbc80a3ef8052b4441eb09e4ddf761e73a291d66c2129936382d9e6c", "http_date": "2026-09-05T00:25:52Z", "redirect": null},
+      "fixture": {"affiliated_team_records": 202, "transaction_records": 30, "rangers_full_season_roster_records": 54, "transactions_sha256": "7e742f131ba6a8428154d799e78e40f158b30d796c055d40015c946ec3395dd8", "roster_sha256": "b74499a5fd1ddc42dd6fddc3046e37e50dbc4b682b4f326fcf22b5025052d318"},
+      "attribution": "MLB / MLB Advanced Media"
+    },
+    {
+      "id": "savant_mlb_2015",
+      "source_id": "baseball_savant_mlb", "endpoint_ids": ["statcast_csv"], "supports_routes": [], "coverage_claims": [{"dataset": "mlb_statcast", "seasons": [2015], "levels": ["MLB"]}], "proves_exact_issue_time": false,
+      "request": {"url": "https://baseballsavant.mlb.com/statcast_search/csv?all=true&type=details&player_type=pitcher&game_date_gt=2015-07-10&game_date_lt=2015-07-10&hfGT=R%7C&min_pitches=0&min_results=0&group_by=name", "redirect_limit": 0},
+      "response": {"status": 200, "bytes": 2488432, "sha256": "faf45741916663099e1f9b3ce660e29b0842f33bae7814c36a3dc587b409403e", "http_date": "2026-09-05T00:25:14Z", "redirect": null},
+      "fixture": {"data_rows": 4193, "sample": {"pitch_type": "SL", "game_date": "2015-07-10", "release_speed": "88.5", "batter": "572821", "pitcher": "434378"}},
+      "attribution": "Baseball Savant / MLB Statcast"
+    },
+    {
+      "id": "savant_mlb_2025",
+      "source_id": "baseball_savant_mlb", "endpoint_ids": ["statcast_csv"], "supports_routes": [], "coverage_claims": [{"dataset": "mlb_statcast", "seasons": [2025], "levels": ["MLB"]}], "proves_exact_issue_time": false,
+      "request": {"url": "https://baseballsavant.mlb.com/statcast_search/csv?all=true&type=details&player_type=pitcher&game_date_gt=2025-07-10&game_date_lt=2025-07-10&hfGT=R%7C&min_pitches=0&min_results=0&group_by=name", "redirect_limit": 0},
+      "response": {"status": 200, "bytes": 2027339, "sha256": "6e47960b1853085053b16bf2e9c8922d2e97fe88746daf3ec36d667c19386d96", "http_date": "2026-09-05T00:25:18Z", "redirect": null},
+      "fixture": {"data_rows": 2960, "sample": {"pitch_type": "CU", "game_date": "2025-07-10", "release_speed": "80.1", "batter": "683146", "pitcher": "450203"}},
+      "attribution": "Baseball Savant / MLB Statcast"
+    },
+    {
+      "id": "savant_mlb_2026",
+      "source_id": "baseball_savant_mlb", "endpoint_ids": ["statcast_csv"], "supports_routes": [], "coverage_claims": [{"dataset": "mlb_statcast", "seasons": [2026], "levels": ["MLB"]}], "proves_exact_issue_time": false,
+      "request": {"url": "https://baseballsavant.mlb.com/statcast_search/csv?all=true&type=details&player_type=pitcher&game_date_gt=2026-07-10&game_date_lt=2026-07-10&hfGT=R%7C&min_pitches=0&min_results=0&group_by=name", "redirect_limit": 0},
+      "response": {"status": 200, "bytes": 2755579, "sha256": "75269e2bc2e0f9cbea97c3ff5999c8175591672671e7632c41a1945112dec42a", "http_date": "2026-09-05T00:25:39Z", "redirect": null},
+      "fixture": {"data_rows": 4006, "has_plate_x": true, "has_plate_z": true, "abs_or_challenge_columns": [], "sample": {"game_pk": 824493, "at_bat_number": 40, "pitch_number": 3, "plate_x": 0.857957078537144, "plate_z": 1.6076946234276903, "zone": 14}},
+      "attribution": "Baseball Savant / MLB Statcast"
+    },
+    {
+      "id": "savant_milb_landing",
+      "source_id": "baseball_savant_milb", "endpoint_ids": ["manual_search_export"], "supports_routes": [], "coverage_claims": [], "proves_exact_issue_time": false,
+      "request": {"url": "https://baseballsavant.mlb.com/statcast-search-minors", "redirect_limit": 0},
+      "response": {"status": 200, "bytes": 5726598, "sha256": "6b77aa27eaa6456e4d648ee70bcf5a17ef9023d1554a067dd038acb6a6a4fe6c", "http_date": "2026-09-05T00:27:01Z", "redirect": null},
+      "fixture": {"coverage_text_present": {"all_aaa_from_2023": true, "pcl_and_charlotte_2022": true, "fsl_from_2021": true}, "note": "No distinct stable detail-CSV URL was asserted by this audit; a guessed /csv path returned MLB data and was rejected as evidence."},
+      "attribution": "Baseball Savant / MLB Statcast"
+    },
+    {
+      "id": "retrosheet_2010_range",
+      "source_id": "retrosheet", "endpoint_ids": ["annual_events"], "supports_routes": [], "coverage_claims": [{"dataset": "mlb_events", "seasons": [2010], "levels": ["MLB"]}], "proves_exact_issue_time": false,
+      "request": {"url": "https://www.retrosheet.org/events/2010eve.zip", "range": "bytes=0-1023", "redirect_limit": 0},
+      "response": {"status": 206, "bytes": 1024, "resource_bytes": 2495433, "sha256": "c7e87136cc6565c8bd8723e241b6a1850a5330ae361529e88e804fcbae4c8669", "http_date": "2026-09-05T00:26:19Z", "last_modified": "2026-08-09T16:01:00Z", "etag": "2613c9-6589f580a6852", "redirect": null},
+      "fixture": {"zip_prefix_only": true},
+      "attribution": "Retrosheet"
+    },
+    {
+      "id": "retrosheet_notice",
+      "source_id": "retrosheet", "endpoint_ids": ["notice"], "supports_routes": [], "coverage_claims": [], "proves_exact_issue_time": false,
+      "request": {"url": "https://www.retrosheet.org/notice.txt", "redirect_limit": 0},
+      "response": {"status": 200, "bytes": 971, "sha256": "2218abe680e21d3308de06352c394baefbffc7618d36a821d38ed6e97c24105d", "http_date": "2026-09-05T00:26:19Z", "last_modified": "2023-12-03T04:25:41Z", "redirect": null},
+      "fixture": {"permits_any_use": true, "attribution_required": true, "corrections_expected": true},
+      "attribution": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org."
+    },
+    {
+      "id": "chadwick_readme",
+      "source_id": "chadwick_register", "endpoint_ids": ["pinned_git_revision"], "supports_routes": [], "coverage_claims": [], "proves_exact_issue_time": false,
+      "request": {"url": "https://raw.githubusercontent.com/chadwickbureau/register/master/README.md", "redirect_limit": 0},
+      "response": {"status": 200, "bytes": 8058, "sha256": "74bbe60a72b17ea709ef97fc7f191e717f4d28174cdeccbb9f429e133fb8c434", "http_date": "2026-09-05T00:26:19Z", "redirect": null},
+      "fixture": {"license": "ODC Attribution 1.0", "public_updates_delayed": true, "full_uuid_not_reused_for_different_identity": true, "short_key_may_be_reused": true},
+      "attribution": "Chadwick Baseball Bureau Persons Register"
+    },
+    {
+      "id": "chadwick_people_header",
+      "source_id": "chadwick_register", "endpoint_ids": ["pinned_git_revision"], "supports_routes": [], "coverage_claims": [], "proves_exact_issue_time": false,
+      "request": {"url": "https://raw.githubusercontent.com/chadwickbureau/register/master/data/people-0.csv", "range": "bytes=0-2047", "redirect_limit": 0},
+      "response": {"status": 206, "bytes": 2048, "sha256": "1ab359cbdc0bd96a335744e5afb974cac732c4a3460673423daddf6f8b37c338", "http_date": "2026-09-05T00:26:20Z", "redirect": null},
+      "fixture": {"header_prefix": ["key_person", "key_uuid", "key_mlbam", "key_retro", "key_bbref", "key_bbref_minors", "key_fangraphs", "key_npb"]},
+      "attribution": "Chadwick Baseball Bureau Persons Register"
+    },
+    {
+      "id": "lahman_csv_redirect",
+      "source_id": "sabr_lahman", "endpoint_ids": ["official_csv_release"], "supports_routes": [], "coverage_claims": [], "proves_exact_issue_time": false,
+      "request": {"url": "https://sabr.box.com/s/y1prhc795jk8zvmelfd3jq7tl389y6cd", "redirect_limit": 0},
+      "response": {"status": 301, "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "http_date": "2026-09-05T00:26:20Z", "redirect": "https://sabr.app.box.com/s/y1prhc795jk8zvmelfd3jq7tl389y6cd"},
+      "fixture": {"note": "Redirect was observed but not followed because the current registry allows only manual official-page download."},
+      "attribution": "SABR Lahman Baseball Database"
+    },
+    {
+      "id": "open_meteo_single_run",
+      "source_id": "open_meteo", "endpoint_ids": ["single_forecast_run"], "supports_routes": [], "coverage_claims": [{"dataset": "issued_weather_runs", "seasons": [2026], "levels": ["MLB/MiLB venue coordinates"]}], "proves_exact_issue_time": false,
+      "request": {"url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=32.7513&longitude=-97.0825&hourly=temperature_2m,wind_speed_10m&models=gfs_seamless&run=2026-07-10T00:00&forecast_days=1", "redirect_limit": 0},
+      "response": {"status": 200, "bytes": 1003, "sha256": "5d4d01f9ab869b7bfc5d62c5649d90c896a3161e308fc85f4a89b3ceb6cb1864", "http_date": "2026-09-05T00:27:02Z", "redirect": null},
+      "fixture": {"requested_coordinates": [32.7513, -97.0825], "returned_hours": 24, "first_valid_time": "2026-07-10T00:00", "run_initialization": "2026-07-10T00:00", "warning": "run initialization is not public availability time"},
+      "attribution": "Weather data by Open-Meteo.com (CC BY 4.0)"
+    }
+  ]
+}

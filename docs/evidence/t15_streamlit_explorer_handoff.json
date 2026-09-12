@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "task": "T15",
+  "status": "FINAL STABLE",
+  "depends_on": "T14",
+  "service_contract": "AnalysisReadService direct calls; no HTTP loopback, ingestion, training, source fetch, or canonical write",
+  "workspace": {
+    "default_snapshot": "CURRENT resolved once and explicitly pinned to data-pilot-2026-09-05-86a856ec09ee",
+    "default_organization": "Texas Rangers",
+    "default_team": "Texas Rangers",
+    "default_level": "MLB",
+    "canonical_level_options": ["MLB", "AAA", "AA", "High-A", "Single-A", "Rookie"],
+    "shared_filters": ["snapshot", "organization", "team/affiliate", "level"],
+    "watchlist_path": "<platform-root>/analyst-state/watchlist.json",
+    "watchlist_is_canonical": false
+  },
+  "loaded_snapshot_behavior": "Every page displays metadata.data_window separately from publication and evidence-freeze timestamps. The accepted current release contains observed 2025 windows and September 2026 release evidence.",
+  "journey_evidence": {
+    "affiliate_drillthrough": "Chicago White Sox -> AAA -> Charlotte Knights -> Bryan Ramos -> player dossier",
+    "comparison": "Two actual rostered Rangers are selected and their returned descriptive split rows are asserted",
+    "readable_identity": "Leaderboard, comparison table, and chart use names from the checksum-verified people registry in the same pinned release; canonical person IDs remain in rows and CSV exports",
+    "sample_semantics": "The summed observed_game_count is explicitly labeled player-game observations summed across players, not unique games",
+    "parks": "Verified generic configuration catalogue; organization/team/level filters are explicitly out of scope and fitted effects are unsupported",
+    "exports": "Displayed page limit and offset are passed unchanged to service.export; CSV person IDs are asserted equal to displayed table person IDs",
+    "states": ["empty search", "missing publication", "stale coverage", "unsupported filter"],
+    "snapshot_propagation": "A second accepted release and White Sox/Charlotte/AAA context are asserted across all five pages"
+  },
+  "owned_files": [
+    {"path": "src/baseball_app/streamlit_app.py", "sha256": "fc44ab2009ce4d76973f1c95b4c278b7774ab100167d3947a0778b3e13cd6a96"},
+    {"path": "tests/app/test_explorer.py", "sha256": "4f9fdec99accfcf6429884056c7d6c32e760617c0d26c33835743e1ab66b87db"},
+    {"path": "tests/app/test_saved_state.py", "sha256": "5b7b4a616af3d0365b0cad8fea1dce7407a1dbb5db7567605ea268b10111f4d7"},
+    {"path": "README.md", "sha256": "0e440a66dc1d6e0457109785a0239bf977f4eb6245456e52b2ddd812aed00a3e"}
+  ],
+  "verification": {
+    "task_command": ".venv/bin/python -m pytest tests/app/test_explorer.py tests/app/test_saved_state.py -q",
+    "task_result": "8 passed",
+    "regression_command": ".venv/bin/python -m pytest tests/api/test_analysis.py tests/api/test_snapshot_consistency.py tests/api/test_exports.py -q",
+    "regression_result": "42 passed"
+  },
+  "launch": ".venv/bin/streamlit run src/baseball_app/streamlit_app.py --server.address 127.0.0.1 --server.port 8501",
+  "known_limits": [
+    "The T14 pilot is a bounded retrospective snapshot, not full-season or pregame evidence.",
+    "Park output is configuration-only because the snapshot publishes no fitted park observations.",
+    "A linked single-player dossier omits roster export because the frozen player export contract cannot filter by person_id; search result tables retain exact matching exports."
+  ]
+}

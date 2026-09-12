@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "scope": "Training-readiness auditor implementation and independently verified real bounded/MLB2025 replay mechanics only",
+  "implementation_verdict": "pass",
+  "actual_training_ready": false,
+  "actual_readiness_limitation": "Full 2010\u20132025 MLB/MiLB acquisition, all annual assemblies, actual frozen cohort materialization and accepted training-readiness gate remain pending.",
+  "files": [
+    {
+      "path": "src/baseball_app/training_readiness_audit.py",
+      "sha256": "f0d0f4ae87bf89e4113077a00a089c8b97d2248d837f6b108c0fd3947de78264"
+    },
+    {
+      "path": "tests/audits/test_training_readiness.py",
+      "sha256": "2a3634b5e8d76871e727b9dc31b5138d8e4ae7d9ef2013e721b0352ae1e2f3d3"
+    },
+    {
+      "path": "src/baseball_app/cli.py",
+      "sha256": "f863035cf4d5fac5f6519f2d1974433f0d727f97f3b2840f392970d3155c3156"
+    },
+    {
+      "path": "config/evidence_gates/training-readiness.json",
+      "sha256": "07dc57de07c9befff0d9148992b2428a6a6c977b8fd1692a11970ac70038490b"
+    }
+  ],
+  "independent_review": {
+    "reviewer_role": "Astra kit verifier",
+    "focused_tests_passed": 25,
+    "original_attacks_rejected": [
+      "canonical counts changed with raw unchanged",
+      "final game hidden by unsupported exclusions",
+      "team-filtered schedule as league-wide",
+      "self-declared AAA-only identity without raw enumeration",
+      "missing raw lineage",
+      "omitted charged-pitcher columns via schema projection",
+      "shortened outcome cutoff hiding final games"
+    ],
+    "positive_checks": [
+      "valid synthetic source baseline",
+      "source-proved empty January 2025",
+      "actual August 2025 421 games",
+      "bounded admitted MiLB2010 replay",
+      "actual MLB2025 12-month raw-to-canonical-to-annual and dated identity replay"
+    ]
+  },
+  "annual_mlb_example": {
+    "path": "training/annual/mlb/2025/manifest.json",
+    "sha256": "d26669452c5c24824bc19093e11a7405095d33f3f586ab169f2c78ddd146dd2e"
+  },
+  "regression_suite_before_final_cutoff_fix": {
+    "passed": 537,
+    "warnings": 2
+  },
+  "publication_rules": [
+    "Missing actual input index and report remain insufficient evidence.",
+    "Required annual baselines must all meet frozen support and maturity requirements.",
+    "No current acquisition gap may be substituted with a zero outcome."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "base_registry": "config/sources.yaml",
+  "base_registry_sha256": "b29fa2c7d7bf337e2ac59d13942b1867e2e5b7650bacfd0fff45a004bdf580a4",
+  "historical_identity_config": "config/identity_mappings.t18.v1.json",
+  "historical_identity_config_sha256": "aa0239fc0823f5b18dfd499335851aed578082a35280645dc0a0129b41d3d6b2",
+  "authorization": "previously used sources plus Baseball Savant for this local project; no purchase, credentials, raw redistribution, or access-control bypass",
+  "requested_window": {"first_season": 2010, "last_season": 2025, "game_types_ingested": ["R", "F", "D", "L", "W"], "training_target_game_type": "R"},
+  "lanes": [
+    {"id": "mlb_aggregates_events", "source_id": "mlb_statsapi", "endpoint_ids": ["sports_teams_schedule", "game_feed_boxscore", "rosters_transactions_people"], "required": true},
+    {"id": "milb_aggregates", "source_id": "mlb_statsapi", "endpoint_ids": ["sports_teams_schedule", "game_feed_boxscore", "rosters_transactions_people"], "required": true},
+    {"id": "mlb_tracking_optional", "source_id": "baseball_savant_mlb", "endpoint_ids": ["statcast_csv"], "required": false}
+  ],
+  "process_local_throttles": {
+    "mlb_statsapi": {"requests_per_second": 1, "burst": 1, "maximum_workers": 1},
+    "baseball_savant_mlb": {"requests_per_second": 0.2, "burst": 1, "maximum_workers": 1},
+    "global_acquisition_workers": 1
+  },
+  "batching": {"schedule_window": "calendar_month", "game_batch_size": 25, "restartable": true, "checkpoint_after_validated_response": true},
+  "structural_gaps": [{"dataset": "milb_aggregates", "season": 2020, "state": "structurally_unavailable", "reason": "cancelled_affiliated_season"}],
+  "technical_evidence": [
+    {"kind": "mlb_2010_actual_route_probe", "snapshot_id": "mlb-2010-2010-6d5263454a351955", "manifest_path": "mlb/snapshots/mlb-2010-2010-6d5263454a351955/manifest.json", "manifest_sha256": "810002b65c390327a19230b2fdcf92bbd673404f5597b8bae257309b3dcecfdb", "finding": "one July day, 11 games; route availability only, not annual completeness"},
+    {"kind": "milb_shortseasona_2010_actual_route_probe", "snapshot_id": "milb-2010-2010-d81bc0f01e63d2a8", "manifest_path": "milb/snapshots/milb-2010-2010-d81bc0f01e63d2a8/manifest.json", "manifest_sha256": "a4b77ede260a44bde257a2231273a673cae72e2a55a29cfe423311a7b5af9845", "finding": "one July day, 11 games and 22 unresolved affiliation quarantines; route availability only"}
+    ,{"kind": "milb_shortseasona_2010_identity_bound_replay", "snapshot_id": "milb-2010-2010-9a8b0bc1c36e292e", "manifest_path": "milb/snapshots/milb-2010-2010-9a8b0bc1c36e292e/manifest.json", "manifest_sha256": "01db3a4f7928396b4752dc42f3364766be546a21b486f69b1c822c73ac588f14", "identity_snapshot_id": "identity-2010-262f0f61e1d33922", "identity_manifest_sha256": "72d0d4703b95ea2a6e585f9468a763940c4cbaccc1264d9768a537572f991e1c", "finding": "one July day, 11 games, 22 teams, 963 population rows, no incomplete rows or quarantine; bounded-window evidence only"}
+    ,{"kind": "milb_shortseasona_2019_identity_bound_replay", "snapshot_id": "milb-2019-2019-e4e385911ca7f2ba", "manifest_path": "milb/snapshots/milb-2019-2019-e4e385911ca7f2ba/manifest.json", "manifest_sha256": "98f2e98de1d5c0d4cdb18dc93893484e2670b834c6322823313b83b50ab559eb", "identity_snapshot_id": "identity-2019-ebcb4551a0467382", "identity_manifest_sha256": "6335898fea78a68341c2a9186be4098c20788776beb046c9aa7615091ff14805", "finding": "one July day, 11 games, 22 teams, 1212 population rows, no incomplete rows or quarantine; bounded-window evidence only"}
+  ]
+}

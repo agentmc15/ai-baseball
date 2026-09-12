@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "task": "T14",
+  "publication": "data-pilot-2026-09-05-86a856ec09ee",
+  "publication_root": "var/mlb-platform/publications/phase02",
+  "temporal_semantics": "retrospective observed results; publication time is not pregame availability",
+  "observed_windows": {
+    "mlb": ["2025-07-07", "2025-07-13"],
+    "milb": ["2025-07-10", "2025-07-10"],
+    "historical_mlb": ["2019-07-08", "2019-07-14"]
+  },
+  "diagnostic_manifests_excluded": [
+    "mlb_cutoff_probe_manifest",
+    "milb_cutoff_probe_manifest"
+  ],
+  "owned_files": [
+    {"path": "src/baseball_app/read_service.py", "sha256": "4776b44b19af6dc3c400f22babe1d69a91359cf6f6ef4bab9f28631d3a188485"},
+    {"path": "src/baseball_app/api.py", "sha256": "6b2f2d09a66f49e1657da8c1d779369c6b4ab1b0dda0d3c211ac3eabfc4b20e8"},
+    {"path": "tests/api/test_analysis.py", "sha256": "6d1a1cab4e31476eda26fda31cef7eb9b904ab1def69fa4f76b58e102a3426d0"},
+    {"path": "tests/api/test_snapshot_consistency.py", "sha256": "c9a1fe9cd2435445b07fad5fa7122e780bbfcf9a89e6bcf24dcd6360b38f30bd"},
+    {"path": "tests/api/test_exports.py", "sha256": "f1a29b222dede401ee3ff955196fabc2bddf830c35f821d49babbb8078b210a3"},
+    {"path": "docs/api.md", "sha256": "76de6908c8dcebccb5515c91d1cdc3375374a4d30f94f935cab342ecc5b6efd4"}
+  ],
+  "verification": {
+    "task_command": ".venv/bin/python -m pytest tests/api/test_analysis.py tests/api/test_snapshot_consistency.py tests/api/test_exports.py -q",
+    "task_result": "42 passed",
+    "full_suite_command": ".venv/bin/python -m pytest -q",
+    "full_suite_result": "321 passed",
+    "foundation_gate": "pass",
+    "data_pilot_gate": "pass",
+    "diff_check": "pass"
+  },
+  "negative_coverage": [
+    "invalid identifiers, dates, seasons, hands, filters, and comparison cardinality",
+    "missing, corrupt, stale, quarantined, and empty publication states",
+    "source-manifest and artifact checksum corruption plus root-escaping symlinks",
+    "MLB versus MiLB no-data coverage and team-plus-hand row isolation",
+    "network prohibition and unchanged canonical source hashes",
+    "JSON/CSV row, filter, pagination, metadata, lineage, units, and coverage parity",
+    "durable publication time separated from evidence freeze time and audit-window-derived identity defaults"
+  ]
+}

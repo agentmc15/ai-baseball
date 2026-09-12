@@ -1,0 +1,47 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+{
+  "added_lineages": 0,
+  "added_observations": 0,
+  "added_rows": 0,
+  "changed_rows": 4187,
+  "new_no_play_lineages": 0,
+  "new_no_play_observations": 0,
+  "new_rows": 12067,
+  "no_play_raw_exact": true,
+  "old_rows": 12068,
+  "removed_lin_no_play": 7143,
+  "removed_lin_played": 0,
+  "removed_lineages": 7143,
+  "removed_obs_no_play": 7143,
+  "removed_obs_played": 0,
+  "removed_obs_sources": {
+    "game_result": 7143
+  },
+  "removed_observations": 7143,
+  "removed_row_summary": [
+    {
+      "all_no_play": true,
+      "key": [
+        "person-0a921cf6-26f2-5a6a-a4a8-e860fb82e163",
+        "team-120549e1-4e44-56fe-b09a-3688a03dc97d",
+        2025
+      ],
+      "observations": 1,
+      "population_sources": [
+        "game_result"
+      ],
+      "raw_games": [
+        "game:mlb_statsapi:781558"
+      ]
+    }
+  ],
+  "removed_rows": 1,
+  "scalar_changes": {
+    "observation_date": 4
+  },
+  "unique_no_play_raw": 119,
+  "unique_removed_raw": 119
+}

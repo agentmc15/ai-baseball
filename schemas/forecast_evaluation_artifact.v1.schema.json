@@ -1,0 +1,436 @@
+{
+  "$defs": {
+    "CategoryResult": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_score": {
+          "title": "Baseline Score",
+          "type": "number"
+        },
+        "challenger_score": {
+          "title": "Challenger Score",
+          "type": "number"
+        },
+        "outcome": {
+          "enum": [
+            "pass",
+            "regression",
+            "insufficient_support"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "support": {
+          "minimum": 1,
+          "title": "Support",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "support",
+        "outcome",
+        "baseline_score",
+        "challenger_score"
+      ],
+      "title": "CategoryResult",
+      "type": "object"
+    },
+    "EvaluationDecision": {
+      "enum": [
+        "winner",
+        "tie",
+        "loss",
+        "insufficient_support"
+      ],
+      "title": "EvaluationDecision",
+      "type": "string"
+    },
+    "IntervalDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_coverage": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Baseline Coverage",
+          "type": "number"
+        },
+        "baseline_width": {
+          "minimum": 0.0,
+          "title": "Baseline Width",
+          "type": "number"
+        },
+        "challenger_coverage": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Challenger Coverage",
+          "type": "number"
+        },
+        "challenger_coverage_interval": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Challenger Coverage Interval"
+        },
+        "challenger_width": {
+          "minimum": 0.0,
+          "title": "Challenger Width",
+          "type": "number"
+        },
+        "challenger_width_interval": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Challenger Width Interval"
+        },
+        "independent_clusters": {
+          "minimum": 1,
+          "title": "Independent Clusters",
+          "type": "integer"
+        },
+        "nominal": {
+          "title": "Nominal",
+          "type": "integer"
+        },
+        "predicted_interval_mass": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Predicted Interval Mass",
+          "type": "number"
+        },
+        "predicted_interval_mass_interval": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Predicted Interval Mass Interval"
+        },
+        "support": {
+          "minimum": 1,
+          "title": "Support",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "nominal",
+        "baseline_coverage",
+        "challenger_coverage",
+        "baseline_width",
+        "challenger_width",
+        "predicted_interval_mass",
+        "support",
+        "independent_clusters",
+        "challenger_coverage_interval",
+        "challenger_width_interval",
+        "predicted_interval_mass_interval"
+      ],
+      "title": "IntervalDiagnostic",
+      "type": "object"
+    },
+    "MetricResult": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "positive_infinity",
+              "type": "string"
+            }
+          ],
+          "title": "Baseline"
+        },
+        "challenger": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": "positive_infinity",
+              "type": "string"
+            }
+          ],
+          "title": "Challenger"
+        },
+        "confidence_high": {
+          "title": "Confidence High",
+          "type": "number"
+        },
+        "confidence_low": {
+          "title": "Confidence Low",
+          "type": "number"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "paired_difference": {
+          "title": "Paired Difference",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "baseline",
+        "challenger",
+        "paired_difference",
+        "confidence_low",
+        "confidence_high"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    },
+    "SubgroupResult": {
+      "additionalProperties": false,
+      "properties": {
+        "categories": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CategoryResult"
+          },
+          "title": "Categories",
+          "type": "object"
+        },
+        "minimum_support": {
+          "minimum": 1,
+          "title": "Minimum Support",
+          "type": "integer"
+        },
+        "outcome": {
+          "enum": [
+            "pass",
+            "regression",
+            "insufficient_support"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "support": {
+          "minimum": 0,
+          "title": "Support",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "support",
+        "minimum_support",
+        "outcome"
+      ],
+      "title": "SubgroupResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "baseline_model_id": {
+      "title": "Baseline Model Id",
+      "type": "string"
+    },
+    "baseline_row_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Baseline Row Ids",
+      "type": "array"
+    },
+    "calibration_evidence": {
+      "title": "Calibration Evidence",
+      "type": "object"
+    },
+    "calibration_ok": {
+      "title": "Calibration Ok",
+      "type": "boolean"
+    },
+    "challenger_model_id": {
+      "title": "Challenger Model Id",
+      "type": "string"
+    },
+    "challenger_row_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Challenger Row Ids",
+      "type": "array"
+    },
+    "cluster_unit": {
+      "enum": [
+        "player",
+        "game",
+        "season",
+        "organization"
+      ],
+      "title": "Cluster Unit",
+      "type": "string"
+    },
+    "cohort_id": {
+      "title": "Cohort Id",
+      "type": "string"
+    },
+    "cohort_size": {
+      "minimum": 1,
+      "title": "Cohort Size",
+      "type": "integer"
+    },
+    "decision": {
+      "$ref": "#/$defs/EvaluationDecision"
+    },
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "evaluation_id": {
+      "title": "Evaluation Id",
+      "type": "string"
+    },
+    "evaluation_input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evaluation Input Sha256",
+      "type": "string"
+    },
+    "final_holdout_accessed": {
+      "title": "Final Holdout Accessed",
+      "type": "boolean"
+    },
+    "fit_cutoff": {
+      "format": "date-time",
+      "title": "Fit Cutoff",
+      "type": "string"
+    },
+    "fold_id": {
+      "title": "Fold Id",
+      "type": "string"
+    },
+    "horizon": {
+      "title": "Horizon",
+      "type": "string"
+    },
+    "interval_diagnostics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/IntervalDiagnostic"
+      },
+      "title": "Interval Diagnostics",
+      "type": "array"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/MetricResult"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "population_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Population Fingerprint",
+      "type": "string"
+    },
+    "preregistration_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Preregistration Sha256",
+      "type": "string"
+    },
+    "readiness_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Readiness Manifest Sha256",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "spec_id": {
+      "title": "Spec Id",
+      "type": "string"
+    },
+    "subgroup_results": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SubgroupResult"
+      },
+      "title": "Subgroup Results",
+      "type": "object"
+    },
+    "tuning_after_holdout": {
+      "default": false,
+      "title": "Tuning After Holdout",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "evaluation_id",
+    "spec_id",
+    "preregistration_sha256",
+    "cohort_id",
+    "cohort_size",
+    "baseline_model_id",
+    "challenger_model_id",
+    "population_fingerprint",
+    "baseline_row_ids",
+    "challenger_row_ids",
+    "fold_id",
+    "horizon",
+    "readiness_manifest_sha256",
+    "evaluation_input_sha256",
+    "fit_cutoff",
+    "evaluated_at",
+    "final_holdout_accessed",
+    "metrics",
+    "decision",
+    "reason",
+    "cluster_unit",
+    "calibration_ok",
+    "subgroup_results"
+  ],
+  "title": "EvaluationArtifact",
+  "type": "object"
+}

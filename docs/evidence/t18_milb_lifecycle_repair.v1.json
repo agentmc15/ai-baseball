@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "provenance": "real",
+  "repair_id": "milb_strict_linked_schedule_lifecycle",
+  "previous_repair": {
+    "path": "docs/evidence/t18_historical_classification_repair.json",
+    "sha256": "6130979a49402263b282a6d2e7b71c3ffc2d3de81f33e26df50534c696f5bc72"
+  },
+  "accepted_code_predecessor_proof": {
+    "path": "reports/audits/data-pilot-current-code-revalidation.v4.json",
+    "sha256": "51e0ccfb65c8d0e5fb65ecbee731eb092f0c72733ae627f0803645288352edfb",
+    "files": [
+      {
+        "path": "src/milb_engine/ingest.py",
+        "previous_sha256": "6a8d3a44e8294752d03275f526a7d38861e81c37e6650f0aefdcb797ef22bc40",
+        "current_sha256": "dec9aa0def763894f3b651479f3a79d3c017f5672eed2ee5f52502a4b851cbed"
+      },
+      {
+        "path": "src/milb_engine/statsapi_milb.py",
+        "previous_sha256": "2a22d3201ab351d3e72187fdb6f5b6adff3a05ec0c45bef69c9ff02346a0068d",
+        "current_sha256": "38fa16d77544d69031ed0b45a4ffdcfcf01796fce9fc6bc77616f1a35167fc5d"
+      }
+    ]
+  },
+  "tests": {
+    "path": "tests/ingest/test_milb_lifecycle_repair.py",
+    "sha256": "52a66e15ecf777f53157d91ccca627cddb24463c7c2a40793112ec2f518d7b56",
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest tests/ingest/test_milb_lifecycle_repair.py tests/ingest/test_milb.py tests/ingest/test_milb_pilot_repairs.py tests/ingest/test_milb_population.py tests/ingest/test_milb_workflow.py -q",
+    "passed": 40,
+    "coverage": [
+      "exact typed game, season, GUID, sport, game type, away-team and home-team identities",
+      "identical-row deduplication with all raw source references retained",
+      "postponed to final, cancelled and completed-early lifecycle tails",
+      "multi-hop postponement and final-to-final explicit resume chains",
+      "permutation-stable selection",
+      "unlinked mutations, branches, cycles, conflicting finals and in-window missing successors fail closed",
+      "monthly future successor is typed lifecycle pending and does not fetch a boxscore"
+    ]
+  },
+  "source_snapshot": {
+    "attempt_id": "f6add8b81e1741d0825643f3d3ef125d",
+    "attempt_stderr_path": "training/acquisition/milb/2025-04/attempts/f6add8b81e1741d0825643f3d3ef125d/stderr.txt",
+    "prior_error": "MiLB ingestion failed: conflicting duplicate schedule game 781381",
+    "metadata_path": "raw/mlb_statsapi/2026/09/05/ee/ee93711a31b492a3a48768622665f1e66d4922343cd8b426fbff8fc280524514.49f60e579e0e0bbd8029.json",
+    "metadata_sha256": "1f9c2285f75a345e0d63b39dbda01381e20c67f84339a11dcb971fcf7e8afa9d",
+    "payload_path": "raw/mlb_statsapi/2026/09/05/ee/ee93711a31b492a3a48768622665f1e66d4922343cd8b426fbff8fc280524514.bin.gz",
+    "compressed_payload_sha256": "057e705a00e4f131f83f6a8644de4a1cef54237cbb638a01cd0ec99563cd426a",
+    "source_payload_sha256": "ee93711a31b492a3a48768622665f1e66d4922343cd8b426fbff8fc280524514",
+    "source_payload_bytes": 556974,
+    "request_url": "https://statsapi.mlb.com/api/v1/schedule?sportId=11&startDate=2025-04-01&endDate=2025-04-30&gameType=R%2CF%2CD%2CL%2CW"
+  },
+  "source_rule": {
+    "identity": "All identity values and their source types must agree; numeric-looking strings are never coerced.",
+    "deduplication": "Byte-equivalent canonical JSON schedule rows collapse to one lifecycle node while retaining every source reference.",
+    "links": "Every nonidentical row must belong to one connected, acyclic, chronological chain formed only by exact reciprocal rescheduleDate/rescheduledFrom or resumeDate/resumedFrom timestamps.",
+    "selection": "The unique chain tail is selected. Played-terminal evidence requires a played detailed state and source terminal code F or O; abstract Final alone cannot make Postponed or Suspended played-terminal.",
+    "rejection": "Identity conflict, unlinked mutation, branch, cycle, nonchronological link, ambiguous reciprocal link, or missing expected in-window successor is a source error.",
+    "non_fitting": "Descriptions, scores, box totals, row order and requested counts do not select a lifecycle state."
+  },
+  "actual_april_cached_selection": {
+    "schedule_rows": 422,
+    "unique_game_pks": 394,
+    "nonidentical_duplicate_groups": 27,
+    "duplicate_extra_occurrences": 28,
+    "lifecycle_evidence_rows": 33,
+    "identity_conflicts": 0,
+    "link_conflicts": 0,
+    "selected_status_counts": {
+      "Final": 378,
+      "Completed Early": 4,
+      "Cancelled": 5,
+      "Postponed": 7
+    },
+    "duplicate_game_pks": [
+      779873,
+      780024,
+      780249,
+      780322,
+      780327,
+      780398,
+      780406,
+      780472,
+      780478,
+      780636,
+      780637,
+      780703,
+      780712,
+      780849,
+      780852,
+      780924,
+      781006,
+      781014,
+      781071,
+      781081,
+      781152,
+      781223,
+      781381,
+      781604,
+      781612,
+      781753,
+      781755
+    ],
+    "lifecycle_shapes": {
+      "Postponed->Final": 22,
+      "Postponed->Completed Early": 1,
+      "Postponed->Cancelled": 1,
+      "Postponed->Postponed": 1,
+      "Final->Final via resume": 1,
+      "Postponed->Postponed->Final": 1
+    }
+  },
+  "affected_example": {
+    "game_pk": 781381,
+    "game_guid": "2dfd7ad8-7e4c-471c-a63d-310a3651ce1e",
+    "season": "2025",
+    "game_type": "R",
+    "away_team_id": 451,
+    "home_team_id": 484,
+    "origin": {
+      "game_date": "2025-04-02T22:35:00Z",
+      "status": "Postponed",
+      "reason": "Rain",
+      "reschedule_date": "2025-04-03T16:35:00Z"
+    },
+    "successor": {
+      "game_date": "2025-04-03T16:35:00Z",
+      "status": "Final",
+      "rescheduled_from": "2025-04-02T22:35:00Z",
+      "away_score": 6,
+      "home_score": 7
+    },
+    "selected_status": "Final"
+  },
+  "lifecycle_pending": [
+    {
+      "game_pk": 780023,
+      "reason": "lifecycle_successor_outside_requested_window",
+      "expected_successor_at": "2025-05-01T16:10:00Z"
+    },
+    {
+      "game_pk": 780549,
+      "reason": "lifecycle_successor_outside_requested_window",
+      "expected_successor_at": "2025-06-12T22:10:00Z"
+    },
+    {
+      "game_pk": 780632,
+      "reason": "lifecycle_successor_outside_requested_window",
+      "expected_successor_at": "2025-05-07T21:10:00Z"
+    },
+    {
+      "game_pk": 781073,
+      "reason": "lifecycle_successor_outside_requested_window",
+      "expected_successor_at": "2025-06-12T17:38:00Z"
+    },
+    {
+      "game_pk": 781302,
+      "reason": "lifecycle_successor_outside_requested_window",
+      "expected_successor_at": "2025-05-15T17:13:00Z"
+    },
+    {
+      "game_pk": 781453,
+      "reason": "lifecycle_successor_outside_requested_window",
+      "expected_successor_at": "2025-05-01T21:10:00Z"
+    },
+    {
+      "game_pk": 781604,
+      "reason": "lifecycle_successor_outside_requested_window",
+      "expected_successor_at": "2025-05-01T16:10:00Z"
+    }
+  ],
+  "manifest_interface": {
+    "lifecycle_pending": "sorted list of {game_pk:int, reason:str, expected_successor_at:str, source_refs:list}",
+    "source_ref": "exact metadata_path, payload_sha256, source_revision and request_scope values from a source_lineages schedule record",
+    "lifecycle_pending_count": 7,
+    "generic_incomplete_count_for_pending_only": 0,
+    "completeness_status_with_pending": "incomplete",
+    "lifecycle_artifact": "lifecycle.json retains every nonidentical chain and every pending tail with canonical row hashes, statuses, explicit links and raw source references",
+    "annual_resolution": "A full-season replay must select each monthly pending game exactly once; unresolved annual lifecycle pending remains incomplete. Terminal no-play tails remain normalized game rows and are not exclusions."
+  },
+  "replay": {
+    "status": "complete_bounded_game_integration",
+    "snapshot_id": "milb-2025-2025-c8f0b575ee23ee3f",
+    "manifest_path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/manifest.json",
+    "manifest_sha256": "01d9e78c2d07513a3bcbfe350806bb5f9162436cfaee47ef614f0c7ee6ca8ce5",
+    "game_pks": [
+      781381
+    ],
+    "games": 1,
+    "incomplete_count": 0,
+    "quarantine_count": 0,
+    "lifecycle_pending_count": 0,
+    "lifecycle_evidence_count": 1,
+    "request_scope": {
+      "cutoff": "2025-12-31",
+      "end_date": "2025-04-30",
+      "game_pks": [
+        781381
+      ],
+      "identity_inputs": [
+        {
+          "byte_count": 98362,
+          "kind": "accepted_affiliations",
+          "path": "/Users/michaelcave/Developer/reposV2/rangers-ai/var/mlb-platform/identity/snapshots/identity-2025-a6bccf719013bad6/affiliations.json",
+          "sha256": "f8304440c1e346677dcfa9cd5a05ebbb3ad4ddcc1c6818b4061369e9cc453bb0"
+        },
+        {
+          "byte_count": 6246,
+          "kind": "accepted_organizations",
+          "path": "/Users/michaelcave/Developer/reposV2/rangers-ai/var/mlb-platform/identity/snapshots/identity-2025-a6bccf719013bad6/organizations.json",
+          "sha256": "5f44b18917747dbbd091fccedf8802799c7aea34006dab76f16a94ce88fabb49"
+        },
+        {
+          "byte_count": 1816,
+          "kind": "historical_level_mapping",
+          "path": "/Users/michaelcave/Developer/reposV2/rangers-ai/config/identity_mappings.t18.v1.json",
+          "sha256": "aa0239fc0823f5b18dfd499335851aed578082a35280645dc0a0129b41d3d6b2"
+        }
+      ],
+      "include_rosters": true,
+      "lifecycle_resolution_basis": "strict_linked_source_lifecycle",
+      "outcome_cutoff": "2025-12-31",
+      "schedule_selection_basis": "source_schedule_bucket",
+      "seasons": [
+        2025
+      ],
+      "sport_ids": [
+        11
+      ],
+      "start_date": "2025-04-01",
+      "team_ids": null
+    },
+    "artifacts": [
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/team.parquet",
+        "row_count": 30,
+        "sha256": "685573ab335d10f094d231c40ab6842f355e87a513e618bbcb5234ba8e766adb",
+        "table": "team"
+      },
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/game.parquet",
+        "row_count": 1,
+        "sha256": "b4578c865e28a1f73cee8fa838e9ac4491a1af56eb4ebc6176ddc8731030df43",
+        "table": "game"
+      },
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/team_game.parquet",
+        "row_count": 2,
+        "sha256": "205d095fd781387f237c47ba5f622ad1cf71245ea8721b1e282f29fb1fcb1599",
+        "table": "team_game"
+      },
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/player_game_batting.parquet",
+        "row_count": 21,
+        "sha256": "d3678729f14c0c80ef27bbd9d141b1407b07346cf12b355fa72596a951232441",
+        "table": "player_game_batting"
+      },
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/player_game_pitching.parquet",
+        "row_count": 10,
+        "sha256": "d349abf394e62cc18ac97b284de0cf0bbe367d8c439a0409b18d104dd27668f7",
+        "table": "player_game_pitching"
+      },
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/player_season_batting.parquet",
+        "row_count": 21,
+        "sha256": "1b5d116cd3f9fccce12abbcf347f07db5308dd456c32131ee4fe850408ba18b4",
+        "table": "player_season_batting"
+      },
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/player_season_pitching.parquet",
+        "row_count": 10,
+        "sha256": "9fd93eff7b59184610ea9e2aa4519053ca7d54f599aa7e4db6a7643e18eab735",
+        "table": "player_season_pitching"
+      },
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/population.parquet",
+        "row_count": 2331,
+        "sha256": "3793ee48f01b0ffcd5ea93542df0a08033b98279630af610f999d5a2e292af57",
+        "table": "population"
+      },
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/coverage.json",
+        "row_count": 30,
+        "sha256": "e1a25ef464d799e65459ed0fe2db5777b8edf68c6012792cc23b0b22d2c836be"
+      },
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/quarantine.json",
+        "row_count": 0,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/incomplete.json",
+        "row_count": 0,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "path": "milb/snapshots/milb-2025-2025-c8f0b575ee23ee3f/lifecycle.json",
+        "row_count": 1,
+        "sha256": "e4e68202c38d7e3b076caa6566019afcba56a5e7f460e0ebceb4ee80bcec1add"
+      }
+    ],
+    "limitation": "One selected rescheduled game; not full-April collection or annual readiness."
+  },
+  "limits": [
+    "No network request or ingest was performed by this repair worker.",
+    "The cached proof runs schedule validation and lifecycle selection only.",
+    "The historical repair report and immutable raw source artifact remain unchanged.",
+    "Driver and annual assembly behavior are owned and verified separately.",
+    "Parent acquired and verified the bounded example separately; the full-April and annual proofs remain pending."
+  ]
+}

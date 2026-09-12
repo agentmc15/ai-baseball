@@ -1,0 +1,104 @@
+{
+  "fixture_contract_version": "1.0.1",
+  "created_at": "2026-09-05T00:00:00Z",
+  "purpose": "Frozen independent baseball, missingness and point-in-time test evidence authored before domain implementation.",
+  "network_required": false,
+  "hash_algorithm": "sha256",
+  "hash_scope": "Exact bytes of every listed file relative to this manifest's directory; manifest.json is intentionally excluded to avoid a circular digest.",
+  "files": [
+    {
+      "path": "synthetic/entities.json",
+      "sha256": "1ed3fd37e4bd29fa871bce0c67c590990ae9b2584c5a8c281d2cbf6bcaf27e82",
+      "provenance": {"kind": "synthetic_adversarial", "author": "T03 independent test author", "source": null},
+      "immutable_for_dependents": true
+    },
+    {
+      "path": "synthetic/games.json",
+      "sha256": "938869046e9adca7b9d1dd10ea47e965dbc515c481881ce1f8ae9866ff31131d",
+      "provenance": {"kind": "synthetic_adversarial", "author": "T03 independent test author", "source": null},
+      "immutable_for_dependents": true
+    },
+    {
+      "path": "synthetic/tracking.json",
+      "sha256": "1d710a29d45b5fc463fd29ced58de9c25f7c9f1c726f496180d459e05ee155c6",
+      "provenance": {"kind": "synthetic_adversarial", "author": "T03 independent test author", "source": null},
+      "immutable_for_dependents": true
+    },
+    {
+      "path": "synthetic/temporal.json",
+      "sha256": "61a408cf94bbeef6866fdad4dfafb1c428687a8d39012d25ddc4d1cf0c517f3f",
+      "provenance": {"kind": "synthetic_adversarial", "author": "T03 independent test author", "source": null},
+      "immutable_for_dependents": true
+    },
+    {
+      "path": "source_samples/t02_probe_samples.json",
+      "sha256": "a9c2d1a73c94feddbeaabb9f47f818a9d8c48d4e544654b4a4d9b5c753193c1b",
+      "provenance": {"kind": "tiny_permitted_source_sample", "author": "T02 data-source scout; copied by T03", "source": "tests/fixtures/sources/probe_evidence.json", "audit_id": "source-admission-2026-09-05"},
+      "immutable_for_dependents": true
+    }
+  ],
+  "expected": {
+    "entities": {
+      "organizations": 2,
+      "people": 7,
+      "distinct_people_named_jordan_lee": 2,
+      "two_way_people": ["person-two-way"],
+      "switch_hitters": ["person-jl-hitter", "person-two-way"],
+      "nondebutants": ["person-nondebut", "person-incomplete"],
+      "historic_affiliate_changes": 2,
+      "trade_events": 1,
+      "rehab_events": 2,
+      "release_events": 1,
+      "reentry_events": 1
+    },
+    "games": {
+      "raw_team_game_fetches": 8,
+      "canonical_games": 4,
+      "doubleheader_games": 2,
+      "suspended_games": 1,
+      "raw_fetched_event_references": 16,
+      "canonical_batting_events": 8,
+      "batting_totals": {"pa": 8, "ab": 5, "h": 3, "hr": 1, "bb": 2, "so": 1, "sf": 1, "tb": 7, "rbi": 3},
+      "pitching_outs": 24,
+      "pitching_outs_by_line": {"pitch-line-1": 17, "pitch-line-2": 3, "pitch-line-3": 4},
+      "switch_side_pairs": [["R", "L"], ["L", "R"]]
+    },
+    "temporal": {
+      "feature_cutoff": "2026-07-01T12:00:00Z",
+      "eligible_observation_ids": ["feature-original"],
+      "ineligible_by_reason": {
+        "available_after_cutoff": ["feature-late-revision"],
+        "event_after_cutoff": ["feature-future-poison"],
+        "availability_unknown": ["feature-unknown-publication"]
+      },
+      "mature_label_ids": ["label-mature-one-year", "label-nondebut-zero", "label-reentry-observed"],
+      "immature_label_ids": ["label-multiyear-crosses-fit", "label-incomplete-followup"],
+      "elapsed_but_incomplete_follow_up_label_ids": ["label-incomplete-followup"],
+      "genuine_zero_label_ids": ["label-nondebut-zero"],
+      "absent_data_label_ids": ["label-multiyear-crosses-fit", "label-incomplete-followup"]
+    },
+    "tracking": {
+      "milb_2020_state": "structurally_unavailable",
+      "milb_2020_observed": 0,
+      "milb_2021_reclassified_level": "Single-A",
+      "uncovered_observation_ids": ["track-missing-1"],
+      "measured_zero_observation_ids": ["track-zero-1"],
+      "pre_2026_plate_reference": "front_of_home_plate",
+      "from_2026_plate_reference": "middle_of_home_plate",
+      "from_2026_zone_definition": "abs_definition"
+    },
+    "source_samples": {
+      "sample_count": 3,
+      "probe_ids": ["statsapi_sports", "savant_mlb_2015", "savant_mlb_2026"]
+    }
+  },
+  "negative_controls": [
+    {"id": "duplicate-event", "mutation": "append a second canonical event with event_id pa-001", "required_error": "duplicate canonical event"},
+    {"id": "decimal-innings", "mutation": "store innings_pitched as decimal 5.2 or make outs disagree with 5.2 notation", "required_error": "pitching workload must use integer outs"},
+    {"id": "future-publication", "mutation": "mark feature-late-revision eligible at the frozen cutoff", "required_error": "available after cutoff"},
+    {"id": "future-feature-poison", "mutation": "mark feature-future-poison eligible at the frozen cutoff", "required_error": "event after cutoff"},
+    {"id": "immature-label", "mutation": "mark label-multiyear-crosses-fit mature at the fit cutoff", "required_error": "label interval crosses fit cutoff"},
+    {"id": "pre-debut-positive-workload", "mutation": "move person-jl-hitter debut to or after the positive label target end", "required_error": "positive MLB workload precedes debut"},
+    {"id": "elapsed-incomplete-follow-up", "mutation": "mark label-incomplete-followup as a mature genuine zero despite follow-up ending before target_end", "required_error": "label follow-up is immature"}
+  ]
+}

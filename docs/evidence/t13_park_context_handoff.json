@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "task": "T13",
+  "role": "Baseball analyst",
+  "provenance": "code_documentation_and_offline_fixture_evidence",
+  "input_contracts": [
+    "tasks/kits/mlb-analysis-platform/PLAN.md:C1-C6",
+    "docs/evidence/t12_baseball_analysis_handoff.json",
+    "docs/legacy_inventory.json",
+    "data/processed/manifest.json"
+  ],
+  "interfaces": [
+    "baseball_core.park.ParkConfiguration",
+    "baseball_core.park.ParkRegistry",
+    "baseball_core.park.roster_on",
+    "baseball_core.park.summarize_contacts",
+    "baseball_core.park.estimate_park_context",
+    "baseball_core.park.ContextValue",
+    "baseball_core.park.observed_context_value",
+    "baseball_core.park.neutralize",
+    "baseball_core.park.apply_park_context",
+    "baseball_core.park.legacy_matched_bins",
+    "baseball_core.park.summarize_legacy_bins",
+    "baseball_core.park.estimate_park_fit",
+    "baseball_core.park.summarize_home_club_visitors",
+    "baseball_core.park.environmental_scenarios"
+  ],
+  "legacy_cutoff": {
+    "query_semantics": "exclusive game_date_lt",
+    "value": "2026-07-10",
+    "latest_observed_game_date": "2026-07-08",
+    "not_a_refresh_date": "2026-09-05"
+  },
+  "method_comparison": {
+    "legacy_mode": "legacy_raw_v1",
+    "legacy_fixture_distance_change_ft": -11.0,
+    "new_mode": "shrunk_leave_out_v1",
+    "new_fixture_raw_difference": 4.0,
+    "new_fixture_opponent_corrected_difference": 4.0,
+    "new_fixture_shrinkage_weight": 0.5,
+    "new_fixture_shrunk_difference": 2.0,
+    "interpretation": "Different fixture populations demonstrate method behavior; no new result is forced to preserve an old sign or conclusion.",
+    "real_legacy_limit": "Stored venue-only Globe Life data cannot identify a leave-venue-out reference, so the legacy result remains reported without fabricating a new adjusted result."
+  },
+  "legacy_globe_life_sector_distance_change_ft": {
+    "LF": -3.3852908277404916,
+    "LCF": -4.575289873525168,
+    "CF": -6.181706471035742,
+    "RCF": -3.845552434456925,
+    "RF": -5.5878529287821275
+  },
+  "owned_files": [
+    {"path": "src/baseball_core/park.py", "sha256": "a57016bfa88aa95ebbdf64bda4b95c3f4a7074aa5e12c14d5a98e704ed29509a"},
+    {"path": "config/parks.json", "sha256": "faa08fac30299b249aed54c5369b45be9c1d7dc54d85292fa2c13224bb681c8d"},
+    {"path": "tests/fixtures/baseball/synthetic/park_context.json", "sha256": "d35352e53d528101b495777f3f906a75a5a31cb622380e9e9668ad5a46d5a0c3"},
+    {"path": "tests/analysis/test_park_context.py", "sha256": "c819d4e2dfeb89d91b14a6aecbb91a88b4e4f1b49f171a7c7e481577ca7e69b6"},
+    {"path": "tests/analysis/test_legacy_regression.py", "sha256": "3bd178540d4b2bc6b9af701d4274e7c45590d90b19356c188a39e5cef7df00b4"},
+    {"path": "tests/analysis/test_era_context.py", "sha256": "fa96096a0ce178b739815b8f4af869034fe56049a80bddc91d6199a37af092dc"},
+    {"path": "docs/park_context.md", "sha256": "3c129cb0f9f8efc5da2a5781474337d580280303a82c35edf71c5cc47c1b23e0"}
+  ],
+  "verification": {
+    "command": "set -eu\n.venv/bin/python -m pytest tests/analysis/test_park_context.py tests/analysis/test_legacy_regression.py tests/analysis/test_era_context.py -q",
+    "exit_code": 0,
+    "result": "13 passed in 0.93s",
+    "full_suite": "279 passed in 23.31s",
+    "legacy_preservation": "baseball_app legacy check passed; preserved source functions and cached real sector outputs used as direct regression oracles",
+    "foundation_gate": "151 artifacts; 7 requirements; zero issues; pass",
+    "data_pilot_gate": "2207 artifacts; 16 requirements; zero issues; pass"
+  },
+  "limits": [
+    "All estimates are descriptive associations, not causal park claims.",
+    "The accepted real pilot and legacy venue-only files do not supply a league-wide fitted T13 estimate; matching and shrinkage are regression-tested on small synthetic evidence.",
+    "Weather and roof are optional interfaces only; no new source was admitted and no weather adjustment was fitted.",
+    "The broad park estimate and any future per-event environmental model require an explicit decomposition to avoid double adjustment."
+  ]
+}

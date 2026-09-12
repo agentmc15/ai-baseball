@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "task": "T12",
+  "role": "Baseball analyst",
+  "provenance": "code_and_offline_fixture_evidence",
+  "repair_run": "bounded-phase03-running-missingness-repair-2026-09-05",
+  "method_sources": [
+    {
+      "name": "FanGraphs Library wOBA",
+      "url": "https://library.fangraphs.com/offense/woba/",
+      "scope": "named formula terms and season-varying weights only; no weights are embedded or admitted without exact publication, availability, and fit timestamps"
+    }
+  ],
+  "input_snapshots": [
+    {
+      "dataset_id": "mlb-2025-2025-7f6669fb4b372a57",
+      "manifest_path": "var/mlb-platform/mlb/snapshots/mlb-2025-2025-7f6669fb4b372a57/manifest.json",
+      "scope": "accepted bounded T11 MLB pilot"
+    },
+    {
+      "dataset_id": "milb-2025-2025-1eef96adedc510d4",
+      "manifest_path": "var/mlb-platform/milb/snapshots/milb-2025-2025-1eef96adedc510d4/manifest.json",
+      "scope": "accepted bounded T11 MiLB pilot"
+    }
+  ],
+  "interfaces": [
+    "baseball_core.metrics",
+    "baseball_core.analysis",
+    "baseball_core.descriptive.CanonicalAnalysisService",
+    "baseball_core.comparables.find_comparables",
+    "mlb_engine.analysis.MlbAnalysisService",
+    "milb_engine.analysis.MilbAnalysisService"
+  ],
+  "owned_files": [
+    {"path": "src/baseball_core/metrics.py", "sha256": "cec421e4162b1ba898da7003be2e8399734974a2cee4dd0f5424af9b27b17630"},
+    {"path": "src/baseball_core/analysis.py", "sha256": "8fb27d29875bd5688b3309dbcbc1308d0cfccaebb5e7d8600a408d6a306833bd"},
+    {"path": "src/baseball_core/comparables.py", "sha256": "28f853bd16c09920a34fd6b232d70c4ac9aca6abcb6df06dcf5c045667c8c518"},
+    {"path": "src/baseball_core/descriptive.py", "sha256": "504193e5272c87f07d54db90555fc28ba8e255c0a3d28123f6c84d7d4407cbda"},
+    {"path": "src/mlb_engine/analysis.py", "sha256": "18ff6226b5ed6c52e6e5199b5b09437a823f05fcfe2d5d539a9483a4251f8f61"},
+    {"path": "src/milb_engine/analysis.py", "sha256": "c55c1ab051659769e63b336cfeffe8070f4b7e14f74a95002360cab783616d30"},
+    {"path": "tests/analysis/test_metrics.py", "sha256": "a46910e87a13a1fc592fcd39274213918fe9d17c8239bd9cc26cc62507c9de8a"},
+    {"path": "tests/analysis/test_splits.py", "sha256": "2b371de857fb08bceaa72c5fb97d795b8b82b4a1f572b86fd298cd9c7af27760"},
+    {"path": "tests/analysis/test_comparables.py", "sha256": "c7ad64fdc4f9287b387199cda8823c6e9e78f13b425f0d31e2d8e41219005b6d"},
+    {"path": "docs/baseball_analysis.md", "sha256": "c689f32d16c0c39a7a8a8940793a0feaead8e7ba4405375e8e4362bd9ac08b25"}
+  ],
+  "verification": {
+    "command": "set -eu\n.venv/bin/python -m pytest tests/analysis/test_metrics.py tests/analysis/test_splits.py tests/analysis/test_comparables.py -q",
+    "exit_code": 0,
+    "test_count": 18,
+    "result": "18 passed",
+    "running_missingness": "SB=0/CS=2 -> 0.0; SB=0/CS=0 -> null zero exposure; SB=3/CS=1 -> 0.75; either missing -> null with partial coverage; mixed complete/partial aggregation remains null and reports complete-row coverage",
+    "full_suite": "266 passed",
+    "foundation_gate": "23 tests passed; 151 artifacts; 7 requirements; zero issues; pass",
+    "data_pilot_gate": "15 tests passed; 2207 artifacts; 16 requirements; zero issues; pass",
+    "real_snapshot_smoke": "pass; handedness service preserved observed PA=18 while runs/RBI remained null"
+  },
+  "limits": [
+    "The accepted pilot is a bounded retrospective window, not full-career or full-season evidence.",
+    "Aggregate batting lacks HBP and IBB, so aggregate OBP and local wOBA remain null.",
+    "No canonical fielding/catching opportunity table is admitted in T11; those families are structurally unavailable.",
+    "MiLB has no admitted plate-appearance or real tracking lane in the pilot, so MiLB handedness and tracking splits are unavailable.",
+    "No provider advanced metric vintage is operationally admitted; WAR, wRC+ and xStats are not synthesized.",
+    "Comparable output is historical descriptive similarity only, with future and unknown-availability observations excluded."
+  ]
+}

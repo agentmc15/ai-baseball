@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "scope": "additive_mlb_event_normalization_prerequisite_repair",
+  "supersedes_prior_handoff": false,
+  "source_rule": {
+    "title": "2025 Official Baseball Rules",
+    "rule": "9.16(h)(1)",
+    "url": "https://mktg.mlbstatic.com/mlb/official-information/2025-official-baseball-rules.pdf",
+    "pdf_pages": "147-148",
+    "printed_pages": "136-137",
+    "application": "A walk completed after a pitching change at 2-0, 2-1, 3-0, 3-1, or 3-2 is charged to the departed pitcher. Other completed outcomes remain charged to the relief pitcher."
+  },
+  "repairs": [
+    {
+      "game_pk": 778519,
+      "trigger": "A walk-off wild pitch ended the game while the batter had a 3-1 count; StatsAPI represented the runner advance as a complete atBat object.",
+      "behavior": "Treat result eventType wild_pitch as runner-only. Preserve the raw event and do not create a zero-valued or synthetic plate appearance.",
+      "live_payload_sha256": "46999e7bd3b1f6ef7f415735ac5d5b4a0c169f9e06caa70339c5d45cf18cae16",
+      "boxscore_payload_sha256": "056015dc992efd94c4dd952b97b60f8c66f9607db867265d32f57939b64dee71",
+      "offline_normalization": {"games": 1, "plate_appearances": 68, "batting_rows": 22, "pitching_rows": 9, "reconciliation": "pass"}
+    },
+    {
+      "game_pk": 778527,
+      "trigger": "Ryan Zeferjahn left during a rain-delayed 3-2 plate appearance; Ben Joyce threw ball four and is the physical matchup pitcher in the final feed.",
+      "behavior": "Keep Joyce in pitcher_person_id and record Zeferjahn separately in charged_pitcher_person_id with Rule 9.16(h)(1) provenance. BF reconciliation uses the charged pitcher when present.",
+      "live_payload_sha256": "eb31d04b71a195acf8b1276c230651c96a93e9335e491d12e00fe0db40a89b50",
+      "boxscore_payload_sha256": "43a737aaa914d636b6a5aec77e05a79d5d65efcc27bd592ccf88bec302c219df",
+      "offline_normalization": {"games": 1, "plate_appearances": 68, "batting_rows": 22, "pitching_rows": 9, "reconciliation": "pass", "departed_pitcher_bf": 3, "relief_pitcher_bf": 2}
+    }
+  ],
+  "implementation": {
+    "files": [
+      {"path": "src/mlb_engine/statsapi_games.py", "prior_t11_sha256": "4310aa61cf2400b35b9a47ee9ba00beba78e7a9c70f3ab444f00d7bd6cb83455", "t18_repair_sha256": "82d803dc25bd3698691729cc8fb83cdd39d542802a69cddc5444afb1008d89d2"},
+      {"path": "src/mlb_engine/game_ingest.py", "prior_t11_sha256": "048c9e4dd4b54a5fd561ce3312bfff7e4ec23cfd00b6dcf1e0a4607780c98c23", "t18_repair_sha256": "aa80f2e02f395cdbf2a052a89732fd110835e6aca131b819b5609352448016ff"}
+    ],
+    "compatibility": "Ordinary datasets retain the prior inferred Parquet schema and bytes. A dataset containing an exceptional inherited-count walk materializes nullable charged_pitcher_person_id and pitcher_charge_rule columns on every row; pitcher_person_id continues to identify the physical matchup pitcher."
+  },
+  "serialization_repair": {
+    "rejected_candidate_snapshot": "mlb-2025-2025-1e6a3619ed5135f6",
+    "finding": "The first ordinary mapping determined the inferred Arrow schema, dropping exceptional keys that appeared only on a later row.",
+    "verification": "A public run_mlb_ingest test writes an ordinary plate appearance before an exceptional inherited-count walk, reloads plate_appearance.parquet, verifies nullable columns plus physical and charged pitcher identities and rule provenance, reruns reconciliation after Arrow round trip, and proves a seeded legacy-schema candidate has a different identity and remains untouched. Exceptional snapshots bind serialization contract mlb_plate_appearance_pitcher_charge_v1; existing Parquet schemas are compared strictly before casting rows."
+  },
+  "focused_test": {
+    "path": "tests/ingest/test_mlb_event_repair.py",
+    "sha256": "c9729ee7741c9b960f1cfa849ba47329249397be1fc872dbaaf3df1b6f138c54",
+    "command": "PYTHONPATH=. .venv/bin/pytest -q tests/ingest/test_mlb_event_repair.py tests/ingest/test_mlb.py tests/ingest/test_mlb_workflow.py tests/ingest/test_mlb_pilot_repairs.py",
+    "result": "24 passed"
+  },
+  "limitations": [
+    "The frozen March payloads were normalized read-only in memory; the monthly snapshot was not overwritten or replayed by this repair worker.",
+    "The prior T07/T11 handoff and raw artifacts remain unchanged.",
+    "This prerequisite repair does not establish whole-T18 training readiness."
+  ]
+}

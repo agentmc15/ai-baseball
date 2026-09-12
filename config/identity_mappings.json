@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "source_id": "mlb_statsapi",
+  "target_season": 2026,
+  "expected_mlb_organizations": 30,
+  "level_rank": {"Rookie": 1, "Single-A": 2, "High-A": 3, "AA": 4, "AAA": 5, "MLB": 6},
+  "sports": [
+    {"sport_id": 1, "level_id": "MLB", "classification": "MLB"},
+    {"sport_id": 11, "level_id": "AAA", "classification": "Triple-A"},
+    {"sport_id": 12, "level_id": "AA", "classification": "Double-A"},
+    {"sport_id": 13, "level_id": "High-A", "classification": "High-A"},
+    {"sport_id": 14, "level_id": "Single-A", "classification": "Single-A"},
+    {"sport_id": 16, "level_id": "Rookie", "classification": "Rookie/complex/DSL"}
+  ],
+  "transaction_rules": [
+    {"category": "trade", "type_codes": ["TR"], "description_contains": ["traded"]},
+    {"category": "rehab_return", "type_codes": [], "description_contains": ["returned from rehab", "rehab assignment ended"]},
+    {"category": "rehab_assignment", "type_codes": [], "description_contains": ["rehab assignment"]},
+    {"category": "option_assignment", "type_codes": ["OPT"], "description_contains": ["optioned"]},
+    {"category": "promotion", "type_codes": [], "description_contains": ["selected the contract", "promoted"]},
+    {"category": "release", "type_codes": ["REL"], "description_contains": ["released"]},
+    {"category": "sign", "type_codes": ["SGN", "SFA"], "description_contains": ["signed"]},
+    {"category": "assignment", "type_codes": ["ASG"], "description_contains": []}
+  ]
+}

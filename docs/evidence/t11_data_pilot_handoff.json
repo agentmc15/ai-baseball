@@ -1,0 +1,169 @@
+{
+  "dataset_ids": [
+    "identity-2026-a9c6071dc64e4fd8",
+    "mlb-2025-2025-7f6669fb4b372a57",
+    "milb-2025-2025-1eef96adedc510d4",
+    "mlb-2019-2019-ac714ec9d0dffb4a",
+    "tracking-mlb-2025-33e247839a688371",
+    "mlb-2025-2025-22c762da7a1d6e5e",
+    "milb-2025-2025-107f50b1bb3e893b"
+  ],
+  "independent_verdict": "pass",
+  "interfaces": [
+    "baseball_app.data_pilot.audit_data_pilot",
+    "baseball_app audit data-pilot",
+    "baseball_app evidence check --gate data-pilot",
+    "var/mlb-platform/publications/phase02/CURRENT.json"
+  ],
+  "limits": [
+    "Bounded retrospective windows; not full seasons, all-history or as-issued evidence.",
+    "Four non-pilot Savant PA crosswalks remain unavailable; both pilot games match.",
+    "MiLB tracking has no real supplied export.",
+    "8231 resolved identities pass the identity screen only, not a model-training or forecast-readiness gate.",
+    "One current and 56 historical unresolved identities remain explicitly excluded.",
+    "Team pitching earned runs and individual pitcher earned runs have distinct scoring definitions."
+  ],
+  "owned_files": [
+    {
+      "path": "src/baseball_app/data_pilot.py",
+      "sha256": "acebc6784ba352ad79dcc9b1166f6beeec62ad3e2495ad74a8d8a60795752dc9"
+    },
+    {
+      "path": "src/baseball_app/cli.py",
+      "sha256": "49d7aa95d90f437431430b95a366da60d2ba3665ba794e0e7d38307fcced9b1d"
+    },
+    {
+      "path": "src/mlb_engine/statsapi_games.py",
+      "sha256": "4310aa61cf2400b35b9a47ee9ba00beba78e7a9c70f3ab444f00d7bd6cb83455"
+    },
+    {
+      "path": "src/mlb_engine/game_ingest.py",
+      "sha256": "048c9e4dd4b54a5fd561ce3312bfff7e4ec23cfd00b6dcf1e0a4607780c98c23"
+    },
+    {
+      "path": "src/milb_engine/statsapi_milb.py",
+      "sha256": "56a46f7e94d74735f8213a1db467eaca7c63f79bea6175633eacd1c0ace7bfc1"
+    },
+    {
+      "path": "src/milb_engine/ingest.py",
+      "sha256": "b2692f0289b5612e9b89d334082fc71ce1d5c7992e3bed6ff19dbfd60b4a961e"
+    },
+    {
+      "path": "tests/audits/test_phase02.py",
+      "sha256": "fbddfe3f014e8389c54b27a310118b9006b7a874193e678ca1851fc4ca1ad1f4"
+    },
+    {
+      "path": "tests/ingest/test_mlb_pilot_repairs.py",
+      "sha256": "8594ed5c34c560c14e4c48e59bf825cf0277f4dee04fa68903211d2c13123ea3"
+    },
+    {
+      "path": "tests/ingest/test_milb_pilot_repairs.py",
+      "sha256": "d7141d7209caaf3ed92a4365e3c9ded1f62b40dada30eae9b73f1b633892b7f4"
+    },
+    {
+      "path": "config/evidence_gates/data-pilot.json",
+      "sha256": "3aed3f073da0b868e87ef0d36d2cda8319a2af28decc3a96a67bd1348ab64a9d"
+    },
+    {
+      "path": "reports/audits/phase02.json",
+      "sha256": "25a3d255a82f46ba5634fa02d85ddfb7fba99bf68193531b4eb2fc76333a6aff"
+    },
+    {
+      "path": "reports/audits/phase02.md",
+      "sha256": "e784e7c77cb2020ef849662ee867c8e0940b6095c1d925081062d861c49c6279"
+    },
+    {
+      "path": "docs/data_pilot.md",
+      "sha256": "1edf7e8823302294e76af09c49fe550910883cfc6fb8e322f0e9875203fde869"
+    },
+    {
+      "path": "docs/mlb_ingest.md",
+      "sha256": "51cc7d178c99d669e19f68376d0176789d21a0e45ae110c0f55ea6f2e4a14a3b"
+    },
+    {
+      "path": "docs/milb_ingest.md",
+      "sha256": "c10f9c25cd8ea32d2d73d092a941d26b2759e5664b35ae7b975762b256283693"
+    }
+  ],
+  "provenance": "real",
+  "publication_pointer": {
+    "manifest_path": "releases/data-pilot-2026-09-05-86a856ec09ee/manifest.json",
+    "manifest_sha256": "2ad6bcc07a968ae1233ee5a52c85a1c0680d349b42826b06852b691c734d5566",
+    "published_at": "2026-09-05T05:30:27.394096Z",
+    "release_id": "data-pilot-2026-09-05-86a856ec09ee",
+    "schema_version": "1.0.0"
+  },
+  "schema_version": "1.0.0",
+  "scope": {
+    "audit_cutoff": "2026-09-05",
+    "historical_window": [
+      "2019-07-08",
+      "2019-07-14"
+    ],
+    "milb_outcome_cutoff": "2025-12-31",
+    "milb_window": [
+      "2025-07-10",
+      "2025-07-10"
+    ],
+    "mlb_outcome_cutoff": "2025-07-13",
+    "mlb_window": [
+      "2025-07-07",
+      "2025-07-13"
+    ],
+    "pilot_organizations": [
+      {
+        "name": "Texas Rangers",
+        "organization_id": "org-0391a06a-644c-5b94-bd5c-f34c1a8d49bf",
+        "role": "default_regression_workspace"
+      },
+      {
+        "name": "Chicago White Sox",
+        "organization_id": "org-6a7b46a5-18d5-5396-8874-dba8466c6770",
+        "role": "contrast",
+        "selection_basis": "Charlotte had uniquely documented 2022 MiLB Savant coverage; affiliate and park contexts differ from Texas."
+      }
+    ],
+    "schedule_window_basis": "source_schedule_bucket",
+    "target_season": 2025,
+    "tracking_window": [
+      "2025-07-12",
+      "2025-07-12"
+    ]
+  },
+  "summary": {
+    "accounted_milb_organization_count": 30,
+    "accounted_mlb_organization_count": 30,
+    "canonical_duplicate_rows": 0,
+    "current_unresolved_identity_count": 1,
+    "expected_milb_coverage_rows": 180,
+    "expected_organization_count": 30,
+    "forecast_eligible_identity_count": 8231,
+    "hard_findings_open": 0,
+    "historical_games": 6,
+    "historical_unresolved_identity_count": 56,
+    "milb_incomplete_records": 0,
+    "milb_normalized_games": 111,
+    "milb_population_rows": 11836,
+    "missing_mlb_organization_count": 0,
+    "mlb_incomplete_records": 0,
+    "mlb_normalized_games": 95,
+    "observed_milb_coverage_rows": 180,
+    "partial_milb_coverage_rows": 0,
+    "pilot_tracking_games": 2,
+    "source_gap_count": 7,
+    "tracking_games": 15,
+    "tracking_gap_games": 4,
+    "tracking_matched_games": 11,
+    "tracking_pitches": 4311,
+    "verified_raw_lineage_count": 1370
+  },
+  "task": "T11",
+  "verification": {
+    "exact_audit_tests": 15,
+    "full_repository_tests": 250,
+    "gate": "data-pilot",
+    "gate_artifact_member_checks": 2207,
+    "gate_requirements": 16,
+    "gate_verdict": "pass"
+  }
+}

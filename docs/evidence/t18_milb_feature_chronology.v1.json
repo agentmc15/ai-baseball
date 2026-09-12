@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "evidence_id": "milb_feature_chronology_v1",
+  "status": "chronology_mechanics_verified_strict_readiness_gap_open",
+  "provenance": "real_retrospective_raw_backed",
+  "training_ready": false,
+  "scope": {
+    "included": "Versioned MiLB final-performance chronology, shared feature/population/context timing, public build/reload binding, legacy v4 fail-closed replay, and readiness audit binding.",
+    "excluded": "Period aggregate dataset integration, model training, T19, kit status, and expanded ordinary-game completion acquisition."
+  },
+  "execution": {
+    "implementation_role": "worker",
+    "implementation_model": "gpt-5.6-sol",
+    "implementation_reasoning_effort": "high",
+    "independent_verification_role": "reviewer",
+    "independent_verification_model": "gpt-5.6-sol",
+    "independent_verification_reasoning_effort": "high",
+    "orchestration_and_final_acceptance_role": "Astra/root",
+    "astra_implementation_recovery_invoked": false
+  },
+  "source_bindings": {
+    "april_snapshot_manifest": {
+      "path": "var/mlb-platform/milb/snapshots/milb-2025-2025-4e934fbfbaba9e63/manifest.json",
+      "sha256": "235a866a2803764caa56aec72ac820cb9b5d96265fdf1089ab84f62e98b2547f"
+    },
+    "partial_three_feed_index": {
+      "path": "var/mlb-platform/training/chronology/sources/95220a17d29e71414ad1591e99c4118957ed800781267c18b1586cc1c1ef12b9.json",
+      "sha256": "95220a17d29e71414ad1591e99c4118957ed800781267c18b1586cc1c1ef12b9"
+    },
+    "all_nine_feed_index": {
+      "path": "var/mlb-platform/training/chronology/sources/04cee5cf97e932abd5ed9f39640ee0b985fcf48e6b45ecd1a20ce452a66edc88.json",
+      "sha256": "04cee5cf97e932abd5ed9f39640ee0b985fcf48e6b45ecd1a20ce452a66edc88"
+    },
+    "acquisition_receipt": {
+      "path": "var/mlb-platform/training/chronology/receipts/93d352812d05cccab8d596d11150c0f97aa095fb582bdf9e26c8d00f2567a26a.json",
+      "sha256": "93d352812d05cccab8d596d11150c0f97aa095fb582bdf9e26c8d00f2567a26a"
+    }
+  },
+  "resolver_replay": {
+    "schema_version": "milb_feature_chronology_v1",
+    "resolver_path": "src/baseball_forecast/chronology.py",
+    "resolver_sha256": "475927a1f06eb72cfa84855cbe4a36d45b404d905443e5d88c3009d4b6ad06a9",
+    "all_nine_result_sha256": "3a8cdc0c470847b49cd56bff314bd8fb36a1a1b0d08f9c1a61dbb41908d7f9b1",
+    "canonical_games": 1410,
+    "clean_actual_completion_games": 6,
+    "clock_anomaly_conservative_boundary_games": 3,
+    "unresolved_resumed_games": 0,
+    "partial_index_unresolved_resumed_games": 6
+  },
+  "resolved_resumed_games": [
+    {"game_pk": 779873, "resolution": "actual_completion_instant", "eligibility_at": "2025-04-23T23:41:42.733Z"},
+    {"game_pk": 781382, "resolution": "actual_completion_instant", "eligibility_at": "2025-04-06T16:32:12.531Z"},
+    {"game_pk": 782094, "resolution": "actual_completion_instant", "eligibility_at": "2025-04-27T18:51:51.927Z"},
+    {"game_pk": 782577, "resolution": "actual_completion_instant", "eligibility_at": "2025-04-25T22:26:02.980Z"},
+    {"game_pk": 784555, "resolution": "source_supported_conservative_boundary", "eligibility_at": "2025-04-12T20:54:43.759Z", "terminal_play_end_at": "2025-04-12T20:54:43.759Z", "nonmonotone_play_end_times": true},
+    {"game_pk": 784683, "resolution": "actual_completion_instant", "eligibility_at": "2025-04-19T18:53:20.673Z"},
+    {"game_pk": 784947, "resolution": "source_supported_conservative_boundary", "eligibility_at": "2025-04-20T01:04:58Z", "terminal_play_end_at": "2025-04-19T23:46:53.748Z", "nonmonotone_play_end_times": true},
+    {"game_pk": 785407, "resolution": "actual_completion_instant", "eligibility_at": "2025-05-21T03:05:05.175Z"},
+    {"game_pk": 788366, "resolution": "source_supported_conservative_boundary", "eligibility_at": "2025-04-28T03:03:20Z", "terminal_play_end_at": "2025-04-27T22:38:38.204Z", "nonmonotone_play_end_times": true}
+  ],
+  "attack_controls": {
+    "game_781382": {
+      "official_date": "2025-04-04",
+      "known_resume_at": "2025-04-06T16:15:00Z",
+      "supported_eligibility_at": "2025-04-06T16:32:12.531Z",
+      "batting_rows": 19,
+      "plate_appearances": 86,
+      "plate_appearances_at_2025_04_05_235959Z": 0
+    },
+    "ordinary_game_780034": {
+      "official_date": "2025-04-01",
+      "known_start_at": "2025-04-02T00:05:00Z",
+      "nominal_exploratory_date_convention": "2025-04-02T23:59:59Z",
+      "batting_rows": 19,
+      "plate_appearances": 67,
+      "plate_appearances_at_2025_04_01_235959Z": 0,
+      "strict_april_2_completion_status": "unsupported_without_authenticated_completion_upper_before_cutoff"
+    }
+  },
+  "strict_source_gap": {
+    "feature_cutoff": "2025-07-01T00:00:00Z",
+    "lookback_days": 1095,
+    "ordinary_performance_games_requiring_completion_sources": 1396,
+    "resolved_feed_backed_games": 9,
+    "no_play_games_requiring_no_performance_completion_source": 5,
+    "reason": "Cached ordinary schedules and boxes lack authenticated UTC completion instants; their scheduled-start to earliest authenticated Final-retrieval intervals straddle the strict window boundary.",
+    "expanded_acquisition_dispatched": false
+  },
+  "compatibility": {
+    "new_milb_contract_schema": "1.1.0",
+    "new_milb_artifact_namespace": "v5",
+    "legacy_contract_schema": "1.0.0",
+    "legacy_artifact_namespace": "v4",
+    "legacy_rule": "Legacy MiLB reload derives schedule-only chronology from already-bound raw snapshot sources and cannot bypass resumed or ordinary interval uncertainty.",
+    "old_snapshots_modified": false,
+    "old_evidence_reports_modified": false,
+    "frozen_t17_modified": false
+  },
+  "implementation_files": [
+    {"path": "src/baseball_forecast/chronology.py", "sha256": "475927a1f06eb72cfa84855cbe4a36d45b404d905443e5d88c3009d4b6ad06a9"},
+    {"path": "src/baseball_forecast/snapshot_inputs.py", "sha256": "ff5cd9a80cd3bf6a0b5a0be64f889b9735073f39a08f62fd20120b35eca5b01d"},
+    {"path": "src/baseball_forecast/pipeline.py", "sha256": "f2c70962d28de9d82fe3937325905f4b0038c6cd08d1bdf02dc1167b8a07d6f5"},
+    {"path": "src/baseball_forecast/datasets.py", "sha256": "f653480e8691bd32e416c6290a6c3d8083d6a954ade60db36f84124ad43583ae"},
+    {"path": "src/baseball_app/training_readiness_audit.py", "sha256": "7c58eb00abcf036fd95d17a30f8516753f5b4a4c65632fd4d50b35575fded98b"}
+  ],
+  "documentation_and_tests": [
+    {"path": "docs/t18_milb_feature_chronology_addendum.md", "sha256": "80b9d08978d9066c6e0142214f8d067f35f5eb38bbeae150262e267d8bc1adf5"},
+    {"path": "tests/features/test_milb_feature_chronology.py", "sha256": "18610343cff9593c7cdce410bd037484dd8dd9269d2a4772a48bf6e84a7d51a2"},
+    {"path": "tests/features/test_asof.py", "sha256": "85b14dadaa967086265fb777d39d00158712ef7907bc001dad263424fed17bad"}
+  ],
+  "verification": {
+    "focused": {
+      "command": ".venv/bin/python -m pytest -q tests/features/test_milb_feature_chronology.py tests/features/test_asof.py",
+      "passed": 26
+    },
+    "chronology_readiness_integration": {
+      "command": ".venv/bin/python -m pytest -q tests/features/test_asof.py tests/features/test_milb_feature_chronology.py tests/features/test_cohort_readiness.py tests/features/test_synthetic_readiness_roundtrip.py tests/audits/test_training_readiness.py",
+      "passed": 62
+    },
+    "full_repository": {
+      "command": ".venv/bin/python -m pytest -q",
+      "passed": 581,
+      "warnings": 2
+    },
+    "compile": {
+      "command": ".venv/bin/python -m py_compile src/baseball_forecast/chronology.py src/baseball_forecast/snapshot_inputs.py src/baseball_forecast/pipeline.py src/baseball_forecast/datasets.py src/baseball_app/training_readiness_audit.py tests/features/test_milb_feature_chronology.py tests/features/test_asof.py",
+      "passed": true
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "passed": true
+    },
+    "independent_review": {
+      "status": "pass",
+      "focused_passed": 26,
+      "chronology_readiness_integration_passed": 62,
+      "full_repository_passed": 581,
+      "full_repository_duration_seconds": 376.16,
+      "evidence": "Separate independent-review evidence is owned and hash-pinned by the reviewer/root."
+    }
+  },
+  "limits": [
+    "This evidence accepts only the chronology prerequisite mechanics and leaves T18 in progress.",
+    "Retrospective chronology does not establish public availability or strict as-issued provenance.",
+    "The period aggregate adapter remains acquisition-only and is not integrated into dataset construction.",
+    "No expanded ordinary-game completion acquisition was performed."
+  ]
+}

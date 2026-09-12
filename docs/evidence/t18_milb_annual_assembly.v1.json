@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "scope": "MiLB bounded acquisition lifecycle and authoritative annual assembly contract",
+  "provenance": "implementation_and_synthetic_replay",
+  "assembly_method": "milb_full_season_replay_v1",
+  "accepted_mlb_integration_preserved": {
+    "path": "docs/evidence/t18_annual_mlb_integration.v1.json",
+    "sha256": "cf3b660f6401874d812ad177a8b3934b9cdb404d494ec05f84df376674d88531",
+    "accepted_annual_rollup_predecessor_sha256": "02ae7036364a52724ca2ae5bc007deadc7b883add2d4bbdc8d5782be0004c33e",
+    "change_mode": "additive_after_the_existing_mlb_reconciliation_path"
+  },
+  "source_lifecycle_contract": {
+    "evidence_path": "docs/evidence/t18_milb_lifecycle_repair.v1.json",
+    "evidence_sha256": "cfdb471f0b78effc0262c38b4cf41270a713c4eca7e0ba3cb3900735a8f4901e",
+    "ingest_path": "src/milb_engine/ingest.py",
+    "ingest_sha256": "dec9aa0def763894f3b651479f3a79d3c017f5672eed2ee5f52502a4b851cbed",
+    "parser_path": "src/milb_engine/statsapi_milb.py",
+    "parser_sha256": "38fa16d77544d69031ed0b45a4ffdcfcf01796fce9fc6bc77616f1a35167fc5d"
+  },
+  "implementation": [
+    {
+      "path": "scripts/acquire_milb_training_history.py",
+      "sha256": "532d03879226d4a0d9ca80abca405356043a281b473ea430eaa89c80989e1685",
+      "contract": "typed lifecycle pending is reusable and continues acquisition while source_complete remains false; transport and unclassified failures stop"
+    },
+    {
+      "path": "src/baseball_forecast/annual_rollup.py",
+      "sha256": "e50ade74db0949b04fa2cdfb7bbf8ec3b9b64c2458fac43be8bb42df22039542",
+      "contract": "12 immutable monthly records and manifests are bound to one complete offline full-season canonical MiLB snapshot"
+    },
+    {
+      "path": "src/baseball_forecast/readiness.py",
+      "sha256": "049e47ac217b771ee2c63d21e915ff88624c0c4788742db4c5ecf22c5a6ee07e",
+      "contract": "readiness verifies the authoritative full-season snapshot, all monthly source windows, acquisition records, code and identity bindings, and every pending resolution"
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/ingest/test_milb_pending_acquisition.py",
+      "sha256": "13b605dd629ef249ffae2286f77c2f1ed499c8c4b04f78bd06591e0044e01737",
+      "passed": 7
+    },
+    {
+      "path": "tests/features/test_milb_annual_assembly.py",
+      "sha256": "d1de6ea9e8ca9c9e668b1e569e2280902ea19398ad1a7486a5a4785fdbde6b2e",
+      "passed": 5
+    },
+    {
+      "scope": "features, labels, MiLB ingest, population, workflow, pilot repairs, and pending acquisition",
+      "passed": 85
+    },
+    {
+      "scope": "accepted actual MLB annual game integration regression",
+      "passed": 7
+    }
+  ],
+  "invariants": [
+    "Monthly lifecycle pending remains incomplete and never becomes a zero outcome.",
+    "Only source-hash-bound lifecycle_successor_outside_requested_window items may continue.",
+    "The annual replay is offline and requires complete game, roster, organization, and level coverage with zero pending, quarantine, mismatch, or unclassified incomplete rows.",
+    "Annual artifacts point to the full-season canonical MiLB snapshot rather than concatenated partial monthly tables.",
+    "Every monthly pending observation resolves to exactly one canonical annual game row.",
+    "A legitimate multi-hop lifecycle may preserve the same game in more than one monthly pending inventory; duplicates within one monthly source window reject."
+  ],
+  "actual_state": {
+    "identity_2025": "identity-2025-a6bccf719013bad6",
+    "verified_months_present_before_repair": [1, 2, 3],
+    "april_previous_attempt": "failed_before_complete_snapshot_publication",
+    "annual_manifest_published": false,
+    "training_readiness_published": false,
+    "network_or_ingest_run_by_this_change": false,
+    "remaining_requirements": [
+      "Replay the accepted 2025 identity and January through March cached raw sources under the changed producer fingerprints.",
+      "Acquire April through December 2025 with the repaired lifecycle parser under the single acquisition lease.",
+      "Run the existing full-season MiLB command offline after all 12 exact source windows are archived.",
+      "Publish and independently audit the milb_full_season_replay_v1 wrapper before any real readiness claim."
+    ]
+  }
+}

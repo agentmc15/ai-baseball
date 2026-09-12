@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "evidence_id": "identity-registry:2026-09-05",
+  "provenance": "real",
+  "source_id": "mlb_statsapi",
+  "source_policy": "config/sources.yaml#mlb_statsapi",
+  "identity_config": "config/identity_mappings.json",
+  "platform_manifest": {
+    "path": "var/mlb-platform/identity/snapshots/identity-2026-a9c6071dc64e4fd8/manifest.json",
+    "sha256": "69b9bf2f589ba61187bcd1277de6127428e6afedf9f83e88bfbee8eba0151e31",
+    "snapshot_id": "identity-2026-a9c6071dc64e4fd8"
+  },
+  "window": {
+    "history_from": 2025,
+    "target_season": 2026,
+    "effective_cutoff": "2026-09-05",
+    "retrieved_through": "2026-09-05T02:14:47.976606Z",
+    "vintage": "retrospective_source_snapshot"
+  },
+  "counts": {
+    "expected_target_season_mlb_organizations": 30,
+    "observed_target_season_mlb_organizations": 30,
+    "organization_season_rows": 60,
+    "team_season_rows": 463,
+    "affiliation_season_rows": 463,
+    "venue_season_rows": 418,
+    "distinct_people": 11754,
+    "external_person_crosswalks": 11754,
+    "roster_events": 81342,
+    "roster_intervals": 49286,
+    "quarantine_rows": 21228,
+    "ambiguous_timeline_groups": 15809,
+    "ambiguous_timeline_singleton_groups": 11048,
+    "ambiguous_timeline_multi_event_groups": 4761,
+    "event_rows_in_ambiguous_groups": 21275,
+    "raw_response_envelopes": 496
+  },
+  "quarantine_counts": [
+    {"organization_id": "unresolved", "level_id": "unresolved", "season": 2025, "reason": "unresolved_transaction_context", "count": 3339},
+    {"organization_id": "unresolved", "level_id": "unresolved", "season": 2026, "reason": "unresolved_transaction_context", "count": 2080},
+    {"reason": "ambiguous_same_time_roster_events", "count": 15809}
+  ],
+  "normalized_artifacts": [
+    {"name": "organizations.json", "sha256": "2ab5fa24384f0d407db95ab8e8fc2fe2c6b401447af39ce5706125b7ac9f7605"},
+    {"name": "teams.json", "sha256": "54bba2213749289aa15f4f3770a2b77c20dfb26520fdc6fcc2b2b2103f83d2d7"},
+    {"name": "affiliations.json", "sha256": "017317e8f1b887a3e0e5b3437e05f8a8810da98d62db8e7917755e96e748de97"},
+    {"name": "venues.json", "sha256": "7af1627ff7ffe0b4b774996089f62be1d1f1a60e0d8505cb616e925065b9d1a0"},
+    {"name": "people.json", "sha256": "d530553f2c9d97d96668935ebb8c00af81a80d0dc319406aadf94cf4faab428b"},
+    {"name": "external_ids.json", "sha256": "421da1cf0113d2117497ef3f1119e7929e256c9bf5c0cbe11d6c00b27838f948"},
+    {"name": "roster_events.json", "sha256": "2857ad5a228e89d45130cbad7e19edd51955347181d76afa9ffe0cd993c93514"},
+    {"name": "roster_intervals.json", "sha256": "9f52f3e45fc34b3bc67497a7d6751bb85460739ecf522eacd52ac875bdee7161"},
+    {"name": "quarantine.json", "sha256": "737be72ae9c0ff329a51f527d9ec356f1b1e7d27ddb1e5be1069fe89665050b1"}
+  ],
+  "verification": {
+    "normalized_hashes_verified": 9,
+    "person_event_interval_referential_integrity": "pass",
+    "duplicate_roster_event_ids": 0,
+    "zero_duration_roster_intervals": 0,
+    "duplicate_roster_intervals": 0,
+    "future_transaction_rows_after_retrieval_date": 0
+  },
+  "limitations": [
+    "This bounded T06 snapshot covers 2025-2026; broader admitted historical backfill remains assigned to later tasks.",
+    "Source issue times are unavailable, so this handoff is retrospective rather than as-issued.",
+    "Quarantined transaction contexts are retained as unresolved and are not counted as affiliated movement.",
+    "The 21,275 event rows in 15,809 quarantined timeline groups remain in roster_events.json and explicit quarantine, but do not create canonical intervals because the source payload cannot establish a unique next state. Of those groups, 11,048 are singleton events inconsistent with known prior context and 4,761 contain multiple same-time events."
+  ]
+}

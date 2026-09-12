@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T01",
+  "kit": "mlb-rookie-level-repair",
+  "provenance": "real_and_fixture",
+  "resolution_status": "implementation_complete_replay_pending",
+  "defect": {
+    "snapshot_id": "milb-2023-2023-6d61021b88bfdd55",
+    "manifest_path": "var/mlb-platform/milb/snapshots/milb-2023-2023-6d61021b88bfdd55/manifest.json",
+    "manifest_sha256": "b0bd9bbea2bcf48d14337ca5a3392e5aa958829468629954eac812f15f75f706",
+    "team_game_mismatches": {
+      "Complex_to_Rookie": 1780,
+      "DSL_to_Rookie": 2836,
+      "total": 4616
+    },
+    "affected_complete_aggregates": {
+      "player_season_batting": 2111,
+      "player_season_pitching": 2432,
+      "observed_games_complete": true,
+      "season_outcome_complete": false,
+      "aggregation_scope": "partial_requested_window"
+    },
+    "cause": "normalize_game and normalize_roster replaced the source-resolved Complex or DSL level with the dated affiliation registry's broad Rookie level. Coverage remained keyed by the discovered Complex or DSL team level, so result aggregates could not join a complete canonical dimension.",
+    "independent_review_correction": {
+      "cause": "Team discovery records the organization and level at the end of the requested window, while game normalization uses the affiliation effective on each official game date. Coverage assigned every scheduled and observed game by team ID to the single discovery-time dimension, so a pre-transition DSL game could be counted under a post-transition AA organization while its DSL batting and pitching aggregates remained partial.",
+      "bounded_reproduction": "A July DSL game followed by an August AA game for the same two teams now produces four dated organization-season-level coverage dimensions. Each scheduled team-side is matched to its exact normalized team-game row. Omitting the July boxscore leaves both July DSL dimensions partial with expected=1 and observed=0 while both August AA dimensions remain observed.",
+      "review_log": "/private/tmp/t18_rookie_level_review.log"
+    },
+    "integration_scope_correction": {
+      "review_log": "/private/tmp/t18_rookie_level_review2.log",
+      "cause": "A source-parent conflict was quarantined under broad Rookie while coverage used a refined subtype; a timeline gap could publish the later discovery identity at an earlier game date; and annual/readiness consumers did not reconstruct coverage with the dated affiliation registry.",
+      "resolution": "Conflict quarantine is bound to its authenticated refined team dimension, a registry gap emits only quarantine evidence and no attributed result/population rows, annual assembly validates exact dated game dimensions against authenticated affiliations, and readiness replay passes the same registry to coverage."
+    },
+    "executable_recovery_gate": {
+      "review_log": "/private/tmp/t18_rookie_level_review3.log",
+      "review_log_sha256": "36e37600d156191c1a6e153abaefa52a88231abe9fbf2c63cbb82d3be9cdb4f0",
+      "immutable_initial_outcome": "docs/evidence/t18_milb_level_recovery_regressions.v1.json",
+      "immutable_initial_outcome_sha256": "8421d9341fe89b87e942fff687a33dd350167b8e4bf7426cecd838a814b2f997",
+      "initial_result": "1 passed, 7 failed",
+      "resolution": "Annual assembly and readiness now apply the same source-corroborated refinement when a dated affiliation is broad Rookie; roster/game paths quarantine a real gap in the supplied team's affiliation timeline regardless of discovery basis; annual acceptance rejects every nonzero expected/observed mismatch counter; and readiness recomputes the producer's season completeness fields before byte comparison.",
+      "fixture_setup": "The readiness regression uses an authenticated temporary 12-month graph with 30 organizations, all admitted MiLB sports and levels, exact StatsAPI-shaped URLs and immutable raw sidecars, monthly bindings, rosters, schedules, boxscores, canonical tables, and a full-season wrapper. This reaches the real annual and readiness consumers without weakening source or replay validation."
+    },
+    "remaining_registry_omission_correction": {
+      "review_log": "/private/tmp/t18_level_recovery_review.log",
+      "review_log_sha256": "a65351bf9fab53fc52f341c40bb0eeca3f37ae22d4535c6bf018d83eb906234b",
+      "cause": "The dated-gap predicate treated a verified source-parent discovery as governed by the supplied registry only when that registry already contained another period for the same team. An explicitly supplied empty registry, or a nonempty registry omitting the team, therefore allowed roster and game result rows to retain source-discovery organization and level values.",
+      "resolution": "The producer preserves the existing None-versus-registry distinction at call sites: no affiliations input remains None, while any supplied affiliations input creates a registry even when empty. Every missing team/date in a supplied registry now fails closed. Roster rows and affected game-side result/population rows are quarantined, scheduled coverage remains unresolved, and an independently authenticated opponent side can retain its dated rows without making the omitted side observed.",
+      "bounded_regressions": [
+        "an explicitly supplied empty registry omits both scheduled teams",
+        "a nonempty supplied registry contains an unrelated team but omits both scheduled teams",
+        "the legitimate no-registry verified-source-parent path still publishes roster, game, population, and observed coverage rows",
+        "an existing one-sided midseason affiliation transition retains the side with authenticated dated membership"
+      ]
+    },
+    "authenticated_source_capability": {
+      "source_boundary": "The admitted 2023 identity artifact authenticates one full-calendar-year affiliation row per accepted team. It does not authenticate an affiliation date split inferred from another producer input or discovery state.",
+      "rejection": "The authenticated full-source fixture first passes the production identity boundary. A date-only July split is then given internally consistent affiliation-artifact and identity-manifest hashes; the boundary rejects it because its published affiliation rows differ from raw team normalization.",
+      "dated_transition_scope": "Dated-transition fixtures establish lower-layer resolver and coverage mechanics only. They do not prove authenticated historical split-season identity support.",
+      "t18_status": "Real split-season identity support remains unsupported in T18 until a separately admitted dated raw identity source exists."
+    },
+    "final_roster_attribution_correction": {
+      "review_log": "/private/tmp/t18_boundary_review2.log",
+      "review_log_sha256": "1508ce63cc87c678205a1db024e9e447eec240351cac418c962058eefb3f4bd0",
+      "cause": "Roster responses were recorded only by season and team even though full-season rosters are normalized at the request-end observation date. Coverage therefore credited one later response to every historical organization/level dimension containing the team.",
+      "resolution": "Roster response evidence is now keyed by season, team, organization, and canonical level resolved at the roster observation date. Earlier dated dimensions keep their independently validated game denominators but remain partial with zero roster observations; the observation-date dimension retains roster credit. A missing team/date in a supplied registry receives no roster credit.",
+      "bounded_regression": "The two-team DSL-to-AA production-flow fixture records its two end-of-year roster responses only in the later AA dimensions. Both earlier DSL dimensions retain expected=1 and observed=1 game counts, report roster expected=1 and observed=0, and remain partial; both later AA dimensions remain observed. Full-season authenticated source inputs and the production readiness replay remain green."
+    }
+  },
+  "repair": {
+    "organization_rule": "When a dated affiliation exists, always use its organization_id at the observation date.",
+    "level_rule": "A dated non-Rookie affiliation level is authoritative. A dated Rookie level is refined only when typed team season and sport context plus source classification, league name, and team name resolve to exactly one of Complex or DSL.",
+    "ambiguity_rule": "Unknown source evidence or simultaneous Complex and DSL signals remains Rookie; a previously populated team canonical_level is not trusted by itself.",
+    "integration_rule": "Game team rows, batting rows, pitching rows, game-result population rows, and full-season roster rows share the same dated affiliation resolver. Roster response completeness is bound to the team, organization, and canonical level effective at the roster observation date rather than every dated dimension for the team/year. When a registry is supplied, a missing team/date produces quarantined evidence only for that team even when discovery used a verified source parent; an absent registry remains the explicit source-discovery path. Coverage independently resolves every scheduled team-side at the official game date and compares exact expected game/team identities with normalized team-game rows.",
+    "consumer_rule": "Annual assembly refines only a broad Rookie affiliation from reproducible source team season/sport/classification/league/name fields and validates every team-game dimension at its official date. Readiness derives its admitted level denominator with the same resolver and replays coverage plus season completeness before comparing published bytes.",
+    "completeness_rule": "Coverage dimensions are the union of discovery, dated scheduled membership, and normalized team-game dimensions. Expected game denominators come from schedules rather than observed results, and roster observations must match the full organization-season-level-team dimension. Missing games or roster evidence, unexpected rows, generic unresolved Rookie subtype evidence, a team-bound identity conflict, or any missing team/date in a supplied affiliation registry cannot produce observed coverage for the affected dimension. Annual acceptance independently rejects nonzero unexpected-observed, missing-canonical, and unresolved-expected team-game counters.",
+    "preserved_behavior": [
+      "Dated organization changes still replace discovery-time organization membership.",
+      "Dated non-Rookie level changes still replace source classification.",
+      "Missing or conflicting Rookie subtype evidence does not become Complex or DSL.",
+      "Roster response accounting follows each dated team membership without manufacturing roster observations at an earlier level.",
+      "When no affiliation registry is supplied, verified source-parent discovery continues to support roster and game normalization.",
+      "A registry omission on one game side does not erase independently authenticated dated observations for the opponent side.",
+      "No identity source, source policy, snapshot, raw artifact, chronology, or model file changed; annual assembly and readiness audit are the only authorized application consumers changed."
+    ]
+  },
+  "changed_files": [
+    {
+      "path": "src/milb_engine/statsapi_milb.py",
+      "pre_repair_sha256": "167b2a70391003e839815b53661e3e21a43091f766b3fa35126d9d1832ab56ab",
+      "current_sha256": "b3316714b1c01889132b8c3bd5ef75c5b6707a82e5ba75ad64497a601458be8d"
+    },
+    {
+      "path": "src/milb_engine/ingest.py",
+      "pre_repair_sha256": "d29c26be48c23f352bc9dae00fa511c767185a5830e1ec5f67dbe8018173e2db",
+      "current_sha256": "2d9fa36ea25426a2420d81e98b4c52636ab19937db0eb79868676e69015478fb"
+    },
+    {
+      "path": "src/baseball_forecast/annual_rollup.py",
+      "pre_repair_sha256": null,
+      "current_sha256": "d867acbb1227f0c3ca6165e08f943488016ca8f7e9c94d5c7ca4e164aeab1bf0"
+    },
+    {
+      "path": "src/baseball_app/training_readiness_audit.py",
+      "pre_repair_sha256": null,
+      "current_sha256": "90e8491a13e670ebdf9b0ee25ba8c4d112e918f7e47f79db295996a9d0658e92"
+    },
+    {
+      "path": "tests/ingest/test_milb_canonical_levels.py",
+      "pre_repair_sha256": null,
+      "current_sha256": "2a8b6dc99f5d64666247579b80bed5987caa3bac66f13b88e921965f6bb6f7a6"
+    },
+    {
+      "path": "tests/features/test_milb_dated_coverage_integration.py",
+      "pre_repair_sha256": null,
+      "current_sha256": "f350f7b7f04614fb1cd49c95c31157ed23fa001802df5d2c49204ea7e350681c"
+    },
+    {
+      "path": "tests/features/test_milb_level_recovery_contract.py",
+      "pre_repair_sha256": null,
+      "current_sha256": "98a213bcf0d2707568d760f4d4b8fb5e18b8d7ea6d99d94d7b9b185100b124e8"
+    },
+    {
+      "path": "tests/features/milb_level_recovery_fixture.py",
+      "pre_repair_sha256": null,
+      "current_sha256": "889fa8a637a58763d43d7d1dcf7b35091fb25c62cde81939985cb93eff3e4247"
+    },
+    {
+      "path": "docs/milb_ingest.md",
+      "pre_repair_sha256": null,
+      "current_sha256": "616e3ad37590a32babf14c8a26be8aed4d3bfa6f036d756965c6a2e298467d1d",
+      "reason": "T02 documentation is included in the final repair inventory; its content was not changed by this T01 correction."
+    },
+    {
+      "path": "docs/evidence/t18_milb_canonical_level_repair.v1.json",
+      "pre_repair_sha256": null,
+      "current_sha256": null,
+      "reason": "The report does not self-hash."
+    }
+  ],
+  "real_source_evidence": {
+    "snapshot": {
+      "path": "var/mlb-platform/milb/snapshots/milb-2023-2023-6d61021b88bfdd55",
+      "manifest_sha256": "b0bd9bbea2bcf48d14337ca5a3392e5aa958829468629954eac812f15f75f706",
+      "team_parquet_sha256": "899fb32bcf4d4e4f9c0544c6f12cd5934193590fe0a1a6764ec7611140c0cce1",
+      "state": "immutable_pre_repair_evidence"
+    },
+    "affiliations": {
+      "path": "var/mlb-platform/identity/snapshots/identity-2023-26f60117102d1269/affiliations.json",
+      "sha256": "040dbe7160bad0ceb41cf04f6197c299f964ee7f801086eca6739f04699b1ef0",
+      "selected_level": "Rookie",
+      "valid_from": "2023-01-01",
+      "valid_through": "2023-12-31",
+      "row_count": 232,
+      "unique_team_count": 232,
+      "transition_finding": "Every accepted 2023 team has exactly one full-year affiliation row. The pinned source therefore authenticates full-season affiliations only. Portable dated-transition fixtures exercise lower-layer mechanics, not authenticated historical split support."
+    },
+    "raw_bindings": [
+      {
+        "kind": "schedule",
+        "request_scope": {
+          "kind": "schedule",
+          "season": 2023,
+          "sport_id": 16,
+          "start_date": "2023-06-01",
+          "end_date": "2023-06-30"
+        },
+        "metadata_path": "raw/mlb_statsapi/2026/09/06/92/9292976be9bcb829cf94b8e0db54bd0549b814bafc495d80632d6395a5e9d683.251687873135ee7de7ba.json",
+        "metadata_sha256": "654cf20b3bef7d05de1f7f41ec13993c84a2c0110d25c17f08d234b3c1e6b12a",
+        "payload_path": "raw/mlb_statsapi/2026/09/06/92/9292976be9bcb829cf94b8e0db54bd0549b814bafc495d80632d6395a5e9d683.bin.gz",
+        "payload_sha256": "9292976be9bcb829cf94b8e0db54bd0549b814bafc495d80632d6395a5e9d683",
+        "compressed_payload_sha256": "c467e6e82ca0ae82e136f86bacb4496ad1a8efaa025f98f9ea937f5705e82c49"
+      },
+      {
+        "kind": "boxscore",
+        "game_pk": 742810,
+        "canonical_level": "Complex",
+        "source_team_ids": [2003, 474],
+        "metadata_path": "raw/mlb_statsapi/2026/09/06/d7/d75ddec5f23648a8e3ca3efbc3c63bfcb329666cccf3a20fd44c049ead3d99da.d71d84c8dc071cf3a427.json",
+        "metadata_sha256": "ba87cfb123f25ced596500fd8befbf260bd214889560aed92ccf4894f143448f",
+        "payload_path": "raw/mlb_statsapi/2026/09/06/d7/d75ddec5f23648a8e3ca3efbc3c63bfcb329666cccf3a20fd44c049ead3d99da.bin.gz",
+        "payload_sha256": "d75ddec5f23648a8e3ca3efbc3c63bfcb329666cccf3a20fd44c049ead3d99da",
+        "compressed_payload_sha256": "8a094400d29ebe9672ed17668bb36af99a3cc661bb08338e78d890a6167eae2b"
+      },
+      {
+        "kind": "boxscore",
+        "game_pk": 740962,
+        "canonical_level": "DSL",
+        "source_team_ids": [615, 632],
+        "metadata_path": "raw/mlb_statsapi/2026/09/06/38/38915f384968da8cabc212afc7cd6eabf58b7e70aa504a716d3cfd5d6e5b87ae.043545fb5e868a544ec4.json",
+        "metadata_sha256": "f63690a0215236c7f4c2743b37a5c373f5bc3325309bc59318e8f7e193066a1f",
+        "payload_path": "raw/mlb_statsapi/2026/09/06/38/38915f384968da8cabc212afc7cd6eabf58b7e70aa504a716d3cfd5d6e5b87ae.bin.gz",
+        "payload_sha256": "38915f384968da8cabc212afc7cd6eabf58b7e70aa504a716d3cfd5d6e5b87ae",
+        "compressed_payload_sha256": "bb74edc5c8303ee952c3365d33cde0ef1001beccb1fb652a8015ab824bb2775b"
+      },
+      {
+        "kind": "roster",
+        "season": 2023,
+        "source_team_id": 2003,
+        "canonical_level": "Complex",
+        "metadata_path": "raw/mlb_statsapi/2026/09/06/88/88f075112b71c379a516d34936cceef925830c3e9ebea107e88a1ebab13f0a73.1e99ffc14cdb628bd758.json",
+        "metadata_sha256": "e1d108773f70c8aa207090ceb049c85b6371c8c5f8e2d4319f99e6fb74caa369",
+        "payload_path": "raw/mlb_statsapi/2026/09/06/88/88f075112b71c379a516d34936cceef925830c3e9ebea107e88a1ebab13f0a73.bin.gz",
+        "payload_sha256": "88f075112b71c379a516d34936cceef925830c3e9ebea107e88a1ebab13f0a73",
+        "compressed_payload_sha256": "f3c42e2adb95be8ef8b0246b831edbc60e832773f0e7e1783d91e5311a2524d5"
+      },
+      {
+        "kind": "roster",
+        "season": 2023,
+        "source_team_id": 615,
+        "canonical_level": "DSL",
+        "metadata_path": "raw/mlb_statsapi/2026/09/06/a4/a475bfb537807fce7e01b013281bbd230dd43cab6ff37bfb9d628d9a84cf3992.c072756559e5e0acc7b2.json",
+        "metadata_sha256": "7f5259197f429f040946f6ca7cacda04b890a83f810d93a27e5319d8d4ca4e55",
+        "payload_path": "raw/mlb_statsapi/2026/09/06/a4/a475bfb537807fce7e01b013281bbd230dd43cab6ff37bfb9d628d9a84cf3992.bin.gz",
+        "payload_sha256": "a475bfb537807fce7e01b013281bbd230dd43cab6ff37bfb9d628d9a84cf3992",
+        "compressed_payload_sha256": "0af615bd7eb56ddc34858244f8762da1730e6fd26907320d9e2294372e2e1351"
+      }
+    ],
+    "bounded_replay": "Two authenticated 2023 games and two authenticated full-season rosters were normalized in memory. No season replay or writer was started."
+  },
+  "verification": {
+    "focused": {
+      "command": ".venv/bin/python -m pytest tests/ingest/test_milb_canonical_levels.py -q",
+      "exit_code": 0,
+      "result": "11 passed in 1.46s",
+      "coverage": [
+        "Complex and DSL across team-game, batting, pitching, game-result population, and roster rows",
+        "dated organization changes",
+        "dated non-Rookie level changes",
+        "source-parent affiliation conflict blocks the corroborated Complex coverage dimension",
+        "unknown/conflicting subtype and missing dated affiliation evidence fail closed without falsely attributed result or population rows",
+        "production ingest across a DSL-to-AA transition with observation-date roster attribution and a missing-game case",
+        "dated expected team-game and dimension-matched roster denominators",
+        "batting and pitching annual completeness joins",
+        "immutable 2023 defect inventory and authenticated bounded source normalization"
+      ]
+    },
+    "task_verify": {
+      "command": "set -eu; .venv/bin/python -m pytest tests/ingest/test_milb_canonical_levels.py tests/ingest/test_milb_lifecycle_repair.py tests/features/test_milb_annual_assembly.py -q; .venv/bin/python -m pytest tests/features/test_milb_dated_coverage_integration.py -q; .venv/bin/python -m pytest tests/features/test_milb_level_recovery_contract.py -q",
+      "exit_code": 0,
+      "result": "60 passed in 1.84s; 1 passed in 0.61s; 12 passed in 2.84s"
+    },
+    "recovery_gate": {
+      "command": ".venv/bin/python -m pytest tests/features/test_milb_level_recovery_contract.py -q",
+      "initial_exit_code": 1,
+      "initial_result": "1 passed, 7 failed in 1.62s",
+      "previous_final_result": "8 passed in 2.73s",
+      "final_exit_code": 0,
+      "final_result": "12 passed in 2.84s"
+    },
+    "authenticated_source_boundary_gate": {
+      "command": ".venv/bin/python -m pytest tests/features/test_milb_level_recovery_contract.py -q",
+      "scope": "The authenticated full-source fixture passes unchanged through the production identity boundary. A date-only midseason split with refreshed affiliation-artifact and identity-manifest hashes is rejected by the raw-normalization affiliation comparison; no digest mismatch is relied upon.",
+      "exit_code": 0,
+      "result": "12 passed in 2.84s"
+    },
+    "remaining_registry_omission_gate": {
+      "command": ".venv/bin/python -m pytest tests/features/test_milb_level_recovery_contract.py -q -k 'supplied_registry_team_omission or no_registry_preserves'",
+      "pre_repair_exit_code": 1,
+      "pre_repair_result": "2 failed, 1 passed, 8 deselected in 0.57s",
+      "final_exit_code": 0,
+      "final_result": "3 passed, 9 deselected in 0.49s"
+    },
+    "final_roster_attribution_gate": {
+      "command": ".venv/bin/python -m pytest tests/ingest/test_milb_canonical_levels.py::test_production_ingest_uses_dated_dimensions_on_both_sides_of_transition -q",
+      "scope": "The production ingest fixture preserves both dated game dimensions while crediting its end-of-year roster responses only to the later AA affiliations.",
+      "pre_repair_exit_code": 1,
+      "pre_repair_result": "1 failed in 1.02s",
+      "final_exit_code": 0,
+      "final_result": "1 passed in 0.94s"
+    },
+    "affected_regressions": {
+      "command": ".venv/bin/python -m pytest tests/ingest/test_milb.py tests/ingest/test_milb_canonical_levels.py tests/ingest/test_milb_forfeit_outcome.py tests/ingest/test_milb_lifecycle_repair.py tests/ingest/test_milb_pending_acquisition.py tests/ingest/test_milb_period_aggregates.py tests/ingest/test_milb_period_driver.py tests/ingest/test_milb_pilot_repairs.py tests/ingest/test_milb_population.py tests/ingest/test_milb_workflow.py tests/features/test_milb_annual_assembly.py tests/features/test_milb_dated_coverage_integration.py tests/features/test_milb_level_recovery_contract.py -q",
+      "exit_code": 0,
+      "result": "164 passed in 7.45s"
+    },
+    "readiness_regressions": {
+      "command": ".venv/bin/python -m pytest tests/audits/test_training_readiness.py -q -k 'not actual_2010_milb_bounded_probe_replays_but_cannot_claim_a_month'",
+      "exit_code": 0,
+      "result": "24 passed, 1 deselected in 16.94s",
+      "deselection": "The local immutable 2010 probe predates three unrelated game-result fields and fails raw replay at the game table before affiliation or level comparison. Its same underlying snapshot incompatibility is recorded in the supplemental sweep and was not changed."
+    },
+    "supplemental_broad_sweep": {
+      "command": ".venv/bin/python -m pytest tests/ingest/test_milb*.py tests/features/test_milb*.py -q",
+      "exit_code": 1,
+      "result": "188 passed, 5 failed in 9.47s",
+      "failures": [
+        "tests/ingest/test_milb_completion_probe.py::test_archived_2010_payload_passes_parser_and_actual_consumer",
+        "four tests in tests/features/test_milb_feature_chronology.py"
+      ],
+      "classification": "Out of T01 scope and independent of the affiliation change. All five stop in baseball_forecast.chronology._reconcile_feed while comparing the game table, before level-bearing rows or an affiliation registry are used. The frozen snapshots lack the already-existing performance_status, official_result_basis, and official_result_reason game fields. Frozen chronology artifacts and application code are not owned by this task."
+    }
+  },
+  "commands": [
+    {
+      "purpose": "Bind the rejected immutable mismatch",
+      "result": "Complex->Rookie 1780; DSL->Rookie 2836; affected complete batting aggregates 2111; affected complete pitching aggregates 2432"
+    },
+    {
+      "purpose": "Authenticate bounded source inputs",
+      "result": "Snapshot manifest, team table, affiliation registry, one June schedule payload, two boxscores, and two rosters matched their pinned SHA-256 values"
+    },
+    {
+      "purpose": "Compile changed Python files",
+      "command": ".venv/bin/python -m compileall -q src/milb_engine/statsapi_milb.py src/milb_engine/ingest.py src/baseball_forecast/annual_rollup.py src/baseball_app/training_readiness_audit.py tests/ingest/test_milb_canonical_levels.py tests/features/test_milb_dated_coverage_integration.py tests/features/test_milb_level_recovery_contract.py tests/features/milb_level_recovery_fixture.py",
+      "exit_code": 0,
+      "result": "passed"
+    }
+  ],
+  "guardrails": {
+    "network_access": false,
+    "ingestion_started": false,
+    "production_flow_exercised_with_fixture_transport_and_temporary_output_only": true,
+    "nested_agents_used": false,
+    "immutable_evidence_changed": false,
+    "task_status_changed": false,
+    "notes_changed": false
+  },
+  "limits": [
+    "The old 2023 snapshot and any publication derived from it remain unchanged and semantically invalid for final acceptance; cached history must be replayed under the repaired producer fingerprint by the parent only after independent review and acceptance.",
+    "The real-backed test is bounded to two games and two rosters and skips when its pinned local artifacts are unavailable; portable fixtures retain adversarial coverage in such environments.",
+    "The pinned 2023 registry authenticates full-season affiliation rows only. Dated-transition and tampering cases are portable lower-layer fixtures; they are not authenticated historical split-season identity support or a replay of a published season. T18 remains unsupported for real split-season identity until a separately admitted dated raw identity source exists.",
+    "No network acquisition, published or cached-history replay, chronology generation, training-readiness claim, T19 progression, model fitting, independent review, or Astra acceptance was performed. A synthetic authenticated 12-month graph was replayed only under pytest temporary storage to reach the production annual/readiness consumers.",
+    "The five supplemental chronology failures, plus the deselected audit manifestation of the same immutable 2010 incompatibility, are recorded but not repaired because their frozen artifacts and chronology consumer are outside the sanctioned correction."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "evidence_id": "milb-universal-ingest:2026-09-05",
+  "provenance": "real",
+  "source_id": "mlb_statsapi",
+  "source_policy": "config/sources.yaml#mlb_statsapi",
+  "admitted_window": {"earliest_tested_season": 2010, "latest_tested_season": 2025},
+  "primary_snapshot": {
+    "path": "var/mlb-platform/milb/snapshots/milb-2025-2025-3ff4f42c1477ebc4/manifest.json",
+    "sha256": "73e7ef39c4909864a888af4a198d90f9bfccc283be8f06bf29e3e239a1fd8673",
+    "snapshot_id": "milb-2025-2025-3ff4f42c1477ebc4",
+    "window": {"start": "2025-07-10", "end": "2025-07-10", "season_outcome_complete": false},
+    "counts": {
+      "teams": 12,
+      "organizations": 12,
+      "games": 7,
+      "team_games": 14,
+      "player_game_batting": 134,
+      "player_game_pitching": 56,
+      "player_season_batting": 121,
+      "player_season_pitching": 56,
+      "population": 712,
+      "distinct_people": 710,
+      "missing_people_from_accepted_t06_registry": 0,
+      "population_full_season_roster": 707,
+      "population_game_result": 349,
+      "released_roster_entries": 44,
+      "rehab_roster_entries": 60,
+      "arrival_ineligible": 155,
+      "arrival_unknown_followup": 523,
+      "coverage_rows": 12,
+      "raw_response_envelopes": 29,
+      "quarantine": 0,
+      "incomplete": 0
+    },
+    "levels": ["AAA", "AA", "High-A", "Single-A", "Complex", "DSL"],
+    "coverage_states": ["observed"]
+  },
+  "historical_classification_snapshot": {
+    "path": "var/mlb-platform/milb/snapshots/milb-2019-2019-26e8f2dd8f1a016a/manifest.json",
+    "sha256": "7f8822af886b8cc6d84f151cbd8afa945500a18e374770962dc05b1deb4153b1",
+    "snapshot_id": "milb-2019-2019-26e8f2dd8f1a016a",
+    "team_rows": 144,
+    "organization_count": 30,
+    "observed_source_labels": ["Class A Advanced", "Class A", "Rookie"],
+    "canonical_levels": ["High-A", "Single-A", "Complex", "DSL"],
+    "classification_era": "pre_2021_structure",
+    "completeness_status": "incomplete",
+    "quarantine_count": 1,
+    "limitation": "One discoverable team has no resolved parent organization; it remains explicit rather than being assigned by name."
+  },
+  "no_play_snapshot": {
+    "path": "var/mlb-platform/milb/snapshots/milb-2020-2020-625449cba67bfba0/manifest.json",
+    "sha256": "af76ebb37f9a84e15d0a524c1fb0d442e817440dfd090d1787acd4f5df04f639",
+    "snapshot_id": "milb-2020-2020-625449cba67bfba0",
+    "team_rows": 223,
+    "organization_count": 30,
+    "coverage_rows": 181,
+    "eligible_game_denominator": 0,
+    "observed_game_denominator": 0,
+    "state": "mixed_structurally_unavailable_and_missing_identity",
+    "reason": "cancelled_affiliated_season",
+    "quarantine_count": 18,
+    "unverified_parent_org_id": 11,
+    "completeness_status": "incomplete",
+    "evidence_url": "https://www.milb.com/news/2020-minor-league-baseball-season-canceled"
+  },
+  "commands": {
+    "primary_live": ".venv/bin/baseball ingest milb --seasons 2025 --cutoff 2025-07-10 --start-date 2025-07-10 --end-date 2025-07-10 --sport-ids 11,12,13,14,16 --team-ids 422,4124,2498,524,407,615 --root var/mlb-platform --source-registry config/sources.yaml --affiliations var/mlb-platform/identity/snapshots/identity-2026-a9c6071dc64e4fd8/affiliations.json --organizations var/mlb-platform/identity/snapshots/identity-2026-a9c6071dc64e4fd8/organizations.json --refresh",
+    "primary_offline_replay": ".venv/bin/baseball ingest milb --seasons 2025 --cutoff 2025-07-10 --start-date 2025-07-10 --end-date 2025-07-10 --sport-ids 11,12,13,14,16 --team-ids 422,4124,2498,524,407,615 --root var/mlb-platform --source-registry config/sources.yaml --affiliations var/mlb-platform/identity/snapshots/identity-2026-a9c6071dc64e4fd8/affiliations.json --organizations var/mlb-platform/identity/snapshots/identity-2026-a9c6071dc64e4fd8/organizations.json --offline",
+    "historical_discovery": ".venv/bin/baseball ingest milb --seasons 2019 --cutoff 2019-01-01 --start-date 2019-01-01 --end-date 2019-01-01 --sport-ids 13,14,16 --root var/mlb-platform --source-registry config/sources.yaml --no-rosters --affiliations var/mlb-platform/identity/snapshots/identity-2026-a9c6071dc64e4fd8/affiliations.json --organizations var/mlb-platform/identity/snapshots/identity-2026-a9c6071dc64e4fd8/organizations.json --offline",
+    "no_play": ".venv/bin/baseball ingest milb --seasons 2020 --cutoff 2020-12-31 --sport-ids 11,12,13,14,16 --root var/mlb-platform --source-registry config/sources.yaml --no-rosters --affiliations var/mlb-platform/identity/snapshots/identity-2026-a9c6071dc64e4fd8/affiliations.json --organizations var/mlb-platform/identity/snapshots/identity-2026-a9c6071dc64e4fd8/organizations.json --offline"
+  },
+  "verification": {
+    "offline_replay_snapshot_match": true,
+    "deterministic_offline_replays": 2,
+    "artifact_hashes_verified": 11,
+    "raw_lineage_payload_hashes_verified": 29,
+    "task_tests": "20 passed",
+    "fixture_or_synthetic_substitution": false
+  },
+  "limitations": [
+    "The primary snapshot is a bounded retrospective adapter validation, not all-organization or full-season coverage.",
+    "Historical source issue times are unavailable; the snapshot cannot support an as-issued pregame claim.",
+    "Unknown MLB debut/follow-up remains null and is not a zero workload label.",
+    "The 2020 cancellation evidence applies only to teams linked to the 30 accepted MLB organizations. Source parentOrgId 11, Mexican League clubs, and shared or missing parent contexts remain unresolved; the snapshot is incomplete rather than claiming a 31st organization.",
+    "T11 owns the phase data-pilot audit and T46 owns the broad admitted historical backfill."
+  ]
+}

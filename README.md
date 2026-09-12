@@ -37,3 +37,33 @@ python3 scripts/create_globe_life_dead_zone_visual.py
 ```
 
 The scripts expect common data-science packages including `pandas`, `numpy`, and `matplotlib`. External fetch helpers retry transient HTTP 429 and 5xx responses automatically.
+
+## Local explorer
+
+The Streamlit explorer reads the already-published local snapshot only. It does not
+ingest data, train models, call a hosted account, or make an HTTP loopback request.
+With the project environment installed and a published root at `var/mlb-platform`, run:
+
+```bash
+.venv/bin/streamlit run src/baseball_app/streamlit_app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Open the displayed local URL. To point at another local published artifact root, set
+`BASEBALL_APP_ROOT=/absolute/path/to/root` before the command. The sidebar defaults to
+`CURRENT`, resolves it once to an explicit release ID, and pins that ID for every page
+request. Older accepted releases can be selected explicitly. The Rangers MLB team is the
+default workspace; organization, actual canonical level labels, and team/affiliate form
+one shared scope for league, organization, player, and comparison pages.
+
+Every page separately labels the observed data windows (the current pilot contains 2025
+observations) and the release publication/evidence times (recorded in September 2026).
+Those timestamps come from snapshot metadata rather than the computer clock. A table's
+CSV export contains exactly its displayed page and repeats its snapshot and filter metadata.
+The park page is a generic verified configuration catalogue: it says explicitly that the
+organization/team/level scope does not apply and does not present configuration as fitted
+or observed park effects.
+
+Watchlists are the only interactive write: they are saved to
+`<root>/analyst-state/watchlist.json`, separate from immutable publications and canonical
+observations. The UI provides explicit unavailable/no-data states when a requested slice,
+metric, or park result is not supported by the loaded snapshot.

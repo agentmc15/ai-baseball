@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "evidence_id": "t04-core-contracts-1.0.2",
+  "task_id": "T04",
+  "provenance": "offline_contract_and_synthetic_fixture_verification",
+  "network_required": false,
+  "verify_command": ".venv/bin/python -m pytest tests/core/test_contracts.py tests/core/test_temporal.py tests/core/test_transport.py tests/core/test_storage.py tests/core/test_publication.py -q",
+  "expected_test_count": 40,
+  "artifacts": [
+    {
+      "path": "src/baseball_core/__init__.py",
+      "sha256": "238b8db69017176eb700d88da53c49990b5e8d0be16f2e64c7175414f5a77c61"
+    },
+    {
+      "path": "src/baseball_core/contracts.py",
+      "sha256": "8f6b31d2b6f28745a192bb5d16b42ca783fe0a9ad5745fd19de3dd5d5a93eb8f"
+    },
+    {
+      "path": "src/baseball_core/temporal.py",
+      "sha256": "5a2eec01088b11218106cf0d83bb7d869c214ca83b245338e4b793f278fd6e98"
+    },
+    {
+      "path": "src/baseball_core/paths.py",
+      "sha256": "90defeea7701b8248beb6a425b95229c656c5d98b91f4da13b00d1569d4eed6a"
+    },
+    {
+      "path": "src/baseball_core/storage.py",
+      "sha256": "5eea35354aa60ce5fcc99f2e0fdbf031004ffc0a2b3ab10b1304ffde1515ddc0"
+    },
+    {
+      "path": "src/baseball_core/parquet.py",
+      "sha256": "551b9d9b49b5bd838b275eb997b8934c6891a8842d2c54ff2d9ee6799ec00682"
+    },
+    {
+      "path": "src/baseball_core/ledger.py",
+      "sha256": "24f0cc41930767f416975230babcb715896490e7765693ca01c36e16efe20cbd"
+    },
+    {
+      "path": "src/baseball_core/publication.py",
+      "sha256": "090f721ed055579ce9221fb84a2b91884fb9fb9e89ffabca0f23b710116c29a1"
+    },
+    {
+      "path": "src/baseball_core/snapshots.py",
+      "sha256": "cb80ebe5c4b4bcaf48227fc172d5bf435799f9a2b5d8ec19ab34c78ae08db165"
+    },
+    {
+      "path": "src/baseball_core/transport.py",
+      "sha256": "f12009605e1935f0a48e7e111bac2f9a44cb22509699211f2c53af33135e6020"
+    },
+    {
+      "path": "schemas/canonical_contracts.json",
+      "sha256": "9a5f4828cbaaf5e15aaaf8cca5e8b01e8ea4c99a6a30968fde01541dd110fb60"
+    },
+    {
+      "path": "docs/core_contracts.md",
+      "sha256": "185a7ebb7b53f3d39e88a973f19da2450819ffe569b821456125bc27f2f1636f"
+    },
+    {
+      "path": "tests/core/test_contracts.py",
+      "sha256": "0e03d4455b78710fcee57cf362b5b20880dd7fc96ff6b239ef0ce677a484e1bc"
+    },
+    {
+      "path": "tests/core/test_publication.py",
+      "sha256": "4b282ef33e69c059988c1a9747a21ccad401d537013a49d9e8ee459ef76cab6f"
+    },
+    {
+      "path": "tests/core/test_storage.py",
+      "sha256": "00a8b5ce2ede4f49784c1b8ed9100e1f7cdb0b610dd5042449e42eb74e03cc3c"
+    },
+    {
+      "path": "tests/core/test_temporal.py",
+      "sha256": "315894f6f27fc2fc1b4588c660ec90305477a7cf1d7b0e4e7a9b55f930d0e078"
+    },
+    {
+      "path": "tests/core/test_transport.py",
+      "sha256": "39c7113428cdfb66a2147f849066305af1f62398310cd0630ad1220b11fdf57e"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+{
+  "result": "PASS",
+  "months": [
+    {
+      "month": 1,
+      "games": 0,
+      "no_play": 0,
+      "player_no_play": 0,
+      "population_no_play": 0
+    },
+    {
+      "month": 2,
+      "games": 0,
+      "no_play": 0,
+      "player_no_play": 0,
+      "population_no_play": 0
+    },
+    {
+      "month": 3,
+      "games": 40,
+      "no_play": 0,
+      "player_no_play": 0,
+      "population_no_play": 0
+    },
+    {
+      "month": 4,
+      "games": 1410,
+      "no_play": 5,
+      "player_no_play": 0,
+      "population_no_play": 0
+    },
+    {
+      "month": 5,
+      "games": 1939,
+      "no_play": 20,
+      "player_no_play": 0,
+      "population_no_play": 0
+    },
+    {
+      "month": 6,
+      "games": 2362,
+      "no_play": 21,
+      "player_no_play": 0,
+      "population_no_play": 0
+    },
+    {
+      "month": 7,
+      "games": 2247,
+      "no_play": 25,
+      "player_no_play": 0,
+      "population_no_play": 0
+    },
+    {
+      "month": 8,
+      "games": 2055,
+      "no_play": 38,
+      "player_no_play": 0,
+      "population_no_play": 0
+    },
+    {
+      "month": 9,
+      "games": 702,
+      "no_play": 10,
+      "player_no_play": 0,
+      "population_no_play": 0
+    },
+    {
+      "month": 10,
+      "games": 0,
+      "no_play": 0,
+      "player_no_play": 0,
+      "population_no_play": 0
+    },
+    {
+      "month": 11,
+      "games": 0,
+      "no_play": 0,
+      "player_no_play": 0,
+      "population_no_play": 0
+    },
+    {
+      "month": 12,
+      "games": 0,
+      "no_play": 0,
+      "player_no_play": 0,
+      "population_no_play": 0
+    }
+  ],
+  "totals": {
+    "games": 10755,
+    "no_play": 119
+  }
+}

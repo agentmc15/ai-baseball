@@ -1,0 +1,43 @@
+{
+  "fixture_id": "t13-rangers-legacy-and-context-v1",
+  "legacy_statcast_cutoff": {
+    "semantics": "exclusive game_date_lt",
+    "value": "2026-07-10",
+    "latest_observed_game_date": "2026-07-08"
+  },
+  "legacy_expected": {
+    "mode": "legacy_raw_v1",
+    "sector": "CF",
+    "ev_bin": 100,
+    "la_bin": 22,
+    "baseline_n": 4,
+    "recent_n": 2,
+    "distance_change_ft": -11.0,
+    "absolute_tolerance": 1e-12
+  },
+  "context_expected": {
+    "mode": "shrunk_leave_out_v1",
+    "raw_difference": 4.0,
+    "opponent_corrected_difference": 4.0,
+    "prior_samples": 4.0,
+    "park_sample": 4,
+    "shrinkage_weight": 0.5,
+    "shrunk_difference": 2.0
+  },
+  "repair_regressions": {
+    "legacy_sector_boundaries": {
+      "-27": "LCF",
+      "-9": "CF",
+      "9": "CF",
+      "27": "RCF"
+    },
+    "carry_filters": {
+      "exit_velocity_mph_inclusive": [80, 115],
+      "launch_angle_degrees_inclusive": [8, 40],
+      "minimum_distance_ft": 150,
+      "fair_angle_degrees_inclusive": [-55, 55]
+    },
+    "legacy_controlled_loss": "max(-distance_change_ft, 0)",
+    "typed_transform": "estimate_identity_and_vintage_required"
+  }
+}

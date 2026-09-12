@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T18",
+  "provenance": "test",
+  "change": "additive_offline_training_readiness_audit_cli",
+  "code_successor": {
+    "path": "src/baseball_app/cli.py",
+    "previous_sha256": "c3c2d52d85877a7a839716e4e595e78bfd28bce2ff07438535dd780a013e74d7",
+    "current_sha256": "f863035cf4d5fac5f6519f2d1974433f0d727f97f3b2840f392970d3155c3156"
+  },
+  "preserved_behavior": [
+    "audit data-pilot arguments and dispatch remain unchanged",
+    "ingest command arguments and dispatch remain unchanged"
+  ],
+  "tests": {
+    "command": ".venv/bin/python -m pytest tests/audits/test_data_pilot_revalidation.py -q",
+    "passed": 8,
+    "network_access": false,
+    "coverage": [
+      "new offline training-readiness audit arguments and successful dispatch",
+      "identity history/config/full-scope argument forwarding",
+      "MLB bounded season/team/game/date argument forwarding",
+      "MiLB historical level/config/identity/scope argument forwarding"
+    ],
+    "files": [
+      {
+        "path": "tests/audits/test_data_pilot_revalidation.py",
+        "sha256": "65ba2e260e01f3ff4ff00e83f4cb5e55f0d30d6278de22de962e287f32e6a858"
+      }
+    ]
+  },
+  "limitations": [
+    "This evidence establishes CLI compatibility only; it does not claim real annual training readiness.",
+    "The data-pilot revalidation separately binds immutable source bytes and real replay semantics."
+  ]
+}

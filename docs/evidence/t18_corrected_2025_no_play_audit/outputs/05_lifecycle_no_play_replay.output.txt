@@ -1,0 +1,107 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+{
+  "game_786622": {
+    "boxscore_binding": {
+      "compressed_payload_sha256": "05ae9f1197f0edb32a9de3a02876fcbf50238d0194d2cbf33f383e8e5d8a8483",
+      "metadata_path": "raw/mlb_statsapi/2026/09/06/fd/fdeaefe2e425b33a4d8605b7cec744d087069f9cb4e7dd87f7a147ae762538b3.966524fd98999815eae5.json",
+      "metadata_sha256": "ea5d6478705174de0a3c2430b50a285460753cebd86b7a2483e70b8d1c0ca756",
+      "payload_path": "raw/mlb_statsapi/2026/09/06/fd/fdeaefe2e425b33a4d8605b7cec744d087069f9cb4e7dd87f7a147ae762538b3.bin.gz",
+      "payload_sha256": "fdeaefe2e425b33a4d8605b7cec744d087069f9cb4e7dd87f7a147ae762538b3",
+      "request_scope": {
+        "game_pk": 786622,
+        "kind": "boxscore"
+      },
+      "request_url": "https://statsapi.mlb.com/api/v1/game/786622/boxscore",
+      "retrieved_at": "2026-09-06T07:08:21.629198Z"
+    },
+    "game_row": {
+      "away_team_id": "team-c9dfa71d-8823-57f0-84ff-d24b55667a2b",
+      "completion_status": "not_played",
+      "game_id": "game:mlb_statsapi:786622",
+      "game_type": "R",
+      "home_team_id": "team-4756bbce-8833-572f-924c-37ac04f1445e",
+      "is_complete": false,
+      "is_no_play": true,
+      "is_partial": false,
+      "official_date": "2025-08-03",
+      "official_result_basis": null,
+      "official_result_reason": null,
+      "performance_status": "not_played",
+      "raw_artifact": "raw/mlb_statsapi/2026/09/06/fd/fdeaefe2e425b33a4d8605b7cec744d087069f9cb4e7dd87f7a147ae762538b3.966524fd98999815eae5.json",
+      "season": 2025,
+      "source_game_id": "786622",
+      "source_id": "mlb_statsapi",
+      "source_status": "Cancelled"
+    },
+    "schedule_binding": {
+      "compressed_payload_sha256": "c15499953309ce901cc222027e1227c4ccd239261b7395b08f593c14eef00a93",
+      "metadata_path": "raw/mlb_statsapi/2026/09/06/c0/c057c5bc2c477e122e61393b7ae5edb8c6e0085a4fc063ee1fedb682458e0147.a913698fce7af54b0d19.json",
+      "metadata_sha256": "a7a8bfa71061a6a0ea879944f7e7329a825e1d04dcae62ba1ce6571994d6e5fd",
+      "payload_path": "raw/mlb_statsapi/2026/09/06/c0/c057c5bc2c477e122e61393b7ae5edb8c6e0085a4fc063ee1fedb682458e0147.bin.gz",
+      "payload_sha256": "c057c5bc2c477e122e61393b7ae5edb8c6e0085a4fc063ee1fedb682458e0147",
+      "request_scope": {
+        "end_date": "2025-08-31",
+        "kind": "schedule",
+        "season": 2025,
+        "sport_id": 14,
+        "start_date": "2025-08-01"
+      },
+      "request_url": "https://statsapi.mlb.com/api/v1/schedule?sportId=14&startDate=2025-08-01&endDate=2025-08-31&gameType=R%2CF%2CD%2CL%2CW",
+      "retrieved_at": "2026-09-06T06:39:11.666204Z"
+    },
+    "status": {
+      "abstractGameCode": "F",
+      "abstractGameState": "Final",
+      "codedGameState": "C",
+      "detailedState": "Cancelled",
+      "reason": "Rain",
+      "startTimeTBD": false,
+      "statusCode": "CR"
+    },
+    "teams": {
+      "away": 436,
+      "home": 3705
+    }
+  },
+  "lifecycle_evidence": 481,
+  "lifecycle_kinds": {
+    "final_state_alias": 1,
+    "linked_lifecycle": 480
+  },
+  "monthly_pending_outcomes": {
+    "no_play": 7,
+    "played": 74
+  },
+  "monthly_pending_resolved": 81,
+  "monthly_pending_statuses": {
+    "Cancelled": 7,
+    "Completed Early": 1,
+    "Final": 73
+  },
+  "no_play_games_replayed": 119,
+  "no_play_player_objects_suppressed": 7143,
+  "no_play_schedule_variant_counts": {
+    "1": 96,
+    "2": 18,
+    "3": 4,
+    "5": 1
+  },
+  "no_play_selected_source_ref_counts": {
+    "1": 112,
+    "2": 7
+  },
+  "no_play_source_statuses": {
+    "Cancelled": 117,
+    "Postponed": 2
+  },
+  "nonempty_no_play_shells": {
+    "batting": 20,
+    "pitching": 2
+  },
+  "result": "PASS",
+  "schedule_variants": 11241,
+  "selected_games": 10725
+}

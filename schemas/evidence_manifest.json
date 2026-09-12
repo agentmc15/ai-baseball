@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rangers-ai.local/schemas/evidence_manifest.json",
+  "title": "Offline evidence gate manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "evidence_id", "gate", "provenance", "dataset_ids", "model_ids", "execution", "artifacts", "requirements"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "evidence_id": {"$ref": "#/$defs/id"},
+    "gate": {"$ref": "#/$defs/id"},
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "dataset_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "model_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "declared_verdict": {"enum": ["pass", "fail", "insufficient-evidence"]},
+    "execution": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["command", "exit_code", "evidence_artifact_id", "result_json_pointer"], "properties": {"command": {"type": "string", "minLength": 1}, "exit_code": {"type": "integer"}, "evidence_artifact_id": {"$ref": "#/$defs/id"}, "result_json_pointer": {"type": "string", "pattern": "^/"}}}},
+    "artifacts": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["artifact_id", "path", "sha256", "scope", "media_type", "provenance", "lineage_role", "dataset_ids"], "properties": {"artifact_id": {"$ref": "#/$defs/id"}, "path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "scope": {"$ref": "#/$defs/scope"}, "media_type": {"type": "string", "minLength": 1}, "provenance": {"$ref": "#/$defs/provenance"}, "lineage_role": {"enum": ["data", "neutral"]}, "dataset_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}, "provenance_json_pointer": {"type": "string", "pattern": "^/"}, "members": {"type": "object", "additionalProperties": false, "required": ["json_pointer", "path_field", "sha256_field", "scope"], "properties": {"json_pointer": {"type": "string", "pattern": "^/"}, "path_field": {"type": "string", "minLength": 1}, "sha256_field": {"type": "string", "minLength": 1}, "scope": {"$ref": "#/$defs/scope"}, "path_prefix": {"type": "string"}}}}}},
+    "requirements": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["requirement_id", "kind", "artifact_id", "json_pointer", "comparison", "expected"], "properties": {"requirement_id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["metric", "count"]}, "artifact_id": {"$ref": "#/$defs/id"}, "json_pointer": {"type": "string", "pattern": "^/"}, "comparison": {"enum": ["eq", "ne", "ge", "gt", "le", "lt"]}, "expected": {"type": ["integer", "number", "string", "boolean"]}, "count_role": {"enum": ["observed", "evaluated_rows"]}}}}
+  },
+  "$defs": {"id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"}, "scope": {"enum": ["repository", "platform"]}, "provenance": {"enum": ["synthetic", "real", "mixed"]}}
+}

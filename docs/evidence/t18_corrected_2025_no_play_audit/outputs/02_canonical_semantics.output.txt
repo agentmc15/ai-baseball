@@ -1,0 +1,69 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+{
+  "annual_rows": {
+    "batting": 5272,
+    "pitching": 6914
+  },
+  "coverage_cells": 180,
+  "coverage_sums": {
+    "complete_game_count": 21122,
+    "eligible_game_denominator": 21450,
+    "expected_team_game_count": 21450,
+    "missing_canonical_game_count": 0,
+    "observed_game_denominator": 21450,
+    "observed_team_game_count": 21450,
+    "partial_game_count": 0,
+    "quarantine_count": 0,
+    "scheduled_game_count": 21360,
+    "unexpected_observed_team_game_count": 0,
+    "unresolved_expected_team_game_count": 0
+  },
+  "game_flags": {
+    "no_play": 119,
+    "played": 10606
+  },
+  "game_types": {
+    "D": 24,
+    "L": 44,
+    "R": 10621,
+    "W": 36
+  },
+  "no_play_statuses": {
+    "Cancelled": 117,
+    "Postponed": 2
+  },
+  "population_null_dimensions": 0,
+  "population_observations": {
+    "full_season_roster": 11777,
+    "game_result": 627850
+  },
+  "population_sources_by_row": {
+    "full_season_roster": 11777,
+    "game_result": 12067
+  },
+  "regular": {
+    "games": 10508,
+    "organizations": 30,
+    "teams": 202
+  },
+  "result": "PASS",
+  "teamgames_by_level": {
+    "AA": 4186,
+    "AAA": 4510,
+    "Complex": 1786,
+    "DSL": 2974,
+    "High-A": 3994,
+    "Single-A": 4000
+  },
+  "teams_by_level": {
+    "AA": 30,
+    "AAA": 30,
+    "Complex": 30,
+    "DSL": 52,
+    "High-A": 30,
+    "Single-A": 30
+  }
+}

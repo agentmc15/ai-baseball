@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.1.0",
+  "evidence_id": "t18-training-readiness-pending",
+  "gate": "training-readiness",
+  "provenance": "real",
+  "dataset_ids": [
+    "t18-training-readiness"
+  ],
+  "model_ids": [],
+  "execution": [
+    {
+      "command": "offline-training-readiness-audit",
+      "exit_code": 0,
+      "evidence_artifact_id": "training-readiness-report-platform",
+      "result_json_pointer": "/executions/0"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "training-readiness-report-platform",
+      "path": "training/readiness/training_readiness_audit.v1.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scope": "platform",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "data",
+      "dataset_ids": [
+        "t18-training-readiness"
+      ],
+      "provenance_json_pointer": "/provenance",
+      "members": {
+        "json_pointer": "/platform_members",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "platform",
+        "path_prefix": ""
+      }
+    },
+    {
+      "artifact_id": "training-readiness-report-repository",
+      "path": "training/readiness/training_readiness_audit.v1.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scope": "platform",
+      "media_type": "application/json",
+      "provenance": "real",
+      "lineage_role": "neutral",
+      "dataset_ids": [
+        "t18-training-readiness"
+      ],
+      "provenance_json_pointer": "/provenance",
+      "members": {
+        "json_pointer": "/repository_members",
+        "path_field": "path",
+        "sha256_field": "sha256",
+        "scope": "repository",
+        "path_prefix": ""
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "independent-readiness-audit-passed",
+      "kind": "metric",
+      "artifact_id": "training-readiness-report-platform",
+      "json_pointer": "/verdict",
+      "comparison": "eq",
+      "expected": "pass"
+    },
+    {
+      "requirement_id": "all-mandatory-annual-baselines-ready",
+      "kind": "count",
+      "artifact_id": "training-readiness-report-platform",
+      "json_pointer": "/summary/ready_mandatory_annual_spec_count",
+      "comparison": "eq",
+      "expected": 3,
+      "count_role": "evaluated_rows"
+    }
+  ],
+  "declared_verdict": null
+}

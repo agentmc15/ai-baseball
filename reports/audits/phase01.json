@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.1",
+  "audit_id": "phase01-foundation-2026-09-05",
+  "task_id": "T05",
+  "reviewer_role": "independent-red-team",
+  "scope": {
+    "decisions": ["D1", "D2", "D3"],
+    "contracts": ["C1", "C2", "C3", "C4"],
+    "tasks": ["T01", "T02", "T03", "T04"]
+  },
+  "provenance": "synthetic",
+  "dataset_ids": ["baseball-fixture:1.0.1", "source-admission:2026-09-05"],
+  "model_ids": [],
+  "summary": {
+    "prerequisite_test_count": 94,
+    "audited_controls": 12,
+    "hard_findings_open": 0,
+    "hard_findings_resolved": 4
+  },
+  "executions": [
+    {"source_id": "t01-foundation-tests", "command": ".venv/bin/python -m pytest tests/test_scaffold.py tests/test_layering.py tests/test_legacy_inventory.py -q", "exit_code": 0, "tests": ["tests/test_scaffold.py", "tests/test_layering.py", "tests/test_legacy_inventory.py"]},
+    {"source_id": "t01-legacy-cli", "command": ".venv/bin/python -m baseball_app legacy check --manifest docs/legacy_inventory.json", "exit_code": 0, "tests": ["docs/legacy_inventory.json"]},
+    {"source_id": "t02-source-tests", "command": ".venv/bin/python -m pytest tests/contracts/test_source_registry.py -q", "exit_code": 0, "tests": ["tests/contracts/test_source_registry.py"]},
+    {"source_id": "t02-source-cli", "command": ".venv/bin/python -m baseball_app sources validate --registry config/sources.yaml --require-probe-evidence", "exit_code": 0, "tests": ["config/sources.yaml", "tests/fixtures/sources/probe_evidence.json"]},
+    {"source_id": "t03-fixture-tests", "command": ".venv/bin/python -m pytest tests/contracts/test_fixture_integrity.py -q", "exit_code": 0, "tests": ["tests/contracts/test_fixture_integrity.py"]},
+    {"source_id": "t04-core-tests", "command": ".venv/bin/python -m pytest tests/core/test_contracts.py tests/core/test_temporal.py tests/core/test_transport.py tests/core/test_storage.py tests/core/test_publication.py -q", "exit_code": 0, "tests": ["tests/core/test_contracts.py", "tests/core/test_temporal.py", "tests/core/test_transport.py", "tests/core/test_storage.py", "tests/core/test_publication.py"]}
+  ],
+  "findings": [
+    {"finding_id": "T05-R1", "status": "resolved", "summary": "Gate accepted hash-list summaries without checking their member files.", "regression": "Missing or altered legacy, fixture, and core member artifacts now fail transitive verification."},
+    {"finding_id": "T05-R2", "status": "resolved", "summary": "A nonzero declared execution status was ignored.", "regression": "Execution declarations now match structured results and require exit status zero."},
+    {"finding_id": "T05-R3", "status": "resolved", "summary": "Top-level real provenance could conceal synthetic artifact evidence.", "regression": "Real-evidence mode now checks artifact lineage and embedded provenance."},
+    {"finding_id": "T05-R4", "status": "resolved", "summary": "Boolean metrics and zero evaluated-row counts could pass numeric requirements.", "regression": "Scalar types are checked strictly and evaluated-row counts have an explicit positive-evidence role."}
+  ],
+  "limitations": [
+    "Phase 1 evidence is synthetic and contract-focused; it does not establish real historical coverage or model validity.",
+    "D3 is accepted only at its Phase 1 boundary: CLI/package entry points exist, while API and Streamlit delivery belong to later tasks."
+  ],
+  "declared_verdict": "pass"
+}

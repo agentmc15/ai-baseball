@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "purpose": "Standalone read-only T05 supplement closing the two T04 retained-audit coverage gaps without altering the original seven-program bundle.",
+  "program": {
+    "path": "docs/evidence/t18_corrected_2025_no_play_audit/verify_supplement.py",
+    "sha256": "5aa629687d2d48ec774c242234e0f0bf3671b7e4cf3d6da2dd8547966f1316d0"
+  },
+  "rerun": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python docs/evidence/t18_corrected_2025_no_play_audit/verify_supplement.py",
+    "working_directory": "repository root",
+    "execution": "direct read-only Python with stdlib and existing PyArrow; no shell, network, acquisition, or data writes"
+  },
+  "literal_input_pins_from_review": {
+    "current_wrapper": {
+      "path": "var/mlb-platform/training/annual/milb/2025/manifest.json",
+      "sha256": "a9a071ed088bdc65b9da7409d673da4cb6dd7f28ab76774bab3fe3c9f84264a1"
+    },
+    "corrected_snapshot_manifest": {
+      "path": "var/mlb-platform/milb/snapshots/milb-2025-2025-bd9cb1795fc2cec1/manifest.json",
+      "sha256": "fa098c069c28d9b3b26dad26997d98aead72aa288241efb9a4a040845b690161"
+    },
+    "failed_snapshot_manifest": {
+      "path": "var/mlb-platform/milb/snapshots/milb-2025-2025-7739fa586423c8a2/manifest.json",
+      "sha256": "bd3186f1b6a6a926239562ef4d07b1af9778a9cbf4b0a22e25bd5dc5fd9065bc"
+    },
+    "preservation_aliases": [
+      {"path": "var/mlb-platform/training/annual/milb/2025/manifest.pre-canonical-level-repair.495245212a5ab1c9.json", "sha256": "495245212a5ab1c98b84637ff5af42a3001ea9a0c5b8abf57a7eb7bf6fce389b"},
+      {"path": "var/mlb-platform-before-level-replay-20260907/training/annual/milb/2025/manifest.json", "sha256": "495245212a5ab1c98b84637ff5af42a3001ea9a0c5b8abf57a7eb7bf6fce389b"},
+      {"path": "var/mlb-platform/training/annual/milb/2025/manifest.pre-no-play-shell-repair.01eab64ef273868c.json", "sha256": "01eab64ef273868cca4dee9b3eaf5bf30c88edd9f24a612bd165973677258708"},
+      {"path": "var/mlb-platform-before-no-play-replay-20260907/training/annual/milb/2025/manifest.json", "sha256": "01eab64ef273868cca4dee9b3eaf5bf30c88edd9f24a612bd165973677258708"}
+    ],
+    "monthly_manifests": [
+      {"month": 1, "snapshot_suffix": "3b159ebf2a4d1c80", "sha256": "2aaa8ec09a892a58ffc4998ed90a6091695e9619652cb2ea1d773aa4952c2b28", "record_sha256": "79c330934dcf6cefdc7bad6935ba6491226b15da54ee4fe2640d1899489e7348"},
+      {"month": 2, "snapshot_suffix": "020546d21efa647c", "sha256": "8ce339f9f75ddcc2d142b16f8c40ea2dbf032690b4e8f026cfad9b9b4f192d60", "record_sha256": "a20a678d62536d0b222308ea425c68902d33a5989c19783fd0f0a17842c09a0d"},
+      {"month": 3, "snapshot_suffix": "249d2c5df43d772f", "sha256": "947993067c5391793b7348d611e490b9df2c650a48a3ac7a775500c26aea5607", "record_sha256": "2b29e6cb19ac95b814f50d10b711c7b6c80b26d84c6ef2201fbb0334b9df9f0b"},
+      {"month": 4, "snapshot_suffix": "0b5e72dbd7ccc938", "sha256": "76f3cc8381759181d6d97a1db59d468c4bdd80947e12ce7b80b72abb3dd136c7", "record_sha256": "742450bbc764811293a877e3d6f2492d06e8995770f1fe94b5833a2912f9c0ab"},
+      {"month": 5, "snapshot_suffix": "ea3a05689af9ed14", "sha256": "61c59a0c768550e54c2d0ad36a4f2479bf385af036b9da5f1c35cf99d8afa3ff", "record_sha256": "abb97d67356a4223ec50e2cef9e2156a5fee87b3eb99222f4f909d365031ef50"},
+      {"month": 6, "snapshot_suffix": "5065d7f524180681", "sha256": "c29ccd2a55f04deea51097a3bd5dc0059310ebde49b39f63a07ead33ae4b3db2", "record_sha256": "1a4329dffcedd220ade341e53ba16dd42e62338c0005fe19e418969ba9146a70"},
+      {"month": 7, "snapshot_suffix": "3fdb5e8f496a0be2", "sha256": "7a121e0cdd66f0efa7211e49a4dbba088d467d4590d9bcf743d3d352671f7e1f", "record_sha256": "3c3ad86eb268e797c49472f214f66b6ed761d56623e3dd3d44df4fe1edf1c0b2"},
+      {"month": 8, "snapshot_suffix": "0caabbb64eed3b47", "sha256": "cb8bb0fc795014b5bc39b50c6e267665013ab7e294fd0e16b1b258fb8349cdde", "record_sha256": "0fba5366842b8dda40062f4c47339bb910f94a3f02de856e3b07b820cfbb9ff3"},
+      {"month": 9, "snapshot_suffix": "4a2b9f353cc2739a", "sha256": "33db0e9d6c6d08cdc194841af6cc65028515e67af58b7d8036accbf85cadb2d4", "record_sha256": "b90e81a8a310c32f840ad2198b22bc6dfb58e03ed17ed53a63b8ec90dae3d963"},
+      {"month": 10, "snapshot_suffix": "b18673c75cb517cc", "sha256": "f0fe487db94a10483522f36fb03cb9d4587e68811561b186f75fceffcc9f5a0e", "record_sha256": "f65d94a6856d05fd4c8b9bc157e1862b6bc89c6023b70c5f9b8d50370de4171f"},
+      {"month": 11, "snapshot_suffix": "0ea7e6590543b430", "sha256": "6d69c36f4168b4afab0998ebfa610c94019130990977d10ddbc5070fdd6ee0d7", "record_sha256": "ac0377f109e61442b5f99c30ea74c8b1a8ce66fdc11e64b15852cb59bc210159"},
+      {"month": 12, "snapshot_suffix": "da88250d691929db", "sha256": "3d6fbfa36118c2009bfe0bbe307ad370f3c84954ae5bcf20e6d1cae3dddcae31", "record_sha256": "e1aea80e74f3240d0a6611f1f34f606f97be28b989326ade719024931759225a"}
+    ]
+  },
+  "checks": [
+    "Authenticates the failed manifest and every one of its 12 declared artifacts before archive comparison or any old-snapshot use.",
+    "Compares all 13 failed-snapshot files byte-for-byte to the preserved before-no-play archive and authenticates four literal preservation-wrapper/live-alias pins.",
+    "Authenticates current wrapper, corrected snapshot, every corrected artifact, each literal monthly manifest/record, and every declared monthly artifact before no-play inspection.",
+    "Requires each nonempty monthly team_game schema to be exactly eight metadata fields plus 16 canonical performance fields; a zero-row _empty placeholder is accepted only when that month has no no-play games.",
+    "Requires exactly two incomplete team rows per no-play game and finite non-bool, non-null numeric zero in every performance field; unexpected columns and nonzero values fail nonzero."
+  ],
+  "observed_run": {
+    "stdout_sha256": "83d5192d75e946e9c3545afe5808cddb8d60efb58c8123e79f000990eddc36bc",
+    "stderr_sha256": "a75ed675cc9c5ed6bb8431bfed04365d72e9c22281e713fd1a9d4196a13f7aed",
+    "result": "PASS",
+    "summary": "12 failed artifacts plus manifest compared; four aliases authenticated; 12 corrected and 144 monthly declared artifacts authenticated; 119 no-play games, 238 team rows, 16 numeric fields, 3,808 values checked, zero conflicting rows."
+  }
+}

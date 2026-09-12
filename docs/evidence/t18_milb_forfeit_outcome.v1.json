@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T01",
+  "parent_task": "T18",
+  "provenance": "real_authenticated_cache_replay",
+  "resolution_status": "resolved",
+  "training_ready": false,
+  "july_complete_claimed": false,
+  "t18_ready_claimed": false,
+  "resolution_summary": "Game 812068 now admits only its complete reconciled on-field performance while preserving typed terminal administrative-forfeit provenance. No canonical score or winner is synthesized from the conflicting played runs and administrative winner flags.",
+  "guardrails": {
+    "plan": {
+      "path": "tasks/kits/mlb-forfeit-outcome/PLAN.md",
+      "sha256": "b7ed404fbbfedba468576586a07f2d11c0018dab80cb4db4b7b42b3271983e57"
+    },
+    "tasks": {
+      "path": "tasks/kits/mlb-forfeit-outcome/TASKS.md",
+      "sha256": "dccd9fe6f2c83caa4ac56cf64ccd86d534a1323bb39ae38ea1e372f7b85d8e3e"
+    },
+    "network_used": false,
+    "collector_restarted": false,
+    "source_policy_changed": false,
+    "model_or_feature_work": false,
+    "nested_agents_used": false
+  },
+  "raw_bindings": {
+    "schedule": {
+      "state_key": "schedule:2025:16:2025-07-01:2025-07-31",
+      "state_sha256": "e22e1ad9a7b87d99e48aa5caca73e95e7efc457d0d4e4e754f938f14bbb3f6d9",
+      "request_scope": {
+        "kind": "schedule",
+        "season": 2025,
+        "sport_id": 16,
+        "start_date": "2025-07-01",
+        "end_date": "2025-07-31"
+      },
+      "request_url": "https://statsapi.mlb.com/api/v1/schedule?sportId=16&startDate=2025-07-01&endDate=2025-07-31&gameType=R%2CF%2CD%2CL%2CW",
+      "retrieved_at": "2026-09-06T01:01:54.506384Z",
+      "metadata_path": "raw/mlb_statsapi/2026/09/06/86/862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b.c86e09607ffa9b5211cf.json",
+      "metadata_sha256": "3017a0719924695749298c773dc25397ab6f2189a11c37da4632c6e5a6fdd0b9",
+      "payload_path": "raw/mlb_statsapi/2026/09/06/86/862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b.bin.gz",
+      "payload_sha256": "862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b",
+      "compressed_payload_sha256": "c3ed9a6d42fa11461086c096318c71dff6a0be056f95fae95105af013879b4a3",
+      "source_revision": "sha256:862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b",
+      "validated_row_count": 869,
+      "game_812068_row_sha256": "407ee1fca2ee59de653a857b7eafff5534e351dcadca8d2a5bf9c89e78a86e29"
+    },
+    "boxscore": {
+      "state_key": "boxscore:812068",
+      "state_sha256": "e22e1ad9a7b87d99e48aa5caca73e95e7efc457d0d4e4e754f938f14bbb3f6d9",
+      "request_scope": {
+        "kind": "boxscore",
+        "game_pk": 812068
+      },
+      "request_url": "https://statsapi.mlb.com/api/v1/game/812068/boxscore",
+      "retrieved_at": "2026-09-06T05:38:19.583734Z",
+      "metadata_path": "raw/mlb_statsapi/2026/09/06/59/59979bb5083102b8ae7064dac14904d107952b83dced5795bc04f67241db4b97.98dc2b6e661c923cf5b9.json",
+      "metadata_sha256": "eb7628130b15f0c88cf92563ec3fc3de43931f646595a782adb88683f28db5fc",
+      "payload_path": "raw/mlb_statsapi/2026/09/06/59/59979bb5083102b8ae7064dac14904d107952b83dced5795bc04f67241db4b97.bin.gz",
+      "payload_sha256": "59979bb5083102b8ae7064dac14904d107952b83dced5795bc04f67241db4b97",
+      "compressed_payload_sha256": "abd397b3ea0e70155aa91e70e52f0ec0243234b1187234b6ea898924d1c27f55",
+      "source_revision": "sha256:59979bb5083102b8ae7064dac14904d107952b83dced5795bc04f67241db4b97",
+      "validated_row_count": 1
+    }
+  },
+  "failed_july_snapshot": {
+    "snapshot_id": "milb-2025-2025-2b04df6ca9fbc443",
+    "manifest_path": "var/mlb-platform/milb/snapshots/milb-2025-2025-2b04df6ca9fbc443/manifest.json",
+    "manifest_sha256": "1ab7ba88362d1f500d746bbc3fe5512b5ceb9f8883e1844b4dfd9c1adf9905b7",
+    "incomplete_path": "var/mlb-platform/milb/snapshots/milb-2025-2025-2b04df6ca9fbc443/incomplete.json",
+    "incomplete_sha256": "b895f094a4d3aa7bd9845660ef2411a4ad51d99be84de823bd669970924c303e",
+    "incomplete_value": [
+      {
+        "game_pk": 812068,
+        "kind": "boxscore",
+        "reason": "game outcome is partial"
+      }
+    ],
+    "preserved_immutable": true
+  },
+  "failed_acquisition_attempt": {
+    "attempt_id": "89e01fbeb4094983ba2dfeaf201846f5",
+    "record_sha256": "3454b386a34ce61c1a74db810c8e6053d59637b67dfe49c57ec74bf4025504b7",
+    "stdout_sha256": "37127cab8a9995c86c77a4d4c6ab2365b8e7cf9e46a9c642e31f415d18729d68",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "game_812068": {
+    "identity": {
+      "game_pk": 812068,
+      "game_guid": "b207a814-aba6-4b65-81a3-b9a4090c8dec",
+      "season": "2025",
+      "game_type": "R",
+      "sport_id": 16,
+      "official_date": "2025-07-04",
+      "away_team_id": 623,
+      "home_team_id": 2131
+    },
+    "typed_terminal_evidence": {
+      "abstractGameState": "Final",
+      "abstractGameCode": "F",
+      "codedGameState": "R",
+      "detailedState": "Forfeit",
+      "statusCode": "RI",
+      "reason": "Ineligible"
+    },
+    "source_result_conflict_preserved": {
+      "schedule_away_score": 7,
+      "schedule_home_score": 5,
+      "schedule_away_isWinner": false,
+      "schedule_home_isWinner": true,
+      "canonical_score_emitted": false,
+      "canonical_winner_emitted": false
+    },
+    "normalized_game_behavior": {
+      "source_status": "Forfeit",
+      "completion_status": "terminal_final",
+      "performance_status": "completed_on_field",
+      "official_result_basis": "administrative_forfeit",
+      "official_result_reason": "Ineligible",
+      "is_complete": true,
+      "is_partial": false
+    },
+    "reconciled_performance": {
+      "team_game_rows": 2,
+      "player_game_batting_rows": 19,
+      "player_game_pitching_rows": 8,
+      "away": {
+        "plate_appearances": 39,
+        "runs": 7,
+        "hits": 9,
+        "pitching_outs": 27
+      },
+      "home": {
+        "plate_appearances": 40,
+        "runs": 5,
+        "hits": 8,
+        "pitching_outs": 27
+      },
+      "mandatory_and_additive_checks": "passed through the production normalizer"
+    }
+  },
+  "behavioral_fence": {
+    "accepted": "Only the exact typed terminal Final/F administrative-forfeit status with RI/R codes, a nonempty reason, one typed schedule winner flag, matching typed box/schedule team identities, and complete reconciled box performance.",
+    "rejected_or_partial": "Non-final, mistyped, winner-incoherent, missing-box, mandatory-field-partial, statistically incoherent, and identity-conflicting forfeits.",
+    "unchanged_controls": "Ordinary Final remains an on-field terminal final; cancelled no-play remains not_played; linked lifecycle evidence recognizes the typed forfeit tail without relaxing alias or lifecycle rules.",
+    "administrative_result_limitation": "The canonical output records the administrative-forfeit basis and source reason but intentionally records no score or winner because the cache does not provide a non-conflicting official score representation.",
+    "fresh_july_replay": "permitted after acceptance but not performed by this task"
+  },
+  "owned_code_hashes": {
+    "statsapi_milb": {
+      "path": "src/milb_engine/statsapi_milb.py",
+      "prior_sha256": "e60807febf82fc054c8cb72a49a2568a49f83c94787d569a271b7e13136f9da3",
+      "current_sha256": "e8d3f1d363f34f71302d0df83883a1442387b4a84ef17b78943e83a1c1007fff"
+    },
+    "forfeit_regression": {
+      "path": "tests/ingest/test_milb_forfeit_outcome.py",
+      "prior_sha256": null,
+      "prior_state": "absent",
+      "current_sha256": "dc13042792783a7ec380ce88f9cd2851b1848ff3fa7299810900b4c1f06e25a2"
+    },
+    "ingest_integration": {
+      "path": "src/milb_engine/ingest.py",
+      "prior_sha256": "d29c26be48c23f352bc9dae00fa511c767185a5830e1ec5f67dbe8018173e2db",
+      "current_sha256": "d29c26be48c23f352bc9dae00fa511c767185a5830e1ec5f67dbe8018173e2db",
+      "edited": false,
+      "reason": "No manifest integration change was needed; existing is_complete/is_partial handling consumes the qualified result. The typed distinction is additive on normalized game rows."
+    }
+  },
+  "verification": [
+    {
+      "command": ".venv/bin/python -m pytest tests/ingest/test_milb_forfeit_outcome.py -q",
+      "exit_code": 0,
+      "result": "17 passed in 1.25s",
+      "test_count": 17
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/ingest/test_milb_forfeit_outcome.py tests/ingest/test_milb_lifecycle_repair.py tests/ingest/test_milb_pilot_repairs.py tests/ingest/test_milb_pending_acquisition.py -q",
+      "exit_code": 0,
+      "result": "72 passed in 5.25s",
+      "test_count": 72
+    },
+    {
+      "command": ".venv/bin/python -c 'import json; from pathlib import Path; r=json.loads(Path(\"docs/evidence/t18_milb_forfeit_outcome.v1.json\").read_text()); assert r[\"resolution_status\"] == \"resolved\" and r[\"training_ready\"] is False'",
+      "exit_code": 0,
+      "result": "assertions passed"
+    }
+  ],
+  "remaining_gaps": [
+    "The preserved sources do not establish a non-conflicting official administrative score, so none is emitted.",
+    "The failed July snapshot remains incomplete and immutable; this task did not perform the authorized future replay.",
+    "Completion chronology remains conservative and outside this task; July, annual, T18, and training readiness are not claimed."
+  ],
+  "runtime_identity": {
+    "planned_task_pin": "strong",
+    "planned_policy_resolution": "Sol",
+    "dispatched_assignment": "compatibility prompt for kit mlb-forfeit-outcome task T01",
+    "observed_runtime_model": null,
+    "observed_runtime_role": null,
+    "observation": "Runtime identity was not exposed to this task and is not inferred from the plan or dispatch."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "fixture_kind": "synthetic_adversarial",
+  "schema_version": "1.0.0",
+  "notice": "Fictional games and statistics designed for hand arithmetic.",
+  "games": [
+    {"game_id": "game-dh-1", "official_date": "2025-07-10", "doubleheader_number": 1, "home_team_id": "mesa-mlb", "away_team_id": "harbor-mlb", "scheduled_at": "2025-07-10T18:00:00Z", "started_at": "2025-07-10T18:02:00Z", "completed_at": "2025-07-10T20:11:00Z", "status": "final"},
+    {"game_id": "game-dh-2", "official_date": "2025-07-10", "doubleheader_number": 2, "home_team_id": "mesa-mlb", "away_team_id": "harbor-mlb", "scheduled_at": "2025-07-10T22:00:00Z", "started_at": "2025-07-10T22:08:00Z", "completed_at": "2025-07-11T00:37:00Z", "status": "final"},
+    {"game_id": "game-suspended", "official_date": "2025-07-11", "doubleheader_number": null, "home_team_id": "harbor-mlb", "away_team_id": "mesa-mlb", "scheduled_at": "2025-07-11T23:00:00Z", "started_at": "2025-07-11T23:04:00Z", "completed_at": "2025-07-13T18:44:00Z", "status": "final", "segments": [{"segment_number": 1, "started_at": "2025-07-11T23:04:00Z", "suspended_at": "2025-07-12T00:20:00Z"}, {"segment_number": 2, "resumed_at": "2025-07-13T17:00:00Z", "completed_at": "2025-07-13T18:44:00Z"}]},
+    {"game_id": "game-switch", "official_date": "2025-07-14", "doubleheader_number": null, "home_team_id": "mesa-mlb", "away_team_id": "harbor-mlb", "scheduled_at": "2025-07-14T19:00:00Z", "started_at": "2025-07-14T19:01:00Z", "completed_at": "2025-07-14T21:32:00Z", "status": "final"}
+  ],
+  "canonical_batting_events": [
+    {"event_id": "pa-001", "game_id": "game-dh-1", "segment_number": 1, "person_id": "person-jl-hitter", "pitcher_throws": "R", "actual_batting_side": "L", "pa": 1, "ab": 1, "h": 1, "hr": 0, "bb": 0, "so": 0, "sf": 0, "tb": 1, "rbi": 0},
+    {"event_id": "pa-002", "game_id": "game-dh-1", "segment_number": 1, "person_id": "person-two-way", "pitcher_throws": "L", "actual_batting_side": "R", "pa": 1, "ab": 0, "h": 0, "hr": 0, "bb": 1, "so": 0, "sf": 0, "tb": 0, "rbi": 0},
+    {"event_id": "pa-003", "game_id": "game-dh-2", "segment_number": 1, "person_id": "person-jl-hitter", "pitcher_throws": "L", "actual_batting_side": "R", "pa": 1, "ab": 1, "h": 1, "hr": 1, "bb": 0, "so": 0, "sf": 0, "tb": 4, "rbi": 2},
+    {"event_id": "pa-004", "game_id": "game-dh-2", "segment_number": 1, "person_id": "person-two-way", "pitcher_throws": "R", "actual_batting_side": "L", "pa": 1, "ab": 1, "h": 0, "hr": 0, "bb": 0, "so": 1, "sf": 0, "tb": 0, "rbi": 0},
+    {"event_id": "pa-005", "game_id": "game-suspended", "segment_number": 1, "person_id": "person-jl-hitter", "pitcher_throws": "R", "actual_batting_side": "L", "pa": 1, "ab": 1, "h": 1, "hr": 0, "bb": 0, "so": 0, "sf": 0, "tb": 2, "rbi": 0},
+    {"event_id": "pa-006", "game_id": "game-suspended", "segment_number": 2, "person_id": "person-two-way", "pitcher_throws": "L", "actual_batting_side": "R", "pa": 1, "ab": 0, "h": 0, "hr": 0, "bb": 0, "so": 0, "sf": 1, "tb": 0, "rbi": 1},
+    {"event_id": "pa-007", "game_id": "game-switch", "segment_number": 1, "person_id": "person-jl-hitter", "pitcher_throws": "R", "actual_batting_side": "L", "pa": 1, "ab": 1, "h": 0, "hr": 0, "bb": 0, "so": 0, "sf": 0, "tb": 0, "rbi": 0},
+    {"event_id": "pa-008", "game_id": "game-switch", "segment_number": 1, "person_id": "person-two-way", "pitcher_throws": "L", "actual_batting_side": "R", "pa": 1, "ab": 0, "h": 0, "hr": 0, "bb": 1, "so": 0, "sf": 0, "tb": 0, "rbi": 0}
+  ],
+  "team_fetches": [
+    {"fetch_id": "fetch-dh1-mesa", "requested_team_id": "mesa-mlb", "game_id": "game-dh-1", "event_ids": ["pa-001", "pa-002"]},
+    {"fetch_id": "fetch-dh1-harbor", "requested_team_id": "harbor-mlb", "game_id": "game-dh-1", "event_ids": ["pa-001", "pa-002"]},
+    {"fetch_id": "fetch-dh2-mesa", "requested_team_id": "mesa-mlb", "game_id": "game-dh-2", "event_ids": ["pa-003", "pa-004"]},
+    {"fetch_id": "fetch-dh2-harbor", "requested_team_id": "harbor-mlb", "game_id": "game-dh-2", "event_ids": ["pa-003", "pa-004"]},
+    {"fetch_id": "fetch-susp-mesa", "requested_team_id": "mesa-mlb", "game_id": "game-suspended", "event_ids": ["pa-005", "pa-006"]},
+    {"fetch_id": "fetch-susp-harbor", "requested_team_id": "harbor-mlb", "game_id": "game-suspended", "event_ids": ["pa-005", "pa-006"]},
+    {"fetch_id": "fetch-switch-mesa", "requested_team_id": "mesa-mlb", "game_id": "game-switch", "event_ids": ["pa-007", "pa-008"]},
+    {"fetch_id": "fetch-switch-harbor", "requested_team_id": "harbor-mlb", "game_id": "game-switch", "event_ids": ["pa-007", "pa-008"]}
+  ],
+  "pitching_lines": [
+    {"line_id": "pitch-line-1", "game_id": "game-dh-1", "person_id": "person-jl-pitcher", "outs": 17, "source_innings_notation": "5.2"},
+    {"line_id": "pitch-line-2", "game_id": "game-dh-2", "person_id": "person-two-way", "outs": 3, "source_innings_notation": "1.0"},
+    {"line_id": "pitch-line-3", "game_id": "game-suspended", "person_id": "person-jl-pitcher", "outs": 4, "source_innings_notation": "1.1"}
+  ]
+}

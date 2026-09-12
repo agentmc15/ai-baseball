@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "status": "independent_source_adapter_and_driver_pass",
+  "actual_training_ready": false,
+  "files": {
+    "src/milb_engine/period_aggregates.py": "c906135249836f5b18f0031339cfd0bfda0173189b406fd99b26960a92682d90",
+    "tests/ingest/test_milb_period_aggregates.py": "ee0b507b4c929d21bf60b919c7297306ed7816b7c165fc6f85f2703894645103",
+    "config/sources.t18.period_aggregates.v1.json": "9c8a16e0bc984a537ba3d3aa550c183661593cdf50ae5ce0a3edef8a9e55398c",
+    "scripts/acquire_milb_period_aggregates.py": "b4e83009f6821e01423dee69e4947f42e6bde50764a3f3d6b165ff6901391984",
+    "tests/ingest/test_milb_period_driver.py": "3645afb2e037481193ad12f5c43878e0f98498b15f3964c28e407d940ed7b8df"
+  },
+  "validation": {
+    "parent_focused_tests": 31,
+    "independent_astra_focused_tests": 31,
+    "owner_ingest_suite_tests": 187,
+    "frozen_T17_files_unchanged": 17,
+    "live_offline_driver_stdout_identical": true
+  },
+  "actual_bounded_index": "training/acquisition/milb-periods/8454e9ece3a3379249f74c10308a42517bda968b5f2386c8029a835b7f048b88.json",
+  "actual_bounded_index_sha256": "8454e9ece3a3379249f74c10308a42517bda968b5f2386c8029a835b7f048b88",
+  "actual_scope": {
+    "season": 2025,
+    "sport": 11,
+    "team": 451,
+    "date": "2025-04-03",
+    "batting_rows": 13,
+    "pitching_rows": 9,
+    "batting_PA": 75,
+    "pitching_BF": 61,
+    "pitching_outs": 43
+  },
+  "repaired_review_findings": [
+    "unsupported public query sports/eras/2020 and intraday values",
+    "replay raw catalog/pages before persistence to reject altered counts/readiness",
+    "prefilter sidecar URLs before loading unrelated archive payloads"
+  ],
+  "remaining": [
+    "exact-period feature and dated context integration",
+    "independent population and schedule coverage",
+    "aggregate-specific annual and real-readiness replay",
+    "required full historical acquisition"
+  ],
+  "scope_note": "Accepts additive source mechanics and bounded actual validation only; existing game-backed artifacts and gates are unchanged."
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rangers-ai.local/schemas/statcast_milb_import_manifest.json",
+  "title": "Covered MiLB Statcast manual export manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_id",
+    "exported_at",
+    "season",
+    "level",
+    "date_from",
+    "date_to",
+    "coverage_basis",
+    "venue_ids",
+    "filters",
+    "payload_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "source_id": {"const": "baseball_savant_milb"},
+    "exported_at": {"type": "string", "format": "date-time"},
+    "season": {"type": "integer", "minimum": 2021, "maximum": 2026},
+    "level": {"type": "string", "minLength": 1},
+    "date_from": {"type": "string", "format": "date"},
+    "date_to": {"type": "string", "format": "date"},
+    "coverage_basis": {
+      "enum": ["fsl_since_2021", "pcl_2022", "charlotte_home_2022", "all_aaa_since_2023"]
+    },
+    "venue_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": ["integer", "string"]}
+    },
+    "filters": {"type": "object", "minProperties": 1},
+    "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

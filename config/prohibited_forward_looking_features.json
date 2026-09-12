@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "catalog": "tracking_pregame_prohibited",
+  "fields": [
+    "batter_days_until_next_game",
+    "delta_home_win_exp",
+    "delta_run_exp",
+    "pitcher_days_until_next_game",
+    "post_away_score",
+    "post_bat_score",
+    "post_fld_score",
+    "post_home_score"
+  ],
+  "policy": "Retain these fields only in immutable raw source payloads. They cannot enter general pregame feature snapshots."
+}

@@ -1,0 +1,12 @@
+{
+  "teams": {"river-cats": 10, "pine-foxes": 20},
+  "people": {
+    "person-jl-hitter": 101,
+    "person-jl-pitcher": 102,
+    "person-two-way": 103,
+    "person-nondebut": 104,
+    "person-trade-rehab": 105,
+    "person-incomplete": 106,
+    "person-reentry": 107
+  }
+}

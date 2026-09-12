@@ -1,0 +1,20 @@
+{
+  "fixture_kind": "synthetic_adversarial",
+  "schema_version": "1.0.0",
+  "notice": "Fictional availability and label windows for exact UTC cutoff tests.",
+  "feature_cutoff": "2026-07-01T12:00:00Z",
+  "fit_cutoff": "2026-07-01T12:00:00Z",
+  "observations": [
+    {"observation_id": "feature-original", "revision_of": null, "event_at": "2026-06-30T20:00:00Z", "available_at": "2026-06-30T21:00:00Z", "retrieved_at": "2026-06-30T21:05:00Z", "value": 1, "expected_eligible": true, "expected_reason": "eligible"},
+    {"observation_id": "feature-late-revision", "revision_of": "feature-original", "event_at": "2026-06-30T20:00:00Z", "available_at": "2026-07-02T09:00:00Z", "retrieved_at": "2026-07-02T09:02:00Z", "value": 2, "expected_eligible": false, "expected_reason": "available_after_cutoff"},
+    {"observation_id": "feature-future-poison", "revision_of": null, "event_at": "2026-07-02T01:00:00Z", "available_at": "2026-06-30T23:00:00Z", "retrieved_at": "2026-07-01T00:00:00Z", "value": 99, "expected_eligible": false, "expected_reason": "event_after_cutoff"},
+    {"observation_id": "feature-unknown-publication", "revision_of": null, "event_at": "2026-06-29T01:00:00Z", "available_at": null, "retrieved_at": "2026-07-01T00:00:00Z", "value": 4, "expected_eligible": false, "expected_reason": "availability_unknown"}
+  ],
+  "labels": [
+    {"label_id": "label-mature-one-year", "person_id": "person-jl-hitter", "target": "mlb_pa", "origin_at": "2024-01-01T00:00:00Z", "target_start": "2024-01-01T00:00:00Z", "target_end": "2025-01-01T00:00:00Z", "follow_up_complete_through": "2026-07-01T12:00:00Z", "value": 320, "data_state": "observed", "expected_mature": true},
+    {"label_id": "label-multiyear-crosses-fit", "person_id": "person-jl-hitter", "target": "three_year_mlb_pa", "origin_at": "2024-01-01T00:00:00Z", "target_start": "2024-01-01T00:00:00Z", "target_end": "2027-01-01T00:00:00Z", "follow_up_complete_through": "2026-07-01T12:00:00Z", "value": null, "data_state": "immature", "expected_mature": false},
+    {"label_id": "label-nondebut-zero", "person_id": "person-nondebut", "target": "twelve_month_mlb_pa", "origin_at": "2024-01-01T00:00:00Z", "target_start": "2024-01-01T00:00:00Z", "target_end": "2025-01-01T00:00:00Z", "follow_up_complete_through": "2025-01-01T00:00:00Z", "value": 0, "data_state": "genuine_zero", "expected_mature": true},
+    {"label_id": "label-incomplete-followup", "person_id": "person-incomplete", "target": "twelve_month_mlb_pa", "origin_at": "2025-01-01T00:00:00Z", "target_start": "2025-01-01T00:00:00Z", "target_end": "2026-01-01T00:00:00Z", "follow_up_complete_through": "2025-10-01T00:00:00Z", "value": null, "data_state": "incomplete_follow_up", "expected_mature": false},
+    {"label_id": "label-reentry-observed", "person_id": "person-reentry", "target": "twelve_month_mlb_pa", "origin_at": "2025-02-10T15:00:00Z", "target_start": "2025-02-10T15:00:00Z", "target_end": "2026-02-10T15:00:00Z", "follow_up_complete_through": "2026-07-01T12:00:00Z", "value": 42, "data_state": "observed_after_reentry", "expected_mature": true}
+  ]
+}

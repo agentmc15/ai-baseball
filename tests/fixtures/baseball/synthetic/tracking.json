@@ -1,0 +1,21 @@
+{
+  "fixture_kind": "synthetic_adversarial",
+  "schema_version": "1.0.0",
+  "notice": "Fictional coverage and observations; values exercise missingness and measurement-era handling.",
+  "measurement_eras": [
+    {"era_id": "statcast-through-2025", "valid_through": "2025-12-31", "plate_location_reference": "front_of_home_plate", "strike_zone_bounds": "operator_set"},
+    {"era_id": "statcast-2026-abs", "valid_from": "2026-01-01", "plate_location_reference": "middle_of_home_plate", "strike_zone_bounds": "abs_definition"}
+  ],
+  "coverage": [
+    {"coverage_id": "milb-2020", "season": 2020, "level": "MiLB", "metric": "games", "state": "structurally_unavailable", "eligible": 0, "observed": 0, "reason": "cancelled_affiliated_season"},
+    {"coverage_id": "fsl-2021", "season": 2021, "level": "Single-A", "metric": "pitch_tracking", "state": "partially_observed", "eligible": 2, "observed": 1, "reason": "covered_parks_only"},
+    {"coverage_id": "nondebut-2026", "season": 2026, "level": "MiLB", "person_id": "person-nondebut", "metric": "exit_velocity", "state": "uncovered", "eligible": 2, "observed": 0, "reason": "park_not_covered"},
+    {"coverage_id": "two-way-2026", "season": 2026, "level": "MLB", "person_id": "person-two-way", "metric": "abs_challenges", "state": "observed", "eligible": 2, "observed": 2, "reason": null}
+  ],
+  "observations": [
+    {"observation_id": "track-2025-1", "person_id": "person-jl-hitter", "season": 2025, "metric": "plate_location", "plate_x": 0.25, "plate_z": 2.5, "measurement_era": "statcast-through-2025"},
+    {"observation_id": "track-2026-1", "person_id": "person-jl-hitter", "season": 2026, "metric": "plate_location", "plate_x": 0.2, "plate_z": 2.45, "measurement_era": "statcast-2026-abs"},
+    {"observation_id": "track-zero-1", "person_id": "person-two-way", "season": 2026, "metric": "abs_challenges", "value": 0, "data_state": "measured_zero"},
+    {"observation_id": "track-missing-1", "person_id": "person-nondebut", "season": 2026, "metric": "exit_velocity", "value": null, "data_state": "uncovered"}
+  ]
+}

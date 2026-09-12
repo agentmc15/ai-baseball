@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T01",
+  "provenance": "real",
+  "resolution_status": "blocked",
+  "resolution_summary": "The authenticated July source contains two nonidentical rows for game 807472 with no explicit reciprocal lifecycle edge. The 2025-07-19 row's makeup description is not a source lifecycle field and cannot select a branch under the pinned resolver rule.",
+  "raw_bindings": [
+    {
+      "state_key": "schedule:2025:11:2025-07-01:2025-07-31",
+      "sport_id": 11,
+      "request_scope": {"kind": "schedule", "season": 2025, "sport_id": 11, "start_date": "2025-07-01", "end_date": "2025-07-31"},
+      "metadata_path": "raw/mlb_statsapi/2026/09/06/07/07e1946ce7a620f8ecb4329fa9db5797664c7c46ac072bdbf6685d5906f771ed.54ed31606399c4404d33.json",
+      "metadata_sha256": "03d607b54ac3b6faef5a8bba2f118363ed46472db8f594a69384736e0a0d7f23",
+      "request_url": "https://statsapi.mlb.com/api/v1/schedule?sportId=11&startDate=2025-07-01&endDate=2025-07-31&gameType=R%2CF%2CD%2CL%2CW",
+      "payload_path": "raw/mlb_statsapi/2026/09/06/07/07e1946ce7a620f8ecb4329fa9db5797664c7c46ac072bdbf6685d5906f771ed.bin.gz",
+      "payload_sha256": "07e1946ce7a620f8ecb4329fa9db5797664c7c46ac072bdbf6685d5906f771ed",
+      "compressed_payload_sha256": "b0482a0a588c66247e4782ab8b0f7db761b924b76f574308e43e067086ca3787"
+    },
+    {
+      "state_key": "schedule:2025:12:2025-07-01:2025-07-31",
+      "sport_id": 12,
+      "request_scope": {"kind": "schedule", "season": 2025, "sport_id": 12, "start_date": "2025-07-01", "end_date": "2025-07-31"},
+      "metadata_path": "raw/mlb_statsapi/2026/09/06/f2/f2ef2faf75d2200ed18d6c0646d36ffa4c2e467b6895f20c270dd946a10178e7.705695d8ff13ef39a020.json",
+      "metadata_sha256": "6566e68c4a1aaec8927823d25a596145678ae41f33907ff56dfc1af27c8e2612",
+      "request_url": "https://statsapi.mlb.com/api/v1/schedule?sportId=12&startDate=2025-07-01&endDate=2025-07-31&gameType=R%2CF%2CD%2CL%2CW",
+      "payload_path": "raw/mlb_statsapi/2026/09/06/f2/f2ef2faf75d2200ed18d6c0646d36ffa4c2e467b6895f20c270dd946a10178e7.bin.gz",
+      "payload_sha256": "f2ef2faf75d2200ed18d6c0646d36ffa4c2e467b6895f20c270dd946a10178e7",
+      "compressed_payload_sha256": "c27d20163ac022c704e52228a5c2e4684d9556978906cf1199861b8f7739d6b2"
+    },
+    {
+      "state_key": "schedule:2025:13:2025-07-01:2025-07-31",
+      "sport_id": 13,
+      "request_scope": {"kind": "schedule", "season": 2025, "sport_id": 13, "start_date": "2025-07-01", "end_date": "2025-07-31"},
+      "metadata_path": "raw/mlb_statsapi/2026/09/06/5f/5f83cc57a196ddfb848464aab5070e0049dde52a57a543972382d9fc46545a14.4732b39328a1406234ed.json",
+      "metadata_sha256": "29906f61c6eae279deccbc9a3d92db319695eeecdab3463ca1679176128daeb5",
+      "request_url": "https://statsapi.mlb.com/api/v1/schedule?sportId=13&startDate=2025-07-01&endDate=2025-07-31&gameType=R%2CF%2CD%2CL%2CW",
+      "payload_path": "raw/mlb_statsapi/2026/09/06/5f/5f83cc57a196ddfb848464aab5070e0049dde52a57a543972382d9fc46545a14.bin.gz",
+      "payload_sha256": "5f83cc57a196ddfb848464aab5070e0049dde52a57a543972382d9fc46545a14",
+      "compressed_payload_sha256": "e8f26b9bfa44b53270b8d8065347f1c12dc67c24d1de470f6013653a556d740f"
+    },
+    {
+      "state_key": "schedule:2025:14:2025-07-01:2025-07-31",
+      "sport_id": 14,
+      "request_scope": {"kind": "schedule", "season": 2025, "sport_id": 14, "start_date": "2025-07-01", "end_date": "2025-07-31"},
+      "metadata_path": "raw/mlb_statsapi/2026/09/06/cd/cda53f283183c0b2053dcd1f1f2c44ab29f0adb6c65bd1372288131d6755a92a.e4c3bd497e1a8d8c595d.json",
+      "metadata_sha256": "b3d2b6a58c1063c956db32fcd45482ac717a8d5f55d495d5810046a40fa465cd",
+      "request_url": "https://statsapi.mlb.com/api/v1/schedule?sportId=14&startDate=2025-07-01&endDate=2025-07-31&gameType=R%2CF%2CD%2CL%2CW",
+      "payload_path": "raw/mlb_statsapi/2026/09/06/cd/cda53f283183c0b2053dcd1f1f2c44ab29f0adb6c65bd1372288131d6755a92a.bin.gz",
+      "payload_sha256": "cda53f283183c0b2053dcd1f1f2c44ab29f0adb6c65bd1372288131d6755a92a",
+      "compressed_payload_sha256": "d23270254612d7e959fb5fb852cb757c4ebb2c178b5e3d54f47ad5cf5c15e04e"
+    },
+    {
+      "state_key": "schedule:2025:16:2025-07-01:2025-07-31",
+      "sport_id": 16,
+      "request_scope": {"kind": "schedule", "season": 2025, "sport_id": 16, "start_date": "2025-07-01", "end_date": "2025-07-31"},
+      "metadata_path": "raw/mlb_statsapi/2026/09/06/86/862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b.c86e09607ffa9b5211cf.json",
+      "metadata_sha256": "3017a0719924695749298c773dc25397ab6f2189a11c37da4632c6e5a6fdd0b9",
+      "request_url": "https://statsapi.mlb.com/api/v1/schedule?sportId=16&startDate=2025-07-01&endDate=2025-07-31&gameType=R%2CF%2CD%2CL%2CW",
+      "payload_path": "raw/mlb_statsapi/2026/09/06/86/862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b.bin.gz",
+      "payload_sha256": "862c2bb339688646fed225c76e3e2a6498e5a59ad086f68e15587d4a1d906d2b",
+      "compressed_payload_sha256": "c3ed9a6d42fa11461086c096318c71dff6a0be056f95fae95105af013879b4a3"
+    }
+  ],
+  "game_807472": {
+    "sport_id": 16,
+    "identity": {"game_pk": 807472, "game_guid": "4a6863f7-a6a8-4347-bc45-677d9ce242df", "season": "2025", "game_type": "R", "away_team_id": 467, "home_team_id": 1370},
+    "variants": [
+      {"game_date": "2025-07-02T14:05:00Z", "official_date": "2025-07-19", "status": "Final", "row_sha256": "5013aa9e1619f88bcad76a9e794e212368c3d1240f933c191a20cfd7d3f21c35"},
+      {"game_date": "2025-07-19T14:05:00Z", "official_date": "2025-07-19", "status": "Final", "description": "Makeup of 7/2ppd", "row_sha256": "3c75f4726b1a38303e588411ef22bd435424a4b931f4db52b18760edac8cf950"}
+    ],
+    "missing_source_link": "Neither variant contains a reciprocal rescheduleDate/rescheduledFrom or resumeDate/resumedFrom edge. The description field is non-selecting provenance under the existing source rule."
+  },
+  "source_hashes": {
+    "prior_statsapi_milb_py_sha256": "38fa16d77544d69031ed0b45a4ffdcfcf01796fce9fc6bc77616f1a35167fc5d",
+    "current_statsapi_milb_py_sha256": "38fa16d77544d69031ed0b45a4ffdcfcf01796fce9fc6bc77616f1a35167fc5d",
+    "prior_lifecycle_test_sha256": "52a66e15ecf777f53157d91ccca627cddb24463c7c2a40793112ec2f518d7b56",
+    "current_lifecycle_test_sha256": "edda3ee265fa3997626b390abcc161e2e47ec1bbf74b21d26e43ec27172087c7"
+  },
+  "actual_behavior": {
+    "before": "resolve_schedule_lifecycles rejected the two authenticated game 807472 variants with 'schedule game 807472 has unlinked, branched, or cyclic lifecycle variants'.",
+    "after": "No resolver correction was applied; replay continues to reject the two variants. Tests explicitly prove that a makeup description does not manufacture an edge."
+  },
+  "commands": [
+    ".venv/bin/python -m pytest tests/ingest/test_milb_lifecycle_repair.py tests/ingest/test_milb_pilot_repairs.py tests/ingest/test_milb_pending_acquisition.py -q",
+    ".venv/bin/python -c 'import json; from pathlib import Path; r=json.loads(Path(\"docs/evidence/t18_milb_july_lifecycle_repair.v1.json\").read_text()); assert r[\"resolution_status\"] == \"resolved\"'"
+  ],
+  "remaining_source_gap": "An immutable source record establishing an exact reciprocal lifecycle edge between 2025-07-02T14:05:00Z and 2025-07-19T14:05:00Z is required before the resolver can select one row. No collector restart or network request was made. July completeness and training readiness are not claimed."
+}

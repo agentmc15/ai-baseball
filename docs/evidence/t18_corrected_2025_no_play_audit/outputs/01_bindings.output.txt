@@ -1,0 +1,156 @@
+raw_verified=1000
+raw_verified=2000
+raw_verified=3000
+raw_verified=4000
+raw_verified=5000
+raw_verified=6000
+raw_verified=7000
+raw_verified=8000
+raw_verified=9000
+raw_verified=10000
+raw_verified=11000
+{
+  "full_artifacts": {
+    "coverage.json": 180,
+    "game": 10725,
+    "incomplete.json": 0,
+    "lifecycle.json": 481,
+    "player_game_batting": 200496,
+    "player_game_pitching": 84181,
+    "player_season_batting": 5272,
+    "player_season_pitching": 6914,
+    "population": 12067,
+    "quarantine.json": 0,
+    "team": 202,
+    "team_game": 21450
+  },
+  "full_counts": {
+    "game": 10725,
+    "player_game_batting": 200496,
+    "player_game_pitching": 84181,
+    "player_season_batting": 5272,
+    "player_season_pitching": 6914,
+    "population": 12067,
+    "team": 202,
+    "team_game": 21450
+  },
+  "full_manifest_sha256": "fa098c069c28d9b3b26dad26997d98aead72aa288241efb9a4a040845b690161",
+  "full_source_kinds": {
+    "boxscore": 10725,
+    "roster": 202,
+    "schedule": 60,
+    "teams": 5
+  },
+  "full_source_lineages": 10992,
+  "identity_artifacts": {
+    "affiliations.json": 232,
+    "external_ids.json": 9948,
+    "organizations.json": 30,
+    "people.json": 9948,
+    "quarantine.json": 11038,
+    "roster_events.json": 43449,
+    "roster_intervals.json": 25819,
+    "teams.json": 232,
+    "venues.json": 209
+  },
+  "identity_manifest_sha256": "d6d46bf9328a44c94dc7bc27bc60cb4e4899257be23148d9e5ca6ed30ffa1a3b",
+  "monthly": [
+    {
+      "lineages": 212,
+      "month": 1,
+      "pending": 0,
+      "snapshot_id": "milb-2025-2025-3b159ebf2a4d1c80",
+      "state": "complete"
+    },
+    {
+      "lineages": 212,
+      "month": 2,
+      "pending": 0,
+      "snapshot_id": "milb-2025-2025-020546d21efa647c",
+      "state": "complete"
+    },
+    {
+      "lineages": 252,
+      "month": 3,
+      "pending": 5,
+      "snapshot_id": "milb-2025-2025-249d2c5df43d772f",
+      "state": "incomplete"
+    },
+    {
+      "lineages": 1622,
+      "month": 4,
+      "pending": 19,
+      "snapshot_id": "milb-2025-2025-0b5e72dbd7ccc938",
+      "state": "incomplete"
+    },
+    {
+      "lineages": 2151,
+      "month": 5,
+      "pending": 11,
+      "snapshot_id": "milb-2025-2025-ea3a05689af9ed14",
+      "state": "incomplete"
+    },
+    {
+      "lineages": 2574,
+      "month": 6,
+      "pending": 14,
+      "snapshot_id": "milb-2025-2025-5065d7f524180681",
+      "state": "incomplete"
+    },
+    {
+      "lineages": 2459,
+      "month": 7,
+      "pending": 31,
+      "snapshot_id": "milb-2025-2025-3fdb5e8f496a0be2",
+      "state": "incomplete"
+    },
+    {
+      "lineages": 2267,
+      "month": 8,
+      "pending": 1,
+      "snapshot_id": "milb-2025-2025-0caabbb64eed3b47",
+      "state": "incomplete"
+    },
+    {
+      "lineages": 914,
+      "month": 9,
+      "pending": 0,
+      "snapshot_id": "milb-2025-2025-4a2b9f353cc2739a",
+      "state": "complete"
+    },
+    {
+      "lineages": 212,
+      "month": 10,
+      "pending": 0,
+      "snapshot_id": "milb-2025-2025-b18673c75cb517cc",
+      "state": "complete"
+    },
+    {
+      "lineages": 212,
+      "month": 11,
+      "pending": 0,
+      "snapshot_id": "milb-2025-2025-0ea7e6590543b430",
+      "state": "complete"
+    },
+    {
+      "lineages": 212,
+      "month": 12,
+      "pending": 0,
+      "snapshot_id": "milb-2025-2025-da88250d691929db",
+      "state": "complete"
+    }
+  ],
+  "monthly_pending_total": 81,
+  "monthly_schedule_lineages": 60,
+  "raw_kinds": {
+    "boxscore": 10725,
+    "identity": 250,
+    "roster": 202,
+    "schedule": 60,
+    "teams": 5
+  },
+  "raw_uncompressed_bytes": 2055163856,
+  "raw_unique": 11242,
+  "result": "PASS",
+  "wrapper_sha256": "a9a071ed088bdc65b9da7409d673da4cb6dd7f28ab76774bab3fe3c9f84264a1"
+}

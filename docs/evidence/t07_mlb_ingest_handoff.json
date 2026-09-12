@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.2.0",
+  "task": "T07",
+  "provenance": "real",
+  "source_vintage": "retrospective_archived_retrieval",
+  "source_policy": "docs/data_sources.md and config/sources.yaml; admitted mlb_statsapi routes only",
+  "candidate": {
+    "snapshot_id": "mlb-2025-2025-3f31b840ca417bda",
+    "manifest_path": "var/mlb-platform/mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/manifest.json",
+    "manifest_sha256": "47eb78d776f3aa8c3be753fbb6fbe139056d812f81d0e7f418bc4e8cf6b7ba56",
+    "completeness_status": "complete",
+    "game_pk": 776251,
+    "official_date": "2025-09-19",
+    "team_ids": [140, 146],
+    "organizations": ["Texas Rangers", "Miami Marlins"],
+    "counts": {"game": 1, "team_game": 2, "player_game_batting": 27,
+      "player_game_pitching": 14, "plate_appearance": 93,
+      "mismatch_reports": 0, "incomplete_games": 0},
+    "identity_join": {"registry_snapshot": "identity-2026-a9c6071dc64e4fd8",
+      "missing_batting_person_ids": 0, "missing_pitching_person_ids": 0,
+      "verified_by": "independent parent"}
+  },
+  "artifacts": [
+    {"path": "mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/game.parquet", "row_count": 1, "sha256": "e85f731adb106521cea16a1e7b15feba794eea2b470a30644febfccd6df8fe86"},
+    {"path": "mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/team_game.parquet", "row_count": 2, "sha256": "091dec46a32eb30f480d64c7aef63997e923788c310bc349dae4c5120804727c"},
+    {"path": "mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/player_game_batting.parquet", "row_count": 27, "sha256": "614b2216a754e44ed94286a3eabb56695fd6b312c930243182e827a05d905876"},
+    {"path": "mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/player_game_pitching.parquet", "row_count": 14, "sha256": "06fc2d733537e6e393279a098d5e2f060bd99cf9d1df91000db2efd9e902042d"},
+    {"path": "mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/plate_appearance.parquet", "row_count": 93, "sha256": "33c1761cd050c0875cd984e92cc8d498bc3fb7bcc40e0e2ff35dd40b513cc8e5"},
+    {"path": "mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/mismatch_reports.json", "row_count": 0, "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"},
+    {"path": "mlb/snapshots/mlb-2025-2025-3f31b840ca417bda/incomplete_games.json", "row_count": 0, "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"}
+  ],
+  "source_lineages": [
+    {"kind": "schedule", "team_id": 140, "payload_sha256": "1bd66efdad2cf8795669dfaeb99419245f90fa874af14ec29a150e3d9c08bfd8", "metadata_path": "raw/mlb_statsapi/2026/09/05/1b/1bd66efdad2cf8795669dfaeb99419245f90fa874af14ec29a150e3d9c08bfd8.c309fecf49e309448137.json", "retrieved_at": "2026-09-05T03:01:48.001325Z"},
+    {"kind": "schedule", "team_id": 146, "payload_sha256": "1bd66efdad2cf8795669dfaeb99419245f90fa874af14ec29a150e3d9c08bfd8", "metadata_path": "raw/mlb_statsapi/2026/09/05/1b/1bd66efdad2cf8795669dfaeb99419245f90fa874af14ec29a150e3d9c08bfd8.633c9eb633e7449bc23b.json", "retrieved_at": "2026-09-05T03:01:48.097978Z"},
+    {"kind": "live", "game_pk": 776251, "payload_sha256": "5b7d540ed688331563680e8cd09718b3a24b8230cf1395384c39a374bdc9fd00", "metadata_path": "raw/mlb_statsapi/2026/09/05/5b/5b7d540ed688331563680e8cd09718b3a24b8230cf1395384c39a374bdc9fd00.7fd4e66f5bd92bd4a20b.json", "retrieved_at": "2026-09-05T03:01:48.376909Z"},
+    {"kind": "boxscore", "game_pk": 776251, "payload_sha256": "11b5fda5689fa4b217e87ab29a40b3f30e4475254e093dd9035360b4addd983e", "metadata_path": "raw/mlb_statsapi/2026/09/05/11/11b5fda5689fa4b217e87ab29a40b3f30e4475254e093dd9035360b4addd983e.03f5a1c8d80cc84c46a6.json", "retrieved_at": "2026-09-05T03:01:49.257373Z"}
+  ],
+  "validation": {
+    "live_command": ".venv/bin/baseball ingest mlb --seasons 2025 --cutoff 2025-09-19 --start-date 2025-09-19 --end-date 2025-09-19 --team-ids 140,146 --root var/mlb-platform --source-registry config/sources.yaml --refresh",
+    "offline_replay_command": ".venv/bin/baseball ingest mlb --seasons 2025 --cutoff 2025-09-19 --start-date 2025-09-19 --end-date 2025-09-19 --team-ids 140,146 --root var/mlb-platform --source-registry config/sources.yaml --offline",
+    "offline_replay": "two consecutive runs returned the same snapshot ID, source provenance, lineages, artifact hashes and counts",
+    "source_shape_corroboration": "normalizer reparsed the archived schedule/live/box payloads as terminal_final with 1 game, 2 teams, 27 batting rows, 14 pitching rows, 93 completed plate appearances and zero reconciliation reports",
+    "focused_tests": "18 passed in 2.67s",
+    "full_offline_suite": "159 passed in 5.01s",
+    "handoff_hash_check": "all 7 artifact hashes and the manifest hash recomputed successfully"
+  },
+  "handoff_limits": [
+    "The candidate proves one bounded overlapping-team game/day, not continuous historical or all-team coverage.",
+    "Retrieval timestamps prove archive acquisition only; game dates and provider revisions are not historical publication times.",
+    "T11/T46 own broad backfill, full archive coverage certification and independent audit."
+  ]
+}

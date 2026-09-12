@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.rangers-ai/schemas/canonical_contracts.json",
+  "title": "baseball_core canonical evidence contracts",
+  "type": "object",
+  "required": ["schema_version", "tables", "evidence_fields", "missingness_states"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "tables": {
+      "type": "array",
+      "minItems": 19,
+      "uniqueItems": true,
+      "items": {"enum": ["person", "external_id", "team_affiliation", "roster_event", "game", "team_game", "player_game_batting", "player_game_pitching", "plate_appearance", "pitch", "tracking_observation", "coverage", "source_snapshot", "feature_snapshot", "label", "model_release", "forecast", "scenario", "evaluation"]}
+    },
+    "evidence_fields": {
+      "const": ["effective_at", "available_at", "retrieved_at", "availability_provenance", "source_id", "source_revision", "payload_sha256", "metric", "value", "unit", "missingness", "measurement_era"]
+    },
+    "missingness_states": {
+      "const": ["observed", "measured_zero", "missing", "structurally_unavailable", "denied", "delayed", "not_applicable"]
+    }
+  }
+}

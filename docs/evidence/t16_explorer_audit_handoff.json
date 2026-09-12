@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "task": "T16",
+  "status": "FINAL STABLE",
+  "release_id": "data-pilot-2026-09-05-86a856ec09ee",
+  "verdict": "pass",
+  "evidence": {
+    "gate": "explorer",
+    "artifact_and_member_checks": 2334,
+    "requirements": 15,
+    "issues": 0,
+    "analytical_source_manifests": 5,
+    "diagnostic_cutoff_probe_manifests": 2,
+    "all_organization_denominator": 30,
+    "organization_filters_exercised": 30,
+    "affiliate_rows_examined": 232,
+    "rangers_original_boxscore_games": 7,
+    "rangers_original_boxscore_home_runs": 13,
+    "white_sox_original_boxscore_games": 7,
+    "white_sox_original_boxscore_home_runs": 6,
+    "canonical_counts_match_original_boxscores": true,
+    "service_and_api_counts_match_canonical": true,
+    "per_player_avg_slg_exposure_checks": 56,
+    "original_boxscore_player_checks": 28,
+    "provider_and_local_metric_namespaces_separated": true,
+    "missing_obp_rows_remain_null": 13,
+    "legacy_files_preserved": 122
+  },
+  "owned_files": [
+    {"path": "src/baseball_app/explorer_audit.py", "sha256": "6aca2b1e94e34f819b72df5dca864a39bdc71b657a4bae33591f8472c4fad49f"},
+    {"path": "tests/audits/test_phase03.py", "sha256": "6e67417acabbd274a9da89425efabe0c4b14160ff9b79f8593670eb86901ae7e"},
+    {"path": "config/evidence_gates/explorer.json", "sha256": "3f0c0c47d05b3b7705453202ecac9fc6503eff53ab28bcbdd74e92c606efc077"},
+    {"path": "reports/audits/phase03.json", "sha256": "1f43d0d9322a14140664f3b8d185ce00549c6ba3c0d08c1a5aa6d16546ed5c6f"},
+    {"path": "reports/audits/phase03.md", "sha256": "3905442537804791a7be6e4fba37cbd1d576c69fcbebbb1949b7210ad399e0fa"}
+  ],
+  "verification": {
+    "exact_tests": "12 passed",
+    "exact_gate": "PASS; 2334 artifact/member checks; 15 requirements; zero issues",
+    "app_tests": "8 passed",
+    "api_tests": "42 passed",
+    "legacy_check": "passed",
+    "full_offline_suite": "343 passed, 2 deprecation warnings"
+  },
+  "scope": {
+    "mlb_observed": ["2025-07-07", "2025-07-13"],
+    "milb_observed": ["2025-07-10", "2025-07-10"],
+    "historical_mlb_observed": ["2019-07-08", "2019-07-14"],
+    "publication_date": "2026-09-05",
+    "evidence_freeze_date": "2026-09-05"
+  },
+  "limitations": [
+    "This accepts the bounded retrospective league explorer, not a full archive or forecast-ready cohort.",
+    "MiLB tracking is unavailable and park output remains configuration-only.",
+    "The two cutoff probes verify temporal defenses but are excluded from analytical responses."
+  ],
+  "reproduce": [
+    ".venv/bin/python -m pytest tests/audits/test_phase03.py -q",
+    ".venv/bin/python -m baseball_app evidence check --gate explorer --root var/mlb-platform --require-real --offline"
+  ]
+}
